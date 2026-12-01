@@ -14,7 +14,7 @@ function T(ids,p){return ids.map(function(id){return {id:id,p:p}})}
 
 window.CD_SEMANAS=[
  {nombre:'La señal fantasma',sinopsis:'Un lunes a la noche, en la Radio Eco Sur, desaparece el disco de oro y, casi al mismo tiempo, sale al aire una señal extraña que nadie dice haber mandado. ¿Quién la envió, cómo y para qué? Cada día aparece una pista nueva y la investigás con un juego distinto.',frase:['LA','SEÑAL','LLEGÓ','ANTES','DE','SER','ENVIADA'],caso:{nombre:'La Última Señal',url:'/la-ultima-senal'}},
- {frase:['LA','DONANTE','NUNCA','REGALÓ','LAS','OBRAS','ORIGINALES'],caso:{nombre:'La Donante Anónima',url:'/la-donante-anonima'}},
+ {nombre:'Las obras del museo',sinopsis:'Un museo municipal acepta la donación anónima de tres pinturas. Días después desaparece el certificado de la donación y algo en las obras no cuadra. ¿Qué había realmente dentro de los embalajes? Cada día aparece una pista nueva y la investigás con un juego distinto.',frase:['LA','DONANTE','NUNCA','REGALÓ','LAS','OBRAS','ORIGINALES'],caso:{nombre:'La Donante Anónima',url:'/la-donante-anonima'}},
  {frase:['LA','FIRMA','ERA','FALSA','DESDE','EL','PRINCIPIO'],caso:{nombre:'La Última Firma',url:'/la-ultima-firma'}}
 ];
 

@@ -243,6 +243,7 @@ button.cd-pista.cerrada:hover{background:#1a1612}
 </footer>
 <script>window.CD_PROD=true;</script>
 <script src="/casos-del-dia-datos.js"></script>
+<script src="/casos-del-dia-semanas.js"></script>
 <script src="/casos-del-dia-formatos.js"></script>
 <script>
 try{sessionStorage.setItem('acIntroVista','1')}catch(e){}
@@ -283,11 +284,12 @@ function tiempo(ms){var s=Math.max(1,Math.round(ms/1000)),m=Math.floor(s/60);ret
 /* --- estado --- */
 var hoy=hoyBA(), esDom=Q.has('dom')||(!Q.get('caso')&&dow(hoy)===0);
 var nExp=Q.get('caso')?+Q.get('caso'):nCasoHoy();
-var caso=(DIA===6&&window.CD_SAB_SEMANA1)?window.CD_SAB_SEMANA1:CASOS[mod(nExp-1,CASOS.length)];
-var semIdx=mod(Q.get('caso')?Math.floor((nExp-1)/6):semanaDe(hoy),Math.max(SEMANAS.length,1));
+var SWK=DIA?Math.max(0,semanaDe(hoy)):0,DAT=(window.CD_SEMANA_DATOS||[])[Math.min(SWK,Math.max((window.CD_SEMANA_DATOS||[]).length-1,0))]||{};
+var caso=(DIA===1&&DAT.lunes)?DAT.lunes:CASOS[mod(nExp-1,CASOS.length)];
+var semIdx=mod(DIA?SWK:(Q.get('caso')?Math.floor((nExp-1)/6):semanaDe(hoy)),Math.max(SEMANAS.length,1));
 if(SEMANAS[semIdx]){FRASE=SEMANAS[semIdx].frase;CASO_SEMANA=SEMANAS[semIdx].caso}
 var diaSem=Q.get('caso')?mod(nExp-1,6):(dow(hoy)+6)%7; // 0=lunes ... 5=sábado
-var stKey=DIA?'c_d'+DIA:'c_'+(Q.get('caso')?'t'+nExp:hoy);
+var stKey=DIA?'c_d'+DIA+(SWK?'w'+SWK:''):'c_'+(Q.get('caso')?'t'+nExp:hoy);
 function nuevoEstado(){return{r:0,fin:false,t0:0,t1:0,ron:caso.rondas.map(function(R){return{op:R.abrir?[]:R.pistas.map(function(_,k){return k}),x:[],done:false}})}}
 var st=ls(stKey,null);if(!st||!st.ron||st.ron.length!==caso.rondas.length)st=nuevoEstado();
 var conf=null;

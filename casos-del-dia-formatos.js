@@ -3,7 +3,7 @@
    Lunes usa el motor de "Interrogatorio" (en la página).
    Acá están: Martes (La clave), Miércoles (El cifrado), Jueves (La línea de tiempo),
    Viernes (El plano) y Domingo (El Gran Caso).
-   Semana 1 · "La señal fantasma" · Radio Eco Sur
+   El contenido de cada semana está en casos-del-dia-semanas.js (CD_SEMANA_DATOS).
    =========================================================================== */
 (function(){
 'use strict';
@@ -28,6 +28,8 @@ var NOM=['','Interrogatorio','La clave','El cifrado','La línea de tiempo','El p
 var LARGO=['','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 var CORTO=['','Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
 var hoy=hoyBA();
+var SI=Math.max(0,semanaDe(hoy)),DATOS=window.CD_SEMANA_DATOS||[],DATA=DATOS[Math.min(SI,Math.max(DATOS.length-1,0))]||{},TIT=DATA.titulos||{},TEA=DATA.teases||{};
+function sk(n,si){si=(si===undefined?SI:si);return si===0?'f'+n:'w'+si+'f'+n}   // clave de guardado por semana (la semana 1 conserva 'f2'...'f7')
 
 /* --- qué día es --- */
 var DIA=0;
@@ -35,7 +37,7 @@ if(Q.get('dia'))DIA=Math.max(1,Math.min(7,+Q.get('dia')||1));
 else if(Q.has('dom'))DIA=7;
 else if(!Q.has('caso')){var w=dow(hoy);DIA=w===0?7:w}
 window.CD_DIA=DIA;
-window.CD_TEASE={1:'Mañana: una cinta sin etiqueta aparece en el estudio B.'};
+window.CD_TEASE={1:TEA[1]};window.CD_SI=SI;
 window.cdBarra=function(d){if(window.CD_PROD)return '';var l='';for(var i=1;i<=7;i++)l+='<a href="?dia='+i+'"'+(i===d?' style="border-color:#d4a017;color:#d4a017"':'')+'>'+CORTO[i]+'</a>';return '<div class="cd-test">🧪 PRUEBA · semana completa: '+l+'<button id="cdReset">borrar mi avance</button></div>'};
 /* --- cupón semanal: 20% en el caso de la semana (códigos ofuscados en casos-del-dia-datos.js) --- */
 function decod(hex){var k='archivo0',s='';for(var i=0;i<hex.length;i+=2)s+=String.fromCharCode(parseInt(hex.substr(i,2),16)^k.charCodeAt((i/2)%k.length));return s}
@@ -84,7 +86,7 @@ window.cdContextoHtml=function(d){
   h+='<p class="cd-nota" style="text-align:left;margin:.4rem 0 0">Los casos se juegan el día en que salen.</p></div></details>';
   return h};
 /* --- web publicada: solo hay contenido escrito para SEM_ACTIVAS semanas; antes y después se muestra una pantalla de espera --- */
-var SEM_ACTIVAS=1;
+var SEM_ACTIVAS=DATOS.length;
 if(window.CD_PROD){
   var sw=semanaDe(hoy);
   if(sw<0||sw>=SEM_ACTIVAS){
@@ -92,15 +94,16 @@ if(window.CD_PROD){
     var ap=$('#cd'),h0='<div class="cd-top"><p class="cd-kicker">// Archivo Cero® · un expediente por día</p><h1>El <span class="a">Caso</span> del Día</h1>';
     if(sw<0)h0+='<p class="cd-titulo">Arranca el lunes '+fdm(INICIO)+'</p></div><div class="cd-card"><p class="cd-escena">Un expediente nuevo cada día, de lunes a domingo. Cada día es un juego distinto y todos cuentan una misma historia. Volvé el lunes.</p></div>';
     else{
-      h0+='<p class="cd-titulo">La próxima semana está en preparación</p></div><div class="cd-card"><p class="cd-escena">Terminó la primera semana de El Caso del Día. Estamos armando los próximos expedientes. Dejá tu email y te avisamos cuando vuelva.</p></div>';
-      var f7=ls('f7',null),gano=(ls('frag_0',[]).length>=7)||!!(f7&&f7.frase&&f7.frase.ok),C0=(window.CD_CUPONES||[])[0];
-      if(gano&&C0&&hoy<=C0.h)h0+='<div class="cd-card"><h2>Tu código de la semana 1</h2>'+window.cdCuponHtml(0)+'</div>'}
+      h0+='<p class="cd-titulo">La próxima semana está en preparación</p></div><div class="cd-card"><p class="cd-escena">Terminó la semana '+SEM_ACTIVAS+' de El Caso del Día. Estamos armando los próximos expedientes. Dejá tu email y te avisamos cuando vuelva.</p></div>';
+      var pw=SEM_ACTIVAS-1,pf7=ls(sk(7,pw),null),gano=(ls('frag_'+pw,[]).length>=7)||!!(pf7&&pf7.frase&&pf7.frase.ok),Cp=(window.CD_CUPONES||[])[pw];
+      if(gano&&Cp&&hoy<=Cp.h)h0+='<div class="cd-card"><h2>Tu código de la semana '+(pw+1)+'</h2>'+window.cdCuponHtml(pw)+'</div>'}
     h0+=window.cdNewsHtml()+'<p class="cd-nota" style="margin-top:1.2rem"><a href="/" style="color:#d4a017">← Volver al inicio</a></p>';
     ap.innerHTML=h0;ev('cd4_pausa',{semana:sw});
-    return}}if([2,3,4,5,6,7].indexOf(DIA)<0)return;   // lunes y sábado: motor de interrogatorio
+    return}}
+if([2,3,4,5,6,7].indexOf(DIA)<0)return;   // lunes y sábado: motor de interrogatorio
 
 var app=$('#cd');
-var SEM=window.CD_SEMANAS||[],S0=SEM[mod(semanaDe(hoy),Math.max(SEM.length,1))]||{frase:[],caso:{nombre:'',url:'/'}};
+var SEM=window.CD_SEMANAS||[],S0=SEM[mod(SI,Math.max(SEM.length,1))]||{frase:[],caso:{nombre:'',url:'/'}};
 var FRASE=S0.frase,CASO=S0.caso;
 
 function racha(){return ls('racha',{ult:'',n:0,total:0})}
@@ -110,7 +113,7 @@ function registrar(idx){
   var sem=semanaDe(hoy),fr=ls('frag_'+sem,[]),nuevo=fr.indexOf(idx)<0;if(nuevo){fr.push(idx);ss('frag_'+sem,fr)}return nuevo}
 function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]/g,'')}
 function bloqueFrag(fr,nuevo){
-  var f7=ls('f7',null),okFrase=!!(f7&&f7.frase&&f7.frase.ok);
+  var f7=ls(sk(7),null),okFrase=!!(f7&&f7.frase&&f7.frase.ok);
   if(okFrase){fr=[];FRASE.forEach(function(w,i){fr.push(i)})}
   var h='<div class="cd-card"><h2>Misterio de la semana</h2><p class="cd-nota" style="text-align:left;margin:0 0 .4rem">Cada caso resuelto revela una palabra. Con las 7 armás la frase de la semana y ganás un código de descuento para <a href="'+CASO.url+'" style="color:#d4a017">'+CASO.nombre+'</a>.</p><div class="cd-frag">';
   FRASE.forEach(function(w,i){var ok=fr.indexOf(i)>=0;h+='<span class="'+(ok?(i===nuevo?'ok nuevo':'ok'):'')+'">'+(ok?esc(w):'•••')+'</span>'});
@@ -143,12 +146,12 @@ function ganar(d,st){st.fin=true;st.t1=Date.now();st.nuevo=registrar(d-1);ev('cd
 function perder(d,st){st.fin=true;st.t1=Date.now();st.perdido=true;ev('cd4_perdido',{expediente:d,formato:NOM[d]})}
 
 /* ==========================  MARTES · LA CLAVE  ========================== */
-var W='CINTA',HINTS=[[0,'Objeto hallado en la casetera del estudio B, sin etiqueta.'],[2,'Se usaba para guardar sonido mucho antes del streaming.'],[4,'Tiene grabada la señal extraña que se escuchó al aire el lunes a las 20:30.'],[5,'Empieza con C.']];
-var D2={tease:'Mañana: un papel con un mensaje que nadie puede leer.',exp:'La palabra era CINTA: la cinta B-7, que alguien dejó sin etiqueta en la casetera del estudio B. Tiene grabada la señal extraña que se escuchó al aire el lunes a las 20:30. Nadie sabe quién la dejó ahí.'};
+var CL=DATA.clave||{},W=CL.w,HINTS=CL.hints;
+var D2={tease:TEA[2],exp:CL.exp};
 function evalG(g){var r=['0','0','0','0','0'],cnt={},i;for(i=0;i<5;i++){if(g[i]===W[i])r[i]='2';else cnt[W[i]]=(cnt[W[i]]||0)+1}for(i=0;i<5;i++){if(r[i]!=='2'&&cnt[g[i]]>0){r[i]='1';cnt[g[i]]--}}return r.join('')}
-var st2=ls('f2',null)||{g:[],act:'',fin:false,perdido:false,t0:0,t1:0},msg2='';
+var st2=ls(sk(2),null)||{g:[],act:'',fin:false,perdido:false,t0:0,t1:0},msg2='';
 function vClave(){
-  var h=cabecera(2,'La cinta sin etiqueta');
+  var h=cabecera(2,TIT[2]);
   h+='<div class="cd-regla"><b>Adiviná la palabra del expediente.</b> Tiene 5 letras y tenés 6 intentos. <span class="wd-ley c2">dorado</span> en su lugar · <span class="wd-ley c1">rojo</span> está, pero en otro lugar · <span class="wd-ley c0">gris</span> no está.</div>';
   var nG=st2.g.length,kb={},i,j;
   h+='<div class="cd-card"><div class="wd">';
@@ -183,19 +186,19 @@ function tecla(k){
     if(g===W)ganar(2,st2);else if(st2.g.length>=6)perder(2,st2);
   }else if(k==='BACK'){st2.act=st2.act.slice(0,-1)}
   else if(st2.act.length<5){st2.act+=k}
-  ss('f2',st2);vista()}
+  ss(sk(2),st2);vista()}
 
 /* ========================  MIÉRCOLES · EL CIFRADO  ======================== */
-var PLANO='LA CINTA SE GRABO CON UNA LLAVE MAESTRA',CLAVE=6,MAXI=5;
+var CF=DATA.cifrado||{},PLANO=CF.plano,CLAVE=CF.clave,MAXI=5;
 function desp(s,n){return s.replace(/[A-Z]/g,function(c){return String.fromCharCode((((c.charCodeAt(0)-65+n)%26)+26)%26+65)})}
 var CIF=desp(PLANO,CLAVE);
-var D3={tease:'Mañana: ordená la noche en que todo pasó.',exp:'La nota decía que la clave era la cantidad de letras del nombre de la radio: ECO SUR, seis letras. Con esa clave el mensaje dice «'+PLANO+'»: el estudio B se abrió con una llave maestra.'};
-var st3=ls('f3',null)||{disc:3,ints:[],fin:false,perdido:false,t0:0,t1:0};
+var D3={tease:TEA[3],exp:CF.exp};
+var st3=ls(sk(3),null)||{disc:3,ints:[],fin:false,perdido:false,t0:0,t1:0};
 function vCifrado(){
-  var h=cabecera(3,'El mensaje de la casetera');
+  var h=cabecera(3,TIT[3]);
   h+='<div class="cd-regla"><b>Descifrá el mensaje.</b> Cada letra está corrida hacia adelante tantos lugares como indique la clave. Elegí una clave y probala: tenés '+MAXI+' intentos.</div>';
   h+='<div class="cd-card"><h2>El papel</h2><p class="cd-cifra">'+esc(CIF)+'</p></div>';
-  h+='<div class="cd-card"><h2>Pistas</h2><div class="cd-pistas"><div class="cd-pista"><small>Nota manuscrita</small>«La llave es la cantidad de letras del nombre de la radio.»</div><div class="cd-pista"><small>Cartel de la puerta</small>RADIO ECO SUR · FM 98.7</div></div></div>';
+  h+='<div class="cd-card"><h2>Pistas</h2><div class="cd-pistas">';CF.pistas.forEach(function(p){h+='<div class="cd-pista"><small>'+esc(p[0])+'</small>'+esc(p[1])+'</div>'});h+='</div></div>';
   h+='<div class="cd-card"><h2>El disco</h2>';
   if(!st3.fin)h+='<div class="dk"><button type="button" class="dk-b" data-disc="-1">−</button><div class="dk-n"><small>Clave</small><b>'+st3.disc+'</b></div><button type="button" class="dk-b" data-disc="1">+</button></div><button class="cd-btn" id="cdProbar">PROBAR CLAVE '+st3.disc+'</button><p class="cd-nota">Intentos: '+st3.ints.length+' de '+MAXI+'</p>';
   if(st3.ints.length){h+='<h3 class="cd-h3">Tus intentos</h3><div class="cd-pistas">';st3.ints.forEach(function(n){h+='<div class="cd-pista'+(n===CLAVE?'':' lock')+'"><small>Clave '+n+'</small>'+esc(desp(CIF,-n))+'</div>'});h+='</div>'}
@@ -205,19 +208,17 @@ function vCifrado(){
 function probar(){
   if(st3.fin||st3.ints.indexOf(st3.disc)>=0)return;arranca(st3);st3.ints.push(st3.disc);ev('cd4_cifrado_intento',{clave:st3.disc});
   if(st3.disc===CLAVE)ganar(3,st3);else if(st3.ints.length>=MAXI)perder(3,st3);
-  ss('f3',st3);vista()}
+  ss(sk(3),st3);vista()}
 
 /* =====================  JUEVES · LA LÍNEA DE TIEMPO  ===================== */
-var EVT={a:'Tito abre la radio por la puerta de la calle',b:'Se graba la cinta B-7 en el estudio B',c:'Camila empieza el programa al aire',d:'Sale al aire la señal misteriosa',e:'Desaparece el disco de oro del depósito'};
-var ORDEN=['a','b','c','d','e'],BARAJA=['d','a','e','c','b'],MAXE=3;
-var PIST4=[['Puerta de calle','La primera apertura de la puerta fue a las 19:30. Antes de eso no había nadie en el edificio.'],['Planilla del estudio B','La cinta B-7 ya estaba grabada cuando empezó el programa, pero el estudio estaba cerrado hasta que se abrió la puerta.'],['Audio al aire','El programa de Camila empezó a las 20:00.'],['Registro de emisión','La señal misteriosa salió 30 minutos después de que empezara el programa.'],['Depósito','El disco todavía estaba en su lugar cuando salió la señal.']];
-var D4={tease:'Mañana: ubicá a cada uno en el plano de la radio.',exp:'La puerta se abrió a las 19:30 (Tito), la cinta B-7 se grabó antes de las 20:00, el programa empezó a las 20:00, la señal salió a las 20:30 y el disco desapareció después. Ese fue el orden de la noche.'};
-var st4=ls('f4',null)||{ord:[],err:0,fin:false,perdido:false,t0:0,t1:0},msg4='';
+var TM=DATA.tiempo||{},EVT=TM.evt,ORDEN=TM.orden,BARAJA=TM.baraja,MAXE=3,PIST4=TM.pistas;
+var D4={tease:TEA[4],exp:TM.exp};
+var st4=ls(sk(4),null)||{ord:[],err:0,fin:false,perdido:false,t0:0,t1:0},msg4='';
 function vTiempo(){
-  var h=cabecera(4,'La noche en Eco Sur');
+  var h=cabecera(4,TIT[4]);
   h+='<div class="cd-regla"><b>Ordená los hechos.</b> Tocá primero lo que pasó antes y seguí hasta lo último. Cada error cuenta: con '+MAXE+' errores se cierra el caso.</div>';
   h+='<div class="cd-card"><h2>Las pruebas</h2><div class="cd-pistas">';PIST4.forEach(function(p){h+='<div class="cd-pista"><small>'+esc(p[0])+'</small>'+esc(p[1])+'</div>'});h+='</div></div>';
-  h+='<div class="cd-card"><h2>La noche, en orden</h2>';
+  h+='<div class="cd-card"><h2>'+esc(TM.titulo||'La noche, en orden')+'</h2>';
   h+='<ol class="tl">';
   var fin=st4.fin,lista=fin&&st4.perdido?ORDEN:st4.ord;
   lista.forEach(function(id,i){h+='<li class="'+((fin&&st4.perdido&&st4.ord.indexOf(id)<0)?'falta':'ok')+'"><span>'+(i+1)+'</span>'+esc(EVT[id])+'</li>'});
@@ -233,19 +234,16 @@ function tocaEv(id){
   if(st4.fin||st4.ord.indexOf(id)>=0)return;arranca(st4);msg4='';
   if(id===ORDEN[st4.ord.length]){st4.ord.push(id);if(st4.ord.length===ORDEN.length)ganar(4,st4)}
   else{st4.err++;msg4='No: antes pasó otra cosa. Revisá las pruebas.';if(st4.err>=MAXE)perder(4,st4)}
-  ss('f4',st4);vista()}
+  ss(sk(4),st4);vista()}
 
 /* =========================  VIERNES · EL PLANO  ========================= */
-var GENTE=[{id:'c',n:'Camila Ortiz',r:'Locutora'},{id:'r',n:'Ramiro Blanco',r:'Técnico de sonido'},{id:'e',n:'Elena Vidal',r:'Productora'},{id:'t',n:'Tito Gómez',r:'Conserje'}];
-var LUG=[{id:'cab',n:'Cabina'},{id:'ter',n:'Terraza'},{id:'pas',n:'Pasillo'},{id:'dep',n:'Depósito'}];
-var SOL5={c:'cab',r:'ter',e:'pas',t:'dep'},INT5=3;
-var PIST5=[['Audio al aire','Durante el programa, de 20:00 a 22:00, se escucha solo la voz de Camila.'],['Central telefónica','Las 14 llamadas del interno del pasillo fueron atendidas por una voz de mujer.'],['Cerradura de la terraza','La puerta de la terraza solo se abre con la llave del técnico.'],['Registro de portería','A las 19:35 el conserje retiró la llave maestra, que abre el depósito y el estudio B.'],['Cámara del pasillo','Camila entra a la cabina a las 19:40 y no sale hasta las 22:00.']];
-var D5={tease:'Mañana: un crucigrama con las piezas de la semana.',exp:'Camila estaba en cabina, al aire; Ramiro en la terraza, con la llave del técnico; Elena en el pasillo, atendiendo llamadas; y Tito en el depósito, con la llave maestra. A las 20:30, cuando salió la señal, cada uno estaba en su puesto.'};
-var st5=ls('f5',null)||{asig:{},ints:[],fin:false,perdido:false,t0:0,t1:0},msg5='';
+var PL=DATA.plano||{},GENTE=PL.gente,LUG=PL.lug,SOL5=PL.sol,INT5=3,PIST5=PL.pistas;
+var D5={tease:TEA[5],exp:PL.exp};
+var st5=ls(sk(5),null)||{asig:{},ints:[],fin:false,perdido:false,t0:0,t1:0},msg5='';
 if(!st5.asig)st5.asig={};if(!st5.ints)st5.ints=[];
 function vPlano(){
-  var h=cabecera(5,'Quién estaba dónde');
-  h+='<div class="cd-regla"><b>Armá el plano de las 20:30</b>, cuando salió la señal. Ubicá a cada persona en su lugar con las pruebas. Cada lugar tiene una sola persona. Tenés '+INT5+' intentos y después de cada uno te decimos cuántos acertaste.</div>';
+  var h=cabecera(5,TIT[5]);
+  h+='<div class="cd-regla">'+PL.regla+' Cada lugar tiene una sola persona. Tenés '+INT5+' intentos y después de cada uno te decimos cuántos acertaste.</div>';
   h+='<div class="cd-card"><h2>Las pruebas</h2><div class="cd-pistas">';PIST5.forEach(function(p){h+='<div class="cd-pista"><small>'+esc(p[0])+'</small>'+esc(p[1])+'</div>'});h+='</div></div>';
   h+='<div class="cd-card"><h2>El plano</h2><div class="pl">';
   GENTE.forEach(function(g){
@@ -256,7 +254,7 @@ function vPlano(){
   h+='</div>';
   if(!st5.fin){
     h+='<button class="cd-btn" id="cdVerif">VERIFICAR PLANO</button>'+(msg5?'<p class="cd-msg mal">'+esc(msg5)+'</p>':'')+'<p class="cd-nota">Intentos: '+st5.ints.length+' de '+INT5+'</p>'}
-  if(st5.ints.length){h+='<h3 class="cd-h3">Tus intentos</h3><div class="cd-pistas">';st5.ints.forEach(function(n,i){h+='<div class="cd-pista'+(n===4?'':' lock')+'"><small>Intento '+(i+1)+'</small>'+n+' de 4 en su lugar</div>'});h+='</div>'}
+  if(st5.ints.length){h+='<h3 class="cd-h3">Tus intentos</h3><div class="cd-pistas">';st5.ints.forEach(function(n,i){h+='<div class="cd-pista'+(n===GENTE.length?'':' lock')+'"><small>Intento '+(i+1)+'</small>'+n+' de '+GENTE.length+' en su lugar</div>'});h+='</div>'}
   h+='</div>';
   if(st5.fin)h+=cierre(5,st5,{exp:D5.exp,tease:D5.tease,lineas:''});
   return h+window.cdBarra(5)}
@@ -264,30 +262,25 @@ function tocaPl(g,l){
   if(st5.fin)return;msg5='';
   for(var k in st5.asig)if(k!==g&&st5.asig[k]===l)delete st5.asig[k];   // un lugar, una persona
   if(st5.asig[g]===l)delete st5.asig[g];else st5.asig[g]=l;
-  ss('f5',st5);vista()}
+  ss(sk(5),st5);vista()}
 function verificar(){
   if(st5.fin)return;
-  if(Object.keys(st5.asig).length<4){msg5='Falta ubicar a alguien.';vista();return}
+  if(Object.keys(st5.asig).length<GENTE.length){msg5='Falta ubicar a alguien.';vista();return}
   arranca(st5);var ok=0;GENTE.forEach(function(g){if(st5.asig[g.id]===SOL5[g.id])ok++});
   st5.ints.push(ok);ev('cd4_plano_intento',{aciertos:ok,n:st5.ints.length});
-  if(ok===4)ganar(5,st5);else if(st5.ints.length>=INT5)perder(5,st5);
-  ss('f5',st5);vista()}
+  if(ok===GENTE.length)ganar(5,st5);else if(st5.ints.length>=INT5)perder(5,st5);
+  ss(sk(5),st5);vista()}
 
 /* =====================  SÁBADO · EL CRUCIGRAMA  ===================== */
-var CW=[{n:1,dir:'v',r:0,c:1,w:'LLAVE',cl:'Se usó una maestra para abrir el estudio B, donde apareció la cinta.'},
- {n:2,dir:'v',r:0,c:3,w:'DISCO',cl:'Objeto de oro que desapareció el lunes.'},
- {n:3,dir:'v',r:0,c:7,w:'RADIO',cl:'Eco Sur es una, y es donde pasó todo.'},
- {n:4,dir:'v',r:1,c:5,w:'CABINA',cl:'Lugar desde donde Camila salía al aire.'},
- {n:5,dir:'h',r:4,c:0,w:'DEPOSITO',cl:'Allí colgaba el disco de oro antes de desaparecer.'}];
-var FIL6=7,COL6=8,SOL6={},PER6={},ORDEN6=[];
+var CR=DATA.cruci||{},CW=CR.words,FIL6=CR.fil,COL6=CR.col,SOL6={},PER6={};
 CW.forEach(function(p,i){for(var k=0;k<p.w.length;k++){var r=p.r+(p.dir==='v'?k:0),c=p.c+(p.dir==='h'?k:0),key=r+','+c;SOL6[key]=p.w[k];(PER6[key]=PER6[key]||[]).push(i);if(k===0)p.k0=key}});
-var D6={tease:'Mañana, domingo: El Gran Caso.',exp:'Las cinco palabras son las piezas de la semana: la LLAVE maestra, el DISCO de oro, la RADIO, la CABINA de Camila y el DEPOSITO. Al completar la grilla aparece una nota pegada en el depósito, donde colgaba el disco: «Temporizador programado: 20:30, cinta B-7».'};
-var st6=ls('f6',null)||{L:{},rev:0,fin:false,perdido:false,t0:0,t1:0};
+var D6={tease:TEA[6],exp:CR.exp};
+var st6=ls(sk(6),null)||{L:{},rev:0,fin:false,perdido:false,t0:0,t1:0};
 if(!st6.L)st6.L={};
-var curW6=4,sel6=CW[4].k0,mal6={},rendir6=false,MAXREV6=3,MAXPIS6=3;
+var curW6=CR.inicio||0,sel6=CW[curW6].k0,mal6={},rendir6=false,MAXREV6=3,MAXPIS6=3;
 function enPalabra(i){var p=CW[i],a=[];for(var k=0;k<p.w.length;k++)a.push((p.r+(p.dir==='v'?k:0))+','+(p.c+(p.dir==='h'?k:0)));return a}
 function vCruci(){
-  var h=cabecera(6,'El crucigrama del expediente');
+  var h=cabecera(6,TIT[6]);
   h+='<div class="cd-regla"><b>Completá el crucigrama.</b> Tocá una casilla y escribí con el teclado. Debajo del teclado tenés todas las definiciones. Podés pedir <b>REVISAR</b> para marcar los errores, pero cada revisión queda en tu resultado.</div>';
   h+='<div class="cd-card"><div class="cx">';
   var enP=st6.fin?[]:enPalabra(curW6);
@@ -326,11 +319,11 @@ function teclaCx(k){
   if(k==='BACK'){if(st6.L[sel6])delete st6.L[sel6];else if(pos>0){sel6=ws[pos-1];delete st6.L[sel6]}}
   else{st6.L[sel6]=k;if(pos<ws.length-1)sel6=ws[pos+1]}
   if(completo6())ganar(6,st6);
-  ss('f6',st6);vista()}
+  ss(sk(6),st6);vista()}
 function rendirse6(){
   if(st6.fin)return;
   if(!rendir6){rendir6=true;vista();return}
-  rendir6=false;arranca(st6);perder(6,st6);ss('f6',st6);vista()}
+  rendir6=false;arranca(st6);perder(6,st6);ss(sk(6),st6);vista()}
 function pista6(){
   if(st6.fin||(st6.pis||0)>=MAXPIS6)return;
   var ws=enPalabra(curW6),obj=null,i;
@@ -341,41 +334,23 @@ function pista6(){
   arranca(st6);st6.L[obj]=SOL6[obj];st6.pis=(st6.pis||0)+1;delete mal6[obj];sel6=obj;
   ev('cd4_crucigrama_pista',{n:st6.pis});
   if(completo6())ganar(6,st6);
-  ss('f6',st6);vista()}
+  ss(sk(6),st6);vista()}
 function revisar6(){
   if(st6.fin||st6.rev>=MAXREV6)return;arranca(st6);st6.rev++;mal6={};
   for(var k in st6.L)if(st6.L[k]!==SOL6[k])mal6[k]=1;
-  ev('cd4_crucigrama_revision',{n:st6.rev,errores:Object.keys(mal6).length});ss('f6',st6);vista()}
+  ev('cd4_crucigrama_revision',{n:st6.rev,errores:Object.keys(mal6).length});ss(sk(6),st6);vista()}
 
 /* ======================  DOMINGO · EL GRAN CASO  ====================== */
 /* Tres preguntas encadenadas. Las pruebas son datos crudos de la semana (sin conclusiones)
    y solo se desbloquean los días que resolviste. Dos errores en total cierran el caso. */
-var EXP7=[
- {d:0,src:'Lunes · Cámara de la terraza',t:'Una sola figura entre las 20:00 y las 21:00. Tito había dicho estar ahí con Ramiro.'},
- {d:0,src:'Lunes · Casa de empeño',t:'Recibió un disco de oro sin un rasguño, el martes a la mañana.'},
- {d:0,src:'Lunes · Agenda de Tito',t:'Ninguna salida ni mensaje con compañeros de la radio en los últimos seis meses.'},
- {d:1,src:'Martes · Casetera del estudio B',t:'Una cinta B-7, sin etiqueta, con la señal extraña que se escuchó el lunes a las 20:30.'},
- {d:2,src:'Miércoles · Mensaje del papel',t:'«'+PLANO+'».'},
- {d:3,src:'Jueves · Planilla del estudio B',t:'La cinta se grabó a las 19:45. El programa empezó a las 20:00, la señal salió a las 20:30 y el disco se vio vacío después de la señal.'},
- {d:4,src:'Viernes · Plano de las 20:30',t:'Camila en cabina, Ramiro en la terraza, Elena en el pasillo, Tito en el depósito.'},
- {d:4,src:'Viernes · Registro de portería',t:'A las 19:35 el conserje retiró la llave maestra, que abre el depósito y el estudio B.'},
- {d:4,src:'Viernes · Audio al aire',t:'Durante el programa, de 20:00 a 22:00, se escucha solo la voz de Camila.'},
- {d:4,src:'Viernes · Cámara del pasillo',t:'Camila entra a la cabina a las 19:40 y no sale hasta las 22:00.'},
- {d:5,src:'Sábado · Nota en el depósito',t:'«Temporizador programado: 20:30, cinta B-7».'}];
-var PREG7=[
- {q:'¿Quién grabó la cinta B-7?',ops:[{id:'c',n:'Camila Ortiz',r:'Locutora'},{id:'r',n:'Ramiro Blanco',r:'Técnico de sonido'},{id:'e',n:'Elena Vidal',r:'Productora'},{id:'t',n:'Tito Gómez',r:'Conserje'}],resp:'t',
-  no:{c:'No: la cámara del pasillo la ubica en cabina desde las 19:40 y la cinta se grabó a las 19:45.',r:'No: la llave maestra la retiró el conserje, no Ramiro.',e:'No: la llave maestra la retiró el conserje, no Elena.'}},
- {q:'¿Cómo salió la señal a las 20:30?',ops:[{id:'a',n:'Camila la emitió en vivo'},{id:'b',n:'La cinta se reprodujo sola'},{id:'c',n:'La transmitieron desde la terraza'}],resp:'b',
-  no:{a:'No: durante el programa solo se escucha la voz de Camila. La señal misteriosa no era ella.',c:'No: en la terraza había una sola persona, con la antena. Ahí no se transmite nada.'}},
- {q:'¿Para qué quería Tito esa señal?',ops:[{id:'fama',n:'Fama'},{id:'venganza',n:'Venganza'},{id:'distraccion',n:'Distraer a todos'}],resp:'distraccion',
-  no:{fama:'No: nadie se llevó crédito ni apareció en la señal.',venganza:'No: el disco se vendió sin un rasguño, no se lo rompió ni se lo expuso.'}}];
+var GR=DATA.gran||{},EXP7=GR.exp7,PREG7=GR.preg;
 var VIDAS7=2;
-var D7={tease:'Mañana arranca una semana nueva de expedientes.',exp:'Tito retiró la llave maestra a las 19:35 y grabó la cinta B-7 a las 19:45. Dejó un temporizador programado y, a las 20:30, la cinta se reprodujo sola mientras todos miraban la señal. El disco de oro desapareció poco después. La señal llegó antes de ser enviada: era la distracción.'};
-var st7=ls('f7',null)||{q:0,err:0,tach:{},fin:false,perdido:false,t0:0,t1:0,fallo:''},conf7='';
+var D7={tease:TEA[7],exp:GR.exp};
+var st7=ls(sk(7),null)||{q:0,err:0,tach:{},fin:false,perdido:false,t0:0,t1:0,fallo:''},conf7='';
 if(!st7.tach)st7.tach={};
 function vGran(){
   var fr=ls('frag_'+semanaDe(hoy),[]);
-  var h=cabecera(7,'La señal fantasma');
+  var h=cabecera(7,TIT[7]);
   h+='<div class="cd-regla"><b>Cierre de la semana.</b> Son tres preguntas encadenadas. Usá las pruebas que reuniste de lunes a viernes: solo ves las de los días que resolviste. <b>Dos errores y se cierra el caso.</b></div>';
   h+='<div class="cd-card"><h2>Tu expediente de la semana</h2><div class="cd-pistas">';
   EXP7.forEach(function(p){if(fr.indexOf(p.d)>=0)h+='<div class="cd-pista"><small>'+esc(p.src)+'</small>'+esc(p.t)+'</div>';else h+='<div class="cd-pista lock"><small>'+esc(p.src)+'</small>🔒 No resolviste ese día</div>'});
@@ -415,7 +390,7 @@ function enviarFrase(){
   fal.forEach(function(i){var inp=document.querySelector('[data-fw="'+i+'"]'),v=inp?inp.value:'';f.vals[i]=v;if(norm(v)===norm(FRASE[i]))ok++;else mal.push(i)});
   f.ints++;f.mal=mal;ev('cd4_frase_intento',{n:f.ints,aciertos:ok,faltaban:fal.length});
   if(!mal.length){f.ok=true;ev('cd4_frase_completa',{faltaban:fal.length})}
-  ss('f7',st7);vista()}
+  ss(sk(7),st7);vista()}
 function tocaGran(key){
   if(st7.fin)return;
   var pr=key.split(':'),i=+pr[0],id=pr[1];if(i!==st7.q)return;
@@ -423,7 +398,7 @@ function tocaGran(key){
   conf7='';arranca(st7);var P=PREG7[i];
   if(id===P.resp){st7.q++;if(st7.q>=PREG7.length)ganar(7,st7)}
   else{st7.err++;st7.tach[key]=1;if(st7.err>=VIDAS7){st7.fallo=id;perder(7,st7)}}
-  ss('f7',st7);vista()}
+  ss(sk(7),st7);vista()}
 
 /* --- despachador --- */
 var VISTAS={2:vClave,3:vCifrado,4:vTiempo,5:vPlano,6:vCruci,7:vGran};
@@ -438,7 +413,7 @@ app.addEventListener('click',function(e){
   if(e.target.closest('#cdPista')){pista6();return}
   if(e.target.closest('#cdRendir')){rendirse6();return}
   if(e.target.closest('#cdFrase')){enviarFrase();return}
-  t=e.target.closest('[data-disc]');if(t){st3.disc=mod(st3.disc+(+t.getAttribute('data-disc')),26);ss('f3',st3);vista();return}
+  t=e.target.closest('[data-disc]');if(t){st3.disc=mod(st3.disc+(+t.getAttribute('data-disc')),26);ss(sk(3),st3);vista();return}
   if(e.target.closest('#cdProbar')){probar();return}
   t=e.target.closest('[data-ev]');if(t){tocaEv(t.getAttribute('data-ev'));return}
   t=e.target.closest('[data-pl]');if(t&&!t.disabled){var pp=t.getAttribute('data-pl').split(':');tocaPl(pp[0],pp[1]);return}
