@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Caso del Día — un misterio nuevo cada día | Archivo Cero</title>
+<meta name="description" content="Un expediente nuevo cada día, de lunes a domingo. Cada día es un juego distinto —lógica, palabras, cifrados, tiempo— y todos cuentan la misma historia. Resolvelos y ganá un descuento.">
+<link rel="canonical" href="https://archivo0.com.ar/caso-del-dia">
+<meta property="og:title" content="El Caso del Día | Archivo Cero">
+<meta property="og:description" content="Un misterio nuevo cada día, con una historia que dura toda la semana.">
+<meta property="og:url" content="https://archivo0.com.ar/caso-del-dia">
+<meta property="og:locale" content="es_AR">
+<meta name="theme-color" content="#0a0806">
+<link rel="icon" href="https://res.cloudinary.com/drur0y2ga/image/upload/w_96,q_auto/v1782446862/WhatsApp_Image_2026-05-26_at_22.39.51_knby76.jpg">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-143QZJR0HW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-143QZJR0HW');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilos-sitio.css">
+<style>
+.cd{max-width:760px;margin:0 auto;padding:1.2rem 1rem 3rem;overflow-x:clip}
+.cd-top{text-align:center;margin-bottom:1.2rem}
+.cd-kicker{font-family:"Courier Prime",monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#d4a017;margin:0 0 .85rem}
+.cd h1{font-family:"Bebas Neue",cursive;font-size:clamp(2.6rem,10vw,4.4rem);line-height:.95;letter-spacing:.03em;margin:0 0 .5rem;padding-top:.2rem;animation:none!important;opacity:1!important;transform:none!important;max-width:none;color:#f0ece0}
+.cd h1 .a{color:#c0392b}
+.cd-titulo{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:rgba(240,236,224,.88);margin:.1rem 0 1rem}
+.cd-meta{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto;border:1px solid rgba(240,236,224,.16);background:#14110e}
+.cd-meta>div{padding:.65rem .3rem;border-right:1px solid rgba(240,236,224,.12);display:flex;flex-direction:column;gap:.25rem;align-items:center}
+.cd-meta>div:last-child{border-right:0}
+.cd-meta small{font-family:"Courier Prime",monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,236,224,.5)}
+.cd-meta b{font-family:"Bebas Neue",cursive;font-size:1.5rem;letter-spacing:.06em;color:#d4a017;font-weight:400;line-height:1}
+.cd-meta b.rg{font-size:1.05rem;padding-top:.3rem}
+.cd-regla{margin:1.1rem 0 1.2rem;border:1px solid rgba(212,160,23,.45);background:rgba(212,160,23,.06);padding:.85rem 1rem;font-family:"Courier Prime",monospace;font-size:.92rem;line-height:1.5;color:#f0ece0;text-align:center}
+.cd-regla b{color:#d4a017}
+.cd-card{border:1px solid rgba(240,236,224,.14);background:#14110e;padding:1.2rem 1.25rem;margin-bottom:1.1rem}
+.cd-card h2{font-family:"Bebas Neue",cursive;font-size:1.6rem;letter-spacing:.05em;margin:0 0 .6rem;color:#f0ece0}
+.cd-escena{font-family:Georgia,serif;font-size:1.05rem;line-height:1.75;color:rgba(240,236,224,.9)}
+.cd-sos{display:grid;gap:.7rem}
+.cd-sus{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;align-items:start;border:1px solid rgba(240,236,224,.16);background:#0f0d0b;padding:.9rem 1rem;position:relative;transition:opacity .25s}
+.cd-av{grid-row:span 3;width:48px;height:48px;border-radius:50%;border:2px solid rgba(240,236,224,.4);display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",cursive;font-size:1.5rem;color:#f0ece0;background:#1a1612}
+.cd-sn{font-family:"Bebas Neue",cursive;font-size:1.35rem;letter-spacing:.05em;line-height:1;color:#f0ece0}
+.cd-sr{font-family:"Courier Prime",monospace;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:#d4a017}
+.cd-sd{font-family:Georgia,serif;font-style:italic;font-size:1.02rem;line-height:1.55;color:rgba(240,236,224,.92);margin-top:.15rem}
+.cd-acu{grid-column:1/-1;margin-top:.55rem;font-family:"Courier Prime",monospace;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;background:transparent;color:#e2604f;border:1px solid rgba(226,96,79,.6);padding:.6rem;cursor:pointer;width:100%}
+.cd-acu:hover{background:rgba(192,57,43,.14)}
+.cd-acu.conf{background:#c0392b;color:#fff;border-color:#c0392b}
+.cd-sus.off{opacity:.38}
+.cd-sus.off .cd-sn,.cd-sus.off .cd-sd{text-decoration:line-through}
+.cd-sus.off .cd-acu{display:none}
+.cd-sus.off::after{content:'DESCARTADO';position:absolute;right:.8rem;top:.7rem;font-family:"Courier Prime",monospace;font-size:.62rem;letter-spacing:.2em;color:#e2604f}
+.cd-sus.culp{border-color:#c0392b;background:rgba(192,57,43,.12)}
+.cd-sus.culp::after{content:'CULPABLE';position:absolute;right:.8rem;top:.7rem;font-family:"Courier Prime",monospace;font-size:.62rem;letter-spacing:.2em;color:#e2604f;font-weight:700}
+.cd-sos.fin .cd-acu{display:none}
+.cd-pistas{display:grid;gap:.6rem}
+.cd-pista{border-left:3px solid #d4a017;background:#0f0d0b;padding:.75rem .95rem;font-size:1rem;line-height:1.55;animation:cdIn .45s ease both}
+.cd-pista small{display:block;font-family:"Courier Prime",monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:#d4a017;margin-bottom:.25rem}
+.cd-pista.lock{border-left-color:rgba(240,236,224,.2);color:rgba(240,236,224,.4);font-family:"Courier Prime",monospace;font-size:.84rem;animation:none}
+.cd-pista.lock small{color:rgba(240,236,224,.35)}
+@keyframes cdIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cd-btn{font-family:"Courier Prime",monospace;font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;background:#d4a017;color:#0b0907;border:0;padding:.9rem 1.2rem;cursor:pointer;width:100%;margin-top:.8rem}
+.cd-btn:hover{background:#e8b82a}
+.cd-btn.sec{background:transparent;color:#f0ece0;border:1px solid rgba(240,236,224,.4)}
+.cd-btn.sec:hover{border-color:#f0ece0;background:rgba(240,236,224,.06)}
+.cd-nota{font-family:"Courier Prime",monospace;font-size:.72rem;color:rgba(240,236,224,.55);margin:.55rem 0 0;text-align:center}
+.cd-res{border:2px solid #d4a017;background:linear-gradient(180deg,rgba(212,160,23,.1),#14110e 55%);padding:1.3rem 1.25rem;margin-bottom:1.1rem;text-align:center}
+.cd-res.no{border-color:rgba(240,236,224,.4);background:#14110e}
+.cd-res h2{font-family:"Bebas Neue",cursive;font-size:2.4rem;letter-spacing:.05em;margin:0 0 .3rem;color:#d4a017}
+.cd-res.no h2{color:#f0ece0}
+.cd-emo{font-size:1.8rem;letter-spacing:.2rem;margin:.3rem 0}
+.wd{max-width:21rem;margin:.2rem auto 0}
+.wd-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.4rem 0}
+.wd-t{aspect-ratio:1;display:grid;place-items:center;font-family:"Bebas Neue",cursive;font-size:2.1rem;color:#f0ece0;border:1px solid rgba(240,236,224,.22);background:#0f0d0b}
+.wd-t.lleno{border-color:rgba(240,236,224,.6)}
+.wd-t.c2,.wd-ley.c2{background:#d4a017;color:#0b0907;border-color:#d4a017}
+.wd-t.c1,.wd-ley.c1{background:rgba(192,57,43,.45);border-color:#c0392b}
+.wd-t.c0,.wd-ley.c0{background:#1d1915;color:rgba(240,236,224,.4);border-color:#1d1915}
+.wd-ley{padding:.05rem .4rem;font-size:.74rem;border:1px solid transparent}
+.wd-kb{margin-top:1rem;display:grid;gap:.4rem}
+.wd-kr{display:flex;gap:.3rem;justify-content:center}
+.wd-k{flex:1;max-width:2.4rem;min-width:0;height:2.9rem;border:1px solid rgba(240,236,224,.25);background:#14110e;color:#f0ece0;font-family:"Courier Prime",monospace;font-weight:700;font-size:.9rem;cursor:pointer;padding:0}
+.wd-k.wide{max-width:4.2rem;font-size:.62rem;letter-spacing:.06em}
+.wd-k:hover{border-color:#d4a017}
+.wd-k.c2{background:#d4a017;color:#0b0907;border-color:#d4a017}
+.wd-k.c1{background:rgba(192,57,43,.45);border-color:#c0392b}
+.wd-k.c0{background:#0a0908;color:rgba(240,236,224,.25);border-color:#1d1915}
+.cd-cifra{font-family:"Courier Prime",monospace;font-weight:700;font-size:1.35rem;letter-spacing:.18em;line-height:1.8;color:#f0ece0;word-break:break-word;margin:.2rem 0;text-align:center}
+.dk{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin:.4rem 0}
+.dk-b{width:3.2rem;height:3.2rem;border-radius:50%;border:1px solid rgba(240,236,224,.4);background:#14110e;color:#f0ece0;font-size:1.6rem;cursor:pointer}
+.dk-b:hover{border-color:#d4a017;color:#d4a017}
+.dk-n{text-align:center;min-width:5rem}
+.dk-n small{display:block;font-family:"Courier Prime",monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#d4a017}
+.dk-n b{font-family:"Bebas Neue",cursive;font-size:3rem;font-weight:400;line-height:1;color:#f0ece0}
+.pl{display:grid;gap:.6rem}
+.pl-f{border:1px solid rgba(240,236,224,.16);background:#0f0d0b;padding:.7rem .8rem}
+.pl-p b{font-family:"Bebas Neue",cursive;font-weight:400;font-size:1.3rem;letter-spacing:.05em;color:#f0ece0}
+.pl-p small{display:block;font-family:"Courier Prime",monospace;font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:#d4a017}
+.pl-l{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin-top:.5rem}
+.pl-b{font-family:"Courier Prime",monospace;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;padding:.55rem .1rem;min-height:44px;border:1px solid rgba(240,236,224,.25);background:#14110e;color:rgba(240,236,224,.8);cursor:pointer}
+.pl-b:hover:not(:disabled){border-color:#d4a017}
+.pl-b.on{background:#d4a017;color:#0b0907;border-color:#d4a017;font-weight:700}
+.pl-b:disabled{cursor:default}
+.cx{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:22rem;margin:.2rem auto}
+.cx-x{aspect-ratio:1;background:transparent}
+.cx-c{aspect-ratio:1;position:relative;display:grid;place-items:center;font-family:"Bebas Neue",cursive;font-size:1.6rem;color:#f0ece0;background:#14110e;border:1px solid rgba(240,236,224,.3);padding:0;cursor:pointer}
+.cx-c i{position:absolute;top:2px;left:4px;font-family:"Courier Prime",monospace;font-style:normal;font-size:.55rem;color:#d4a017}
+.cx-c.enw{background:rgba(212,160,23,.14);border-color:rgba(212,160,23,.5)}
+.cx-c.sel{background:#d4a017;color:#0b0907;border-color:#d4a017}
+.cx-c.sel i{color:#0b0907}
+.cx-c.mal{background:rgba(192,57,43,.45);border-color:#c0392b;color:#fff}
+.cx-c.ok{background:rgba(212,160,23,.18);border-color:#d4a017;color:#d4a017;cursor:default}
+.cd-prog{margin:0 0 .9rem;text-align:center}
+.cd-prog>small{display:block;font-family:"Courier Prime",monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#d4a017;margin-bottom:.2rem}
+.cd-frag span.hoy{border-style:dashed;border-color:#d4a017;color:#d4a017}
+.cd-intro{border:1px solid rgba(212,160,23,.4);background:rgba(212,160,23,.05);margin:0 0 1.1rem}
+.cd-intro summary{cursor:pointer;padding:.75rem 1rem;font-family:"Courier Prime",monospace;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#d4a017;list-style:none}
+.cd-intro summary::-webkit-details-marker{display:none}
+.cd-intro summary::before{content:"+ ";}
+.cd-intro[open] summary::before{content:"– ";}
+.cd-intro-c{padding:0 1rem .9rem}
+.cd-intro-c p{font-family:Georgia,serif;font-size:.98rem;line-height:1.65;color:rgba(240,236,224,.9);margin:.5rem 0}
+@media (max-width:480px){
+.cd-kicker{letter-spacing:.14em;font-size:.62rem}
+.cd-prog>small{letter-spacing:.1em;font-size:.6rem}
+.cd-prog .cd-frag{gap:.28rem}
+.cd-prog .cd-frag span{font-size:1rem;padding:.08rem .4rem;letter-spacing:.04em}
+.cd-intro summary{padding:.65rem .85rem;font-size:.72rem}
+.cd-intro-c{padding:0 .85rem .75rem}
+.cd-intro-c p{font-size:.9rem;line-height:1.55}
+}
+.cd-nl{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 0}
+.cd-nl input[type=email]{flex:1 1 220px;min-width:0;background:#0b0907;border:1px solid rgba(240,236,224,.3);color:#f0ece0;padding:.9rem 1rem;font-family:"Courier Prime",monospace;font-size:.92rem;border-radius:0}
+.cd-nl input[type=email]:focus{outline:0;border-color:#d4a017}
+.cd-nl .cd-btn{width:auto;margin-top:0;flex:0 0 auto}
+.cd-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cx-in{width:7.5rem;font-family:"Bebas Neue",cursive;font-size:1.25rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:.15rem .4rem;border:1px solid #d4a017;background:#0f0d0b;color:#f0ece0;outline:none}
+.cx-in:focus{background:#1a1612}
+.cx-in.mal{border-color:#c0392b;background:rgba(192,57,43,.2)}
+.cx-activa{margin:.8rem 0 0;border-left:3px solid #f0ece0;background:#1a1612;padding:.7rem .9rem;font-size:1rem;line-height:1.5}
+.cx-activa small{display:block;font-family:"Courier Prime",monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:#d4a017;margin-bottom:.2rem}
+.cx-ayudas{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.cx-ayudas .cd-btn{margin-top:.8rem;font-size:.7rem;padding:.8rem .4rem}
+button.cx-def{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border-top:0;border-right:0;border-bottom:0}
+button.cx-def.act{background:#1a1612;border-left-color:#f0ece0}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.tl li{display:flex;gap:.8rem;align-items:center;border:1px solid #d4a017;background:rgba(212,160,23,.08);padding:.7rem .9rem;font-size:1rem;line-height:1.4;animation:cdIn .4s ease both}
+.tl li span{font-family:"Bebas Neue",cursive;font-size:1.5rem;color:#d4a017;min-width:1.4rem}
+.tl li.falta{border-color:rgba(240,236,224,.3);background:transparent;opacity:.7}
+.cd-cupon{margin-top:.8rem;border:2px dashed #d4a017;padding:.8rem;text-align:center;background:rgba(212,160,23,.08)}
+.cd-cupon small{display:block;font-family:"Courier Prime",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#d4a017}
+.cd-cupon b{font-family:"Bebas Neue",cursive;font-size:2rem;font-weight:400;letter-spacing:.12em;color:#f0ece0}
+.cd-cupon span{display:block;font-family:"Courier Prime",monospace;font-size:.68rem;color:rgba(240,236,224,.55)}
+.cd-sen{display:block;margin-top:.45rem;padding-top:.4rem;border-top:1px dashed rgba(240,236,224,.25);font-family:"Courier Prime",monospace;font-size:.78rem;line-height:1.5;color:#e2604f}
+.cd-sello{display:inline-block;transform:rotate(-6deg);border:3px double #d4a017;color:#d4a017;padding:.35rem .9rem .3rem;margin:.6rem 0 .9rem;font-family:"Bebas Neue",cursive;line-height:1;text-align:center;animation:cdSello .45s cubic-bezier(.2,1.6,.4,1) both}
+.cd-sello.perdido{border-color:#c0392b;color:#e2604f}
+.cd-sello.perdido b{letter-spacing:.3em}
+.cd-sello b{display:block;font-size:1.7rem;letter-spacing:.14em;font-weight:400}
+.cd-sello b i{font-style:normal;color:#f0ece0}
+.cd-sello small{display:block;font-family:"Courier Prime",monospace;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;margin-top:.25rem}
+@keyframes cdSello{0%{opacity:0;transform:rotate(-6deg) scale(1.45)}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
+.cd-res p{font-family:Georgia,serif;font-size:1.02rem;line-height:1.7;color:rgba(240,236,224,.92);margin:.5rem 0;text-align:left}
+.cd-res .cd-ex{border-top:1px solid rgba(240,236,224,.18);margin-top:.9rem;padding-top:.8rem}
+.cd-res .cd-ex small{display:block;font-family:"Courier Prime",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#d4a017;margin-bottom:.2rem;text-align:left}
+.cd-frag{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.6rem 0}
+.cd-frag span{font-family:"Bebas Neue",cursive;font-size:1.25rem;letter-spacing:.08em;padding:.15rem .65rem;border:1px solid rgba(240,236,224,.25);color:rgba(240,236,224,.3)}
+.cd-frag span.ok{border-color:#d4a017;color:#d4a017;background:rgba(212,160,23,.08)}
+.cd-frag span.nuevo{animation:cdIn .6s ease both;background:#d4a017;color:#0b0907}
+.cd-tease{font-family:"Courier Prime",monospace;font-size:.85rem;color:rgba(240,236,224,.8);margin-top:.9rem;text-align:center}
+.cd-dom{text-align:center;padding:1.6rem 1.2rem}
+.cd-dom h2{font-size:2.2rem;color:#d4a017}
+.cd-dom p{font-family:Georgia,serif;line-height:1.7;color:rgba(240,236,224,.9)}
+.cd-test{margin:1.6rem 0 0;border:1px dashed rgba(212,160,23,.5);padding:.7rem 1rem;font-family:"Courier Prime",monospace;font-size:.76rem;color:rgba(240,236,224,.8);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.cd-test a,.cd-test button{font-family:inherit;font-size:.74rem;color:#f0ece0;background:transparent;border:1px solid rgba(240,236,224,.3);padding:.35rem .75rem;border-radius:999px;cursor:pointer;text-decoration:none}
+.cd-test a:hover,.cd-test button:hover{border-color:#f0ece0}
+.cd-paso{font-family:"Courier Prime",monospace;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#d4a017;margin:0 0 .15rem}
+.cd-h3{font-family:"Courier Prime",monospace;font-weight:700;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,236,224,.6);margin:1.1rem 0 .5rem}
+button.cd-sus{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
+button.cd-sus:hover:not(:disabled){border-color:#d4a017}
+button.cd-sus:disabled,button.cd-op:disabled{cursor:default}
+.cd-sus .cd-tocar,.cd-op .cd-tocar{grid-column:1/-1;font-family:"Courier Prime",monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(240,236,224,.45);margin-top:.5rem}
+.cd-porque{grid-column:1/-1;display:block;margin-top:.55rem;font-family:Georgia,serif;font-size:.95rem;line-height:1.55;color:rgba(240,236,224,.95);border-top:1px dashed rgba(240,236,224,.25);padding-top:.5rem;font-style:normal}
+.cd-porque b{color:#e2604f;font-family:"Courier Prime",monospace;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.cd-porque.ok b{color:#d4a017}
+.cd-sus.off .cd-sn,.cd-sus.off .cd-sd{text-decoration:line-through}
+.cd-sus.off{opacity:.55}
+.cd-sus.off::after,.cd-sus.culp::after{content:none}
+.cd-sus.off .cd-porque{opacity:1}
+.cd-sus.culp{border-color:#d4a017;background:rgba(212,160,23,.1)}
+.cd-ops{display:grid;gap:.6rem}
+.cd-op{width:100%;text-align:left;font:inherit;color:#f0ece0;background:#0f0d0b;border:1px solid rgba(240,236,224,.2);padding:.95rem 1rem;cursor:pointer;display:grid}
+.cd-op:hover:not(:disabled){border-color:#d4a017}
+.cd-op .cd-on{font-family:"Bebas Neue",cursive;font-size:1.5rem;letter-spacing:.06em;color:#f0ece0}
+.cd-op.off{opacity:.55}.cd-op.off .cd-on{text-decoration:line-through}
+.cd-op.culp{border-color:#d4a017;background:rgba(212,160,23,.1)}
+.cd-msg{margin:.8rem 0 0;padding:.7rem .9rem;border-left:3px solid #d4a017;background:rgba(212,160,23,.08);font-family:"Courier Prime",monospace;font-size:.84rem;line-height:1.5}
+.cd-msg.mal{border-left-color:#e2604f;background:rgba(192,57,43,.1);animation:cdShake .35s}
+@keyframes cdShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.cd-ronda.hecha{border-color:rgba(212,160,23,.4)}
+.cd-conf{grid-column:1/-1;margin-top:.55rem;padding:.6rem .75rem;border:1px solid #c0392b;background:rgba(192,57,43,.14);font-family:"Courier Prime",monospace;font-size:.8rem;line-height:1.5;color:#f0ece0;display:block}
+.cd-conf b{color:#e2604f}
+.cd-sus.conf,.cd-op.conf{border-color:#c0392b}
+.cd-sus.fail,.cd-op.fail{border-color:#c0392b;background:rgba(192,57,43,.14)}
+.cd-sus.fail .cd-sn,.cd-sus.fail .cd-sd{text-decoration:none}
+.cd-nivel{font-family:"Courier Prime",monospace;font-style:normal;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;background:#c0392b;color:#fff;padding:.18rem .5rem;margin-left:.4rem;vertical-align:middle}
+button.cd-pista.cerrada{width:100%;text-align:left;font:inherit;color:rgba(240,236,224,.9);cursor:pointer;border:0;border-left:3px solid #d4a017;background:#0f0d0b;padding:.75rem .95rem;animation:none}
+button.cd-pista.cerrada:hover{background:#1a1612}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="/" aria-label="Archivo Cero — volver al inicio">
+    <img src="https://res.cloudinary.com/drur0y2ga/image/upload/w_96,q_auto/v1782446862/WhatsApp_Image_2026-05-26_at_22.39.51_knby76.jpg" alt="Archivo Cero" class="nav-logo-img" width="32" height="32">
+    Archivo<span>_</span>Cero
+  </a>
+  <div class="nav-right">
+    <a class="nav-cta" href="/#validacion">✓ Validar caso</a>
+    <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Menú" aria-expanded="false" aria-controls="navDropdown"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+  </div>
+</nav>
+<div class="nav-dropdown" id="navDropdown">
+  <p class="dropdown-label">Navegación</p>
+  <ul class="dropdown-nav">
+    <li><a href="/#que-es"><span class="nav-item-number">01</span><span class="nav-item-title">¿Qué es Archivo Cero®?</span><span class="nav-item-arrow">→</span></a></li>
+    <li><a href="/#casos"><span class="nav-item-number">02</span><span class="nav-item-title">Casos</span><span class="nav-item-arrow">→</span></a></li>
+    <li><a href="/preguntas-frecuentes"><span class="nav-item-number">03</span><span class="nav-item-title">Preguntas frecuentes</span><span class="nav-item-arrow">→</span></a></li>
+    <li><a href="/guias"><span class="nav-item-number">04</span><span class="nav-item-title">Guías</span><span class="nav-item-arrow">→</span></a></li>
+  </ul>
+  <div class="dropdown-footer"><a href="mailto:hola@archivo0.com.ar">hola@archivo0.com.ar</a><a href="https://www.instagram.com/archivocero0/" target="_blank" rel="noopener">Instagram</a></div>
+</div>
+
+<main id="contenido">
+<div class="section-topbar"><a class="back-btn" href="/">← Volver al inicio</a></div>
+<div class="cd" id="cd"></div>
+</main>
+<footer>
+  <div class="footer-top">
+    <div><a class="footer-logo" href="/">Archivo<span>_</span>Cero</a><p class="footer-tagline">Misterios para resolver</p></div>
+    <div class="footer-contact"><p>Contacto</p><a href="mailto:hola@archivo0.com.ar">hola@archivo0.com.ar</a></div>
+  </div>
+  <p class="footer-bottom">© 2026 Archivo Cero®. Todos los derechos reservados.</p>
+</footer>
+<script>window.CD_PROD=true;</script>
+<script src="/casos-del-dia-datos.js"></script>
+<script src="/casos-del-dia-formatos.js"></script>
+<script>
+try{sessionStorage.setItem('acIntroVista','1')}catch(e){}
+function toggleMenu(){var o=document.getElementById('navDropdown').classList.toggle('open');var t=document.getElementById('menuToggle');t.classList.toggle('active',o);t.setAttribute('aria-expanded',String(o))}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('navDropdown').classList.remove('open')}});
+
+/* =====================  EL CASO DEL DÍA · TACHÁ CON LÓGICA  ===================== */
+(function(){
+'use strict';
+var TZ='America/Argentina/Buenos_Aires', K='cd4_', INICIO='2026-11-30'; // lunes
+var URL_CASOS_GRATIS='/caso-gratis';
+
+/* --- Casos y semanas: vienen de /casos-del-dia-datos.js --- */
+var CASOS=window.CD_CASOS||[], SEMANAS=window.CD_SEMANAS||[], FRASE=[], CASO_SEMANA={nombre:'',url:'/'};
+
+/* --- utilidades --- */
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ls(k,def){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):def}catch(e){return def}}
+function ss(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}
+var Q=new URLSearchParams(window.CD_PROD?'':location.search);
+var DIA=window.CD_DIA||0;
+if(window.CD_PAUSA)return;
+if([2,3,4,5,6,7].indexOf(DIA)>=0)return;            // martes, miércoles, jueves, viernes y domingo: casos-del-dia-formatos.js
+if(DIA===1)Q.set('caso','1');
+function hoyBA(){return Q.get('hoy')||new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date())}
+function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function dias(a,b){return Math.round((utc(b)-utc(a))/864e5)}
+function dow(s){return new Date(utc(s)).getUTCDay()} // 0=dom
+function mod(a,n){return((a%n)+n)%n}
+function nCasoHoy(){var d=dias(INICIO,hoyBA()),n=0;for(var i=0;i<=d;i++){if(dow(new Date(utc(INICIO)+i*864e5).toISOString().slice(0,10))!==0)n++}return Math.max(n,1)}
+function semanaDe(f){return Math.floor(dias(INICIO,f)/7)}
+function quedan(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=+x.value});var s=86400-(o.hour%24*3600+o.minute*60+o.second);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(function(x){return String(x).padStart(2,'0')}).join(':')}
+function rango(n){return n>=30?'Comisario/a':n>=15?'Inspector/a':n>=5?'Detective':'Aprendiz'}
+function tiempo(ms){var s=Math.max(1,Math.round(ms/1000)),m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0')}
+
+/* --- estado --- */
+var hoy=hoyBA(), esDom=Q.has('dom')||(!Q.get('caso')&&dow(hoy)===0);
+var nExp=Q.get('caso')?+Q.get('caso'):nCasoHoy();
+var caso=(DIA===6&&window.CD_SAB_SEMANA1)?window.CD_SAB_SEMANA1:CASOS[mod(nExp-1,CASOS.length)];
+var semIdx=mod(Q.get('caso')?Math.floor((nExp-1)/6):semanaDe(hoy),Math.max(SEMANAS.length,1));
+if(SEMANAS[semIdx]){FRASE=SEMANAS[semIdx].frase;CASO_SEMANA=SEMANAS[semIdx].caso}
+var diaSem=Q.get('caso')?mod(nExp-1,6):(dow(hoy)+6)%7; // 0=lunes ... 5=sábado
+var stKey=DIA?'c_d'+DIA:'c_'+(Q.get('caso')?'t'+nExp:hoy);
+function nuevoEstado(){return{r:0,fin:false,t0:0,t1:0,ron:caso.rondas.map(function(R){return{op:R.abrir?[]:R.pistas.map(function(_,k){return k}),x:[],done:false}})}}
+var st=ls(stKey,null);if(!st||!st.ron||st.ron.length!==caso.rondas.length)st=nuevoEstado();
+var conf=null;
+
+function racha(){return ls('racha',{ult:'',n:0,total:0})}
+function registrarResuelto(){
+  var r=racha(),ayer=new Date(utc(hoy)-864e5).toISOString().slice(0,10);
+  if(r.ult!==hoy){r.n=(r.ult===ayer)?r.n+1:1;r.ult=hoy;r.total=(r.total||0)+1;ss('racha',r)}
+  var sem=semanaDe(hoy),fr=ls('frag_'+sem,[]);var nuevo=fr.indexOf(diaSem)<0;if(nuevo){fr.push(diaSem);ss('frag_'+sem,fr)}return nuevo}
+function arrancaReloj(){if(!st.t0)st.t0=Date.now()}
+
+/* --- lógica --- */
+function opcionesDe(i){var R=caso.rondas[i];return R.ops||caso.sos.map(function(s){return{id:s.id,n:s.n}})}
+function razon(i,id){var R=caso.rondas[i],op=st.ron[i].op;for(var a=0;a<op.length;a++){var d=R.pistas[op[a]].desc;for(var j=0;j<d.length;j++)if(d[j].id===id)return d[j].p}return null}
+function razonFinal(i,id){var R=caso.rondas[i];for(var k=0;k<R.pistas.length;k++){var d=R.pistas[k].desc;for(var j=0;j<d.length;j++)if(d[j].id===id)return d[j].p}return ''}
+function quedanVivos(i){var x=st.ron[i].x;return opcionesDe(i).filter(function(o){return x.indexOf(o.id)<0})}
+function hayModoB(){return caso.rondas.some(function(R){return !!R.abrir})}
+
+/* --- render --- */
+var app=$('#cd');
+function emojis(){var s='';st.ron.forEach(function(r,i){var R=caso.rondas[i];if(!R.abrir)return;for(var k=0;k<R.pistas.length;k++)s+=(i<=st.r&&r.op.indexOf(k)>=0)?'■':'□';s+=' '});return s.trim()}
+function textoCompartir(){
+  var e=emojis(),t=tiempo((st.t1||Date.now())-(st.t0||Date.now()));
+  return 'El Caso del Día · Expediente #'+nExp+(caso.nivel?' ('+caso.nivel+')':'')+'\n'+(e?e+' ':'')+(st.perdido?'✕ CASO PERDIDO':'ARCHIVO_CERO · CASO CERRADO en '+t)+'\narchivo0.com.ar/caso-del-dia'}
+
+function bloqueFrag(fr,nuevo){
+  var h='<div class="cd-card"><h2>Misterio de la semana</h2><p class="cd-nota" style="text-align:left;margin:0 0 .4rem">Cada caso resuelto revela una palabra. Con las 7 armás la frase de la semana y ganás un código de descuento para <a href="'+CASO_SEMANA.url+'" style="color:#d4a017">'+CASO_SEMANA.nombre+'</a>.</p><div class="cd-frag">';
+  FRASE.forEach(function(w,i){var ok=fr.indexOf(i)>=0;h+='<span class="'+(ok?(i===nuevo?'ok nuevo':'ok'):'')+'">'+(ok?esc(w):'•••')+'</span>'});
+  h+='</div>';
+  if(FRASE.length&&fr.length>=FRASE.length)h+=(window.cdCuponHtml?window.cdCuponHtml():'');
+  return h+'</div>'}
+function testBox(){if(DIA)return window.cdBarra(DIA);var l='';for(var n=1;n<=CASOS.length;n++)l+='<a href="?caso='+n+'">'+n+'</a>';return '<div class="cd-test">🧪 PRUEBA · caso: '+l+'<a href="?dom">domingo</a><button id="cdReset">borrar mi avance</button></div>'}
+
+function vista(){
+  var r=racha(),sem=semanaDe(hoy),fr=ls('frag_'+sem,[]);
+  var h='<div class="cd-top"><p class="cd-kicker">// Archivo Cero® · un expediente por día</p><h1>El <span class="a">Caso</span> del Día</h1>';
+  if(esDom){
+    h+='<p class="cd-titulo">Domingo · El Gran Caso</p></div>';
+    h+='<div class="cd-card cd-dom"><h2>EL GRAN CASO</h2><p>Los domingos no hay interrogatorio rápido: hay <b>un caso grande</b>, para pensar con calma y cerrar el misterio de la semana.</p><p style="color:rgba(240,236,224,.6);font-size:.9rem">(Está en preparación. Mientras tanto, podés ver la versión de prueba.)</p><a class="cd-btn sec" href="/caso-del-dia-prueba" style="display:block;text-align:center;text-decoration:none">VER PRUEBA DEL GRAN CASO</a></div>';
+    h+=bloqueFrag(fr,-1);h+=testBox();app.innerHTML=h;return}
+  h+='<p class="cd-titulo">«'+esc(caso.titulo)+'»'+(caso.nivel?' <span class="cd-nivel">'+esc(caso.nivel)+'</span>':'')+'</p>';
+  h+='<div class="cd-meta"><div><small>Expediente</small><b>#'+nExp+'</b></div><div><small>Próximo en</small><b id="cdCuenta">'+quedan()+'</b></div><div><small>Racha</small><b>'+r.n+'</b></div><div><small>Rango</small><b class="rg">'+rango(r.total||0)+'</b></div></div></div>';
+  h+=(window.cdContextoHtml?window.cdContextoHtml(DIA):'');
+  h+='<div class="cd-regla"><b>Descartá con lógica.</b> Una coartada solo vale si cubre la hora del robo, y no todas las pruebas sirven. <b>Si descartás al culpable, se cierra el caso.</b> Cuando quede uno solo, es la respuesta.</div>';
+  h+='<div class="cd-card"><h2>La escena</h2><p class="cd-escena">'+esc(caso.escena)+'</p></div>';
+  for(var i=0;i<caso.rondas.length;i++){if(i>st.r)break;h+=ronda(i)}
+  if(st.fin)h+=resultado(fr);else h+=bloqueFrag(fr,-1);
+  h+=testBox();
+  app.innerHTML=h}
+
+function ronda(i){
+  var R=caso.rondas[i],S=st.ron[i],cur=(i===st.r),h='';
+  var rev=!!(st.perdido&&st.fallo&&st.fallo.r===i),cerrada=S.done||st.fin,motivo=!!R.ops;
+  function pie(id,nombre){
+    var off=S.x.indexOf(id)>=0,win=(S.done||rev)&&id===R.resp;
+    if(off){var pr=S.por&&S.por[id];return '<div class="cd-porque"><b>Descartado.</b> '+esc(pr||'Correcto: era inocente.')+'</div>'}
+    if(rev&&id===st.fallo.id)return '<div class="cd-porque"><b>Era el culpable.</b> '+(motivo?'Ese era el motivo real.':'No se lo podía descartar.')+'</div>';
+    if(win)return '<div class="cd-porque ok"><b>'+(motivo?(rev?'Era este el motivo.':'¡Ese es el motivo!'):(rev?'Era '+esc(nombre)+'.':'¡Es '+esc(nombre.split(' ')[0])+'!'))+'</b></div>';
+    if(cur&&!cerrada){
+      if(conf===id)return '<div class="cd-conf">¿Descartar'+(motivo?' «'+esc(nombre)+'»':' a '+esc(nombre.split(' ')[0]))+'? Si '+(motivo?'era el motivo real':'era el culpable')+', <b>se cierra el caso</b>. Tocá de nuevo para confirmar.</div>';
+      return '<div class="cd-tocar">Tocá para descartar</div>'}
+    return ''}
+  h+='<div class="cd-card cd-ronda'+(S.done?' hecha':'')+'"><p class="cd-paso">Pregunta '+(i+1)+' de '+caso.rondas.length+'</p><h2>'+esc(R.q)+'</h2>';
+  if(i===1){var cu=caso.sos.filter(function(s){return s.id===caso.rondas[0].resp})[0];h+='<p class="cd-nota" style="text-align:left;margin:-.2rem 0 .8rem">El culpable es <b style="color:#d4a017">'+esc(cu.n)+'</b>. Ahora, el motivo.</p>'}
+  if(!motivo){
+    h+='<div class="cd-sos">';
+    caso.sos.forEach(function(s){
+      var off=S.x.indexOf(s.id)>=0,win=(S.done||rev)&&s.id===R.resp,fl=rev&&s.id===st.fallo.id;
+      var cl='cd-sus'+(off?' off':'')+(win?' culp':'')+(fl?' fail':'')+(conf===s.id?' conf':'');
+      h+='<button type="button" class="'+cl+'" data-op="'+s.id+'" '+((cerrada||!cur)?'disabled':'')+'><div class="cd-av">'+esc(s.n.charAt(0))+'</div><div class="cd-sn">'+esc(s.n)+'</div><div class="cd-sr">'+esc(s.r)+'</div><div class="cd-sd">'+esc(s.d)+'</div>'+pie(s.id,s.n)+'</button>'});
+    h+='</div>'
+  }else{
+    h+='<div class="cd-ops">';
+    R.ops.forEach(function(o){
+      var off=S.x.indexOf(o.id)>=0,win=(S.done||rev)&&o.id===R.resp,fl=rev&&o.id===st.fallo.id;
+      h+='<button type="button" class="cd-op'+(off?' off':'')+(win?' culp':'')+(fl?' fail':'')+(conf===o.id?' conf':'')+'" data-op="'+o.id+'" '+((cerrada||!cur)?'disabled':'')+'><span class="cd-on">'+esc(o.n)+'</span>'+pie(o.id,o.n)+'</button>'});
+    h+='</div>'}
+  h+='<h3 class="cd-h3">'+(R.abrir?'Pruebas':'Las pistas')+'</h3>';
+  if(R.abrir)h+='<p class="cd-nota" style="text-align:left;margin:0 0 .6rem">Modo investigación: hay '+R.pistas.length+' pruebas y solo podés abrir '+R.abrir+'. <b style="color:#d4a017">'+(cerrada&&st.fin&&!S.done?'':'Te quedan '+Math.max(0,R.abrir-S.op.length)+'.')+'</b> Elegí cuáles revisar.</p>';
+  h+='<div class="cd-pistas">';
+  var libres=R.abrir?R.abrir-S.op.length:0;
+  for(var k=0;k<R.pistas.length;k++){
+    var P=R.pistas[k],abierta=S.op.indexOf(k)>=0;
+    if(abierta)h+='<div class="cd-pista"><small>'+esc(P.src)+'</small>'+esc(P.t)+((st.fin&&P.sen)?'<span class="cd-sen">'+esc(P.sen)+'</span>':'')+'</div>';
+    else if(!R.abrir)h+='';
+    else if(st.fin||!cur)h+='<div class="cd-pista lock"><small>'+esc(P.src)+' · sin abrir</small>'+(st.fin?esc(P.t):'🔒')+'</div>';
+    else if(libres<=0)h+='<div class="cd-pista lock"><small>'+esc(P.src)+'</small>🔒 Sin aperturas</div>';
+    else h+='<button type="button" class="cd-pista cerrada" data-abrir="'+k+'"><small>'+esc(P.src)+'</small>🔒 Tocá para abrir</button>'}
+  h+='</div>';
+  if(cur&&S.done&&!st.fin)h+='<button class="cd-btn" id="cdSig">Siguiente pregunta →</button>';
+  h+='</div>';
+  return h}
+
+function resultado(fr){
+  var cu=caso.sos.filter(function(s){return s.id===caso.rondas[0].resp})[0];
+  var mo=caso.rondas[1].ops.filter(function(o){return o.id===caso.rondas[1].resp})[0];
+  var h,t=tiempo((st.t1||Date.now())-(st.t0||Date.now())),e=emojis();
+  if(st.perdido){
+    h='<div class="cd-res no"><h2>CASO PERDIDO</h2><div class="cd-sello perdido"><b>✕ ✕ ✕</b><small>Expediente #'+nExp+' · sin resolver</small></div>'+(e?'<div class="cd-emo">'+e+'</div>':'')+'<p style="text-align:center">Descartaste al culpable y el caso se cierra. Mañana hay otro.</p><p style="text-align:center">Era <b style="color:#d4a017">'+esc(cu.n)+'</b> · motivo: <b style="color:#d4a017">'+esc(mo.n)+'</b></p>';
+    h+='<div class="cd-ex"><small>Cómo se resolvía</small><p>'+esc(caso.exp)+'</p></div></div>';
+    h+=bloqueFrag(fr,-1)+'<p class="cd-nota" style="margin:-.6rem 0 1rem">Hoy no sumás palabra a la frase.</p>'}
+  else{
+    h='<div class="cd-res"><h2>CASO RESUELTO</h2><div class="cd-sello"><b>ARCHIVO<i>_</i>CERO</b><small>Caso cerrado · Expediente #'+nExp+'</small></div>'+(e?'<div class="cd-emo">'+e+'</div>':'')+'<p style="text-align:center"><b style="color:#d4a017">'+esc(cu.n)+'</b> · motivo: <b style="color:#d4a017">'+esc(mo.n)+'</b></p><p style="text-align:center">Resuelto en <b style="color:#d4a017">'+t+'</b>.</p>';
+    h+='<div class="cd-ex"><small>Cómo se resolvía</small><p>'+esc(caso.exp)+'</p></div></div>';
+    h+=bloqueFrag(fr,st.nuevoFrag?diaSem:-1)}
+  h+='<button class="cd-btn" id="cdShare">Compartir mi resultado</button>';
+  h+='<div class="cd-card" style="margin-top:1.1rem;text-align:center"><h2>¿Querés un caso entero?</h2><p class="cd-escena" style="font-size:.98rem">Probá dos casos completos <b style="color:#d4a017">gratis</b>: uno en PDF y otro interactivo online.</p><a class="cd-btn" id="cdCta" href="'+URL_CASOS_GRATIS+'" style="display:block;text-align:center;text-decoration:none">PEDIR LOS CASOS GRATIS</a></div>';
+  h+=(window.cdNewsHtml?window.cdNewsHtml():'');
+  h+='<p class="cd-tease">'+esc((DIA&&window.CD_TEASE&&window.CD_TEASE[DIA])||caso.tease)+'</p>';
+  return h}
+
+/* --- acciones --- */
+function terminar(perdido,i,id){
+  st.fin=true;st.t1=Date.now();
+  if(perdido){st.perdido=true;st.fallo={r:i,id:id};ev('cd4_perdido',{expediente:nExp,ronda:i+1})}
+  else{st.nuevoFrag=registrarResuelto();ev('cd4_resuelto',{expediente:nExp,segundos:Math.round((st.t1-(st.t0||st.t1))/1000)})}}
+function descartar(id){
+  var i=st.r,S=st.ron[i],R=caso.rondas[i];
+  if(S.done||st.fin||S.x.indexOf(id)>=0)return;
+  if(conf!==id){conf=id;vista();return}
+  conf=null;arrancaReloj();
+  if(id===R.resp){terminar(true,i,id);ss(stKey,st);vista();var rr=$('.cd-res');if(rr)window.scrollTo({top:rr.getBoundingClientRect().top+scrollY-70,behavior:'smooth'});return}
+  S.x.push(id);S.por=S.por||{};S.por[id]=razon(i,id)||'';ev('cd4_descarte',{expediente:nExp,ronda:i+1});
+  if(quedanVivos(i).length===1){S.done=true;ev('cd4_ronda_resuelta',{expediente:nExp,ronda:i+1,abiertas:S.op.length});
+    if(i===caso.rondas.length-1)terminar(false)}
+  ss(stKey,st);vista()}
+function abrirPrueba(k){
+  var i=st.r,S=st.ron[i],R=caso.rondas[i];
+  if(!R.abrir||S.done||st.fin||S.op.indexOf(k)>=0||S.op.length>=R.abrir)return;
+  arrancaReloj();S.op.push(k);conf=null;ev('cd4_prueba',{expediente:nExp,ronda:i+1,prueba:R.pistas[k].src});ss(stKey,st);vista()}
+function siguiente(){if(!st.ron[st.r].done)return;st.r++;conf=null;ss(stKey,st);vista();var c=document.querySelectorAll('.cd-ronda');if(c[st.r])window.scrollTo({top:c[st.r].getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}
+function compartir(){
+  var t=textoCompartir();ev('cd4_compartir',{expediente:nExp});
+  if(navigator.share){navigator.share({text:t}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){var b=$('#cdShare');b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Compartir mi resultado'},1800)})}}
+
+app.addEventListener('click',function(e){
+  var o=e.target.closest('[data-op]');if(o&&!o.disabled){descartar(o.getAttribute('data-op'));return}
+  var a=e.target.closest('[data-abrir]');if(a){abrirPrueba(+a.getAttribute('data-abrir'));return}
+  if(e.target.closest('#cdSig')){siguiente();return}
+  if(e.target.closest('#cdShare')){compartir();return}
+  if(e.target.closest('#cdCta')){ev('cd4_cta_gratis',{expediente:nExp});return}
+  if(e.target.closest('#cdReset')){if(confirm('¿Borrar todo tu avance de prueba?')){try{Object.keys(localStorage).filter(function(k){return k.indexOf(K)===0}).forEach(function(k){localStorage.removeItem(k)})}catch(x){}st=nuevoEstado();conf=null;vista()}}
+});
+setInterval(function(){var c=$('#cdCuenta');if(c)c.textContent=quedan()},1000);
+ev('cd4_vista',{expediente:nExp,domingo:esDom?1:0});
+vista();
+})();
+</script>
+</body>
+</html>
