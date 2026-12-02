@@ -2531,10 +2531,21 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
 
   <!-- EL CASO DEL DÍA -->
   <a href="/caso-del-dia" class="cd-strip" aria-label="El Caso del Día: un misterio nuevo cada día">
-    <span class="cd-strip-tag">Nuevo</span>
-    <span class="cd-strip-txt">El Caso del Día · un misterio nuevo cada día, de lunes a domingo</span>
+    <span class="cd-strip-tag" id="cdStripTag">Nuevo</span>
+    <span class="cd-strip-txt" id="cdStripTxt">El Caso del Día · un misterio nuevo cada día, de lunes a domingo</span>
     <span class="btn-arrow">→</span>
   </a>
+  <script>
+  /* "Hoy toca": muestra el formato del día mientras haya semanas cargadas en El Caso del Día (8 semanas desde el 30/11/2026) */
+  (function(){try{
+    var F=['El Gran Caso','Interrogatorio','La clave','El cifrado','La línea de tiempo','El plano','El crucigrama'];
+    var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires'}).format(new Date()),p=hoy.split('-'),i='2026-11-30'.split('-');
+    var utc=function(a){return Date.UTC(+a[0],+a[1]-1,+a[2])},d=Math.round((utc(p)-utc(i))/864e5);
+    if(d>=0&&d<56){var w=new Date(utc(p)).getUTCDay();
+      document.getElementById('cdStripTag').textContent='Hoy toca';
+      document.getElementById('cdStripTxt').textContent=F[w]+' · jugá el Caso del Día';}
+  }catch(e){}})();
+  </script>
 
   <!-- STATS BAND -->
   <div class="hero-stats-band">

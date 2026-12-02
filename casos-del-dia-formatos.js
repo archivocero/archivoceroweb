@@ -14,6 +14,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function ls(k,def){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):def}catch(e){return def}}
 function ss(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
 function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}
+function once(k,n,p){try{if(!ls('ev_'+k,0)){ss('ev_'+k,1);ev(n,p)}}catch(e){}}   // evento una sola vez por navegador
 function hoyBA(){return Q.get('hoy')||new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date())}
 function utc(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
 function dias(a,b){return Math.round((utc(b)-utc(a))/864e5)}
@@ -70,7 +71,7 @@ document.addEventListener('submit',function(e){
   setTimeout(function(){ss('news_ok',true);var c=f.closest('.cd-card');if(c)c.outerHTML=window.cdNewsHtml()},500)});
 /* --- contexto de la semana: "Semana N · Día X de 7", frase con tus palabras y tarjeta de qué es esto --- */
 var introAbierta=!ls('intro_visto',false);ss('intro_visto',true);
-document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='cdIntro'){introAbierta=e.target.open;ev('cd4_intro_'+(introAbierta?'abrir':'cerrar'),{})}},true);
+document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='cdIntro'&&e.target.open!==introAbierta){introAbierta=e.target.open;ev('cd4_intro_'+(introAbierta?'abrir':'cerrar'),{})}},true);   // solo cuenta cuando la persona la abre o la cierra (no cada vez que se redibuja la pantalla)
 window.cdContextoHtml=function(d){
   if(!d)return '';
   var si=Math.max(0,semanaDe(hoy)),S=(window.CD_SEMANAS||[])[mod(si,Math.max((window.CD_SEMANAS||[]).length,1))]||{frase:[],caso:{nombre:'',url:'/'}};
@@ -118,13 +119,13 @@ function bloqueFrag(fr,nuevo){
   var h='<div class="cd-card"><h2>Misterio de la semana</h2><p class="cd-nota" style="text-align:left;margin:0 0 .4rem">Cada caso resuelto revela una palabra. Con las 7 armás la frase de la semana y ganás un código de descuento para <a href="'+CASO.url+'" style="color:#d4a017">'+CASO.nombre+'</a>.</p><div class="cd-frag">';
   FRASE.forEach(function(w,i){var ok=fr.indexOf(i)>=0;h+='<span class="'+(ok?(i===nuevo?'ok nuevo':'ok'):'')+'">'+(ok?esc(w):'•••')+'</span>'});
   h+='</div>';
-  if(fr.length>=FRASE.length&&FRASE.length)h+=window.cdCuponHtml();
+  if(fr.length>=FRASE.length&&FRASE.length){h+=window.cdCuponHtml();once('semana_'+semanaDe(hoy),'cd4_semana_completa',{semana:semanaDe(hoy)})}
   return h+'</div>'}
 function cabeceraBase(d,titulo){
   var r=racha();
   return '<div class="cd-top"><p class="cd-kicker">// Archivo Cero® · un expediente por día</p><h1>El <span class="a">Caso</span> del Día</h1><p class="cd-titulo">'+LARGO[d]+' · '+NOM[d]+'<br>«'+esc(titulo)+'»</p><div class="cd-meta"><div><small>Expediente</small><b>#'+d+'</b></div><div><small>Próximo en</small><b id="cdCuenta">'+quedan()+'</b></div><div><small>Racha</small><b>'+r.n+'</b></div><div><small>Rango</small><b class="rg">'+rango(r.total||0)+'</b></div></div></div>'}
 function cabecera(d,titulo){return cabeceraBase(d,titulo)+window.cdContextoHtml(d)}
-function arranca(st){if(!st.t0)st.t0=Date.now()}
+function arranca(st){if(!st.t0){st.t0=Date.now();ev('cd4_inicio',{expediente:DIA,formato:NOM[DIA]})}}
 
 /* --- cierre común (resultado, compartir, CTA, tease) --- */
 function cierre(d,st,o){
@@ -139,9 +140,10 @@ function cierre(d,st,o){
   h+=window.cdNewsHtml();
   h+='<p class="cd-tease">'+esc(o.tease)+'</p>';
   return h}
+function progSem(){var fr=ls('frag_'+semanaDe(hoy),[]),s='';for(var i=0;i<7;i++)s+=fr.indexOf(i)>=0?'■':'□';return s+' '+fr.length+'/7'}
 function textoCompartir(d,st,lineas){
   var t=tiempo((st.t1||Date.now())-(st.t0||Date.now()));
-  return 'El Caso del Día · Expediente #'+d+' ('+NOM[d]+')\n'+(lineas?lineas+'\n':'')+(st.perdido?'✕ CASO PERDIDO':'ARCHIVO_CERO · CASO CERRADO en '+t)+'\narchivo0.com.ar/caso-del-dia'}
+  return 'El Caso del Día · Expediente #'+d+' ('+NOM[d]+')\n'+(lineas?lineas+'\n':'')+(st.perdido?'✕ CASO PERDIDO':'ARCHIVO_CERO · CASO CERRADO en '+t)+'\nSemana: '+progSem()+' · Racha: '+racha().n+'\nhttps://archivo0.com.ar/caso-del-dia?utm_source=share&utm_medium=resultado'}
 function ganar(d,st){st.fin=true;st.t1=Date.now();st.nuevo=registrar(d-1);ev('cd4_resuelto',{expediente:d,formato:NOM[d],segundos:Math.round((st.t1-(st.t0||st.t1))/1000)})}
 function perder(d,st){st.fin=true;st.t1=Date.now();st.perdido=true;ev('cd4_perdido',{expediente:d,formato:NOM[d]})}
 
@@ -420,7 +422,7 @@ app.addEventListener('click',function(e){
   if(e.target.closest('#cdVerif')){verificar();return}
   t=e.target.closest('[data-gran]');if(t&&!t.disabled){tocaGran(t.getAttribute('data-gran'));return}
   if(e.target.closest('#cdShare')){
-    var txt=textoCompartir(DIA,ESTADOS[DIA](),LINEAS[DIA]());ev('cd4_compartir',{expediente:DIA});
+    var txt=textoCompartir(DIA,ESTADOS[DIA](),LINEAS[DIA]());ev('cd4_compartir',{expediente:DIA,metodo:navigator.share?'nativo':'copiar',resultado:ESTADOS[DIA]().perdido?'perdido':'resuelto'});
     if(navigator.share){navigator.share({text:txt}).catch(function(){})}
     else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){var b=$('#cdShare');b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Compartir mi resultado'},1800)})}
     return}
@@ -434,6 +436,7 @@ document.addEventListener('keydown',function(e){
   else if(/^[a-zñA-ZÑ]$/.test(e.key)){fn(e.key.toUpperCase())}
 });
 setInterval(function(){var c=$('#cdCuenta');if(c)c.textContent=quedan()},1000);
-ev('cd4_vista',{expediente:DIA,formato:NOM[DIA]});
+ev('cd4_vista',{expediente:DIA,formato:NOM[DIA],racha:racha().n,dias_jugados:racha().total||0,semana:semanaDe(hoy)});
+once('primera_visita','cd4_primera_visita',{expediente:DIA});
 vista();
 })();

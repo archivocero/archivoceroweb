@@ -6,10 +6,20 @@
 <title>El Caso del Día — un misterio nuevo cada día | Archivo Cero</title>
 <meta name="description" content="Un expediente nuevo cada día, de lunes a domingo. Cada día es un juego distinto —lógica, palabras, cifrados, tiempo— y todos cuentan la misma historia. Resolvelos y ganá un descuento.">
 <link rel="canonical" href="https://archivo0.com.ar/caso-del-dia">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Archivo Cero">
 <meta property="og:title" content="El Caso del Día | Archivo Cero">
-<meta property="og:description" content="Un misterio nuevo cada día, con una historia que dura toda la semana.">
+<meta property="og:description" content="Un misterio nuevo cada día, con una historia que dura toda la semana. 7 días, 7 formatos, gratis.">
 <meta property="og:url" content="https://archivo0.com.ar/caso-del-dia">
 <meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://archivo0.com.ar/og-caso-del-dia.png">
+<meta property="og:image:alt" content="El Caso del Día de Archivo Cero: 7 días, 7 formatos">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El Caso del Día | Archivo Cero">
+<meta name="twitter:description" content="Un misterio nuevo cada día, con una historia que dura toda la semana. 7 días, 7 formatos, gratis.">
+<meta name="twitter:image" content="https://archivo0.com.ar/og-caso-del-dia.png">
 <meta name="theme-color" content="#0a0806">
 <link rel="icon" href="https://res.cloudinary.com/drur0y2ga/image/upload/w_96,q_auto/v1782446862/WhatsApp_Image_2026-05-26_at_22.39.51_knby76.jpg">
 <!-- Google tag (gtag.js) -->
@@ -237,7 +247,7 @@ button.cd-pista.cerrada:hover{background:#1a1612}
 <footer>
   <div class="footer-top">
     <div><a class="footer-logo" href="/">Archivo<span>_</span>Cero</a><p class="footer-tagline">Misterios para resolver</p></div>
-    <div class="footer-contact"><p>Contacto</p><a href="mailto:hola@archivo0.com.ar">hola@archivo0.com.ar</a></div>
+    <div class="footer-contact"><p>Contacto</p><a href="mailto:hola@archivo0.com.ar">hola@archivo0.com.ar</a><br><a href="/preguntas-frecuentes">¿Dudas? Preguntas frecuentes</a></div>
   </div>
   <p class="footer-bottom">© 2026 Archivo Cero®. Todos los derechos reservados.</p>
 </footer>
@@ -265,6 +275,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function ls(k,def){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):def}catch(e){return def}}
 function ss(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
 function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}
+function once(k,n,p){try{if(!ls('ev_'+k,0)){ss('ev_'+k,1);ev(n,p)}}catch(e){}}   // evento una sola vez por navegador
 var Q=new URLSearchParams(window.CD_PROD?'':location.search);
 var DIA=window.CD_DIA||0;
 if(window.CD_PAUSA)return;
@@ -299,7 +310,7 @@ function registrarResuelto(){
   var r=racha(),ayer=new Date(utc(hoy)-864e5).toISOString().slice(0,10);
   if(r.ult!==hoy){r.n=(r.ult===ayer)?r.n+1:1;r.ult=hoy;r.total=(r.total||0)+1;ss('racha',r)}
   var sem=semanaDe(hoy),fr=ls('frag_'+sem,[]);var nuevo=fr.indexOf(diaSem)<0;if(nuevo){fr.push(diaSem);ss('frag_'+sem,fr)}return nuevo}
-function arrancaReloj(){if(!st.t0)st.t0=Date.now()}
+function arrancaReloj(){if(!st.t0){st.t0=Date.now();ev('cd4_inicio',{expediente:nExp,formato:'Interrogatorio'})}}
 
 /* --- lógica --- */
 function opcionesDe(i){var R=caso.rondas[i];return R.ops||caso.sos.map(function(s){return{id:s.id,n:s.n}})}
@@ -311,15 +322,16 @@ function hayModoB(){return caso.rondas.some(function(R){return !!R.abrir})}
 /* --- render --- */
 var app=$('#cd');
 function emojis(){var s='';st.ron.forEach(function(r,i){var R=caso.rondas[i];if(!R.abrir)return;for(var k=0;k<R.pistas.length;k++)s+=(i<=st.r&&r.op.indexOf(k)>=0)?'■':'□';s+=' '});return s.trim()}
+function progSem(){var fr=ls('frag_'+semanaDe(hoy),[]),s='';for(var i=0;i<7;i++)s+=fr.indexOf(i)>=0?'■':'□';return s+' '+fr.length+'/7'}
 function textoCompartir(){
   var e=emojis(),t=tiempo((st.t1||Date.now())-(st.t0||Date.now()));
-  return 'El Caso del Día · Expediente #'+nExp+(caso.nivel?' ('+caso.nivel+')':'')+'\n'+(e?e+' ':'')+(st.perdido?'✕ CASO PERDIDO':'ARCHIVO_CERO · CASO CERRADO en '+t)+'\narchivo0.com.ar/caso-del-dia'}
+  return 'El Caso del Día · Expediente #'+nExp+(caso.nivel?' ('+caso.nivel+')':'')+'\n'+(e?e+' ':'')+(st.perdido?'✕ CASO PERDIDO':'ARCHIVO_CERO · CASO CERRADO en '+t)+'\nSemana: '+progSem()+' · Racha: '+racha().n+'\nhttps://archivo0.com.ar/caso-del-dia?utm_source=share&utm_medium=resultado'}
 
 function bloqueFrag(fr,nuevo){
   var h='<div class="cd-card"><h2>Misterio de la semana</h2><p class="cd-nota" style="text-align:left;margin:0 0 .4rem">Cada caso resuelto revela una palabra. Con las 7 armás la frase de la semana y ganás un código de descuento para <a href="'+CASO_SEMANA.url+'" style="color:#d4a017">'+CASO_SEMANA.nombre+'</a>.</p><div class="cd-frag">';
   FRASE.forEach(function(w,i){var ok=fr.indexOf(i)>=0;h+='<span class="'+(ok?(i===nuevo?'ok nuevo':'ok'):'')+'">'+(ok?esc(w):'•••')+'</span>'});
   h+='</div>';
-  if(FRASE.length&&fr.length>=FRASE.length)h+=(window.cdCuponHtml?window.cdCuponHtml():'');
+  if(FRASE.length&&fr.length>=FRASE.length){h+=(window.cdCuponHtml?window.cdCuponHtml():'');once('semana_'+semanaDe(hoy),'cd4_semana_completa',{semana:semanaDe(hoy)})}
   return h+'</div>'}
 function testBox(){if(DIA)return window.cdBarra(DIA);var l='';for(var n=1;n<=CASOS.length;n++)l+='<a href="?caso='+n+'">'+n+'</a>';return '<div class="cd-test">🧪 PRUEBA · caso: '+l+'<a href="?dom">domingo</a><button id="cdReset">borrar mi avance</button></div>'}
 
@@ -422,7 +434,7 @@ function abrirPrueba(k){
   arrancaReloj();S.op.push(k);conf=null;ev('cd4_prueba',{expediente:nExp,ronda:i+1,prueba:R.pistas[k].src});ss(stKey,st);vista()}
 function siguiente(){if(!st.ron[st.r].done)return;st.r++;conf=null;ss(stKey,st);vista();var c=document.querySelectorAll('.cd-ronda');if(c[st.r])window.scrollTo({top:c[st.r].getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}
 function compartir(){
-  var t=textoCompartir();ev('cd4_compartir',{expediente:nExp});
+  var t=textoCompartir();ev('cd4_compartir',{expediente:nExp,metodo:navigator.share?'nativo':'copiar',resultado:st.perdido?'perdido':'resuelto'});
   if(navigator.share){navigator.share({text:t}).catch(function(){})}
   else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){var b=$('#cdShare');b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Compartir mi resultado'},1800)})}}
 
@@ -435,7 +447,8 @@ app.addEventListener('click',function(e){
   if(e.target.closest('#cdReset')){if(confirm('¿Borrar todo tu avance de prueba?')){try{Object.keys(localStorage).filter(function(k){return k.indexOf(K)===0}).forEach(function(k){localStorage.removeItem(k)})}catch(x){}st=nuevoEstado();conf=null;vista()}}
 });
 setInterval(function(){var c=$('#cdCuenta');if(c)c.textContent=quedan()},1000);
-ev('cd4_vista',{expediente:nExp,domingo:esDom?1:0});
+ev('cd4_vista',{expediente:nExp,domingo:esDom?1:0,racha:racha().n,dias_jugados:racha().total||0,semana:semanaDe(hoy)});
+once('primera_visita','cd4_primera_visita',{expediente:nExp});
 vista();
 })();
 </script>
