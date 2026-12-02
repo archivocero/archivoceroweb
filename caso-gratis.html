@@ -56,6 +56,8 @@ h1.cg-titulo{font-family:"Bebas Neue",cursive;font-size:clamp(3rem,10vw,6.4rem);
 .cg-form input:focus{outline:0;border-color:#00bcbc}
 .cg-form button{width:100%;background:#d4a017;color:#0b0907;border:1px solid #d4a017;padding:1.05rem 1.4rem;font-family:"Courier Prime",monospace;font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:0}
 .cg-form button:hover{background:#e8b82a}
+.cg-form label.cg-chk{display:flex;align-items:flex-start;gap:.7rem;margin:0 0 1.1rem;cursor:pointer;font-family:"Courier Prime",monospace;font-size:.78rem;line-height:1.5;color:rgba(240,236,224,.8)}
+.cg-form .cg-chk input{flex:0 0 auto;width:18px;height:18px;margin:.15rem 0 0;accent-color:#d4a017;cursor:pointer}
 .cg-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .cg-nota{font-family:"Courier Prime",monospace;font-size:.68rem;letter-spacing:.03em;line-height:1.6;color:rgba(240,236,224,.55);margin:1rem 0 0}
 .cg-err{font-family:"Courier Prime",monospace;font-size:.78rem;color:#e2604f;margin:-.4rem 0 1rem;min-height:1em}
@@ -137,10 +139,11 @@ h1.cg-titulo{font-family:"Bebas Neue",cursive;font-size:clamp(3rem,10vw,6.4rem);
           <input type="text" name="email_address_check" value="" class="cg-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="locale" value="es">
           <input type="hidden" name="html_type" value="simple">
+          <label class="cg-chk"><input type="checkbox" name="lists_25[]" value="7"><span>Quiero recibir novedades, nuevos casos y descuentos de Archivo Cero. Puedo darme de baja cuando quiera.</span></label>
           <p class="cg-err" id="cgErr" role="alert"></p>
           <button type="submit">Acceder gratis →</button>
         </form>
-        <p class="cg-nota">Al pedir el acceso aceptás recibir mails de Archivo Cero (casos nuevos y promociones). Sin spam, y te das de baja cuando quieras.</p>
+        <p class="cg-nota">Al pedir el acceso te mandamos el caso y unos mails de seguimiento. Sin spam, y te das de baja cuando quieras.</p>
       </div>
       <div id="cgOk" class="cg-ok" hidden>
         <h2>🔓 Acceso habilitado</h2>
