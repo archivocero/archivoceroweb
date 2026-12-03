@@ -5,6 +5,7 @@
  <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-143QZJR0HW"></script>
 <script>
+  try{if(/[?&]interno=1/.test(location.search))localStorage.setItem('ac_interno','1');if(/[?&]interno=0/.test(location.search))localStorage.removeItem('ac_interno');if(localStorage.getItem('ac_interno')==='1')window['ga-disable-G-143QZJR0HW']=true}catch(e){}
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
