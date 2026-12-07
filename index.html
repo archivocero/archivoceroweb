@@ -308,7 +308,7 @@
 
   .hero-body {
     max-width: 46ch; font-size: 1.05rem; line-height: 1.85;
-    color: var(--paper-dim);
+    color: rgba(240,236,224,0.88);
     animation: fadeUp 0.8s ease 0.28s both; letter-spacing: 0.01em;
   }
 
@@ -344,6 +344,33 @@
   .hero-btn-secondary:hover { background: rgba(240,236,224,0.04); }
   .hero-btn-ghost { background: transparent; color: var(--muted); }
   .hero-btn-ghost:hover { color: var(--paper); background: rgba(240,236,224,0.02); }
+  /* Botones del inicio: gratis (amarillo), pack (rojo de marca), qué es (discreto) */
+  .hero-actions .hero-btn-go { background: rgba(212,160,23,0.14); color: #e8b82a; font-weight: 700; }
+  .hero-actions .hero-btn-go:hover { background: rgba(212,160,23,0.28); box-shadow: 0 4px 28px rgba(212,160,23,0.2); color: #f4c93a; }
+  .hero-actions .hero-btn-pack { background: #c0392b; color: #f0ece0; font-weight: 700; }
+  .hero-actions .hero-btn-pack:hover { background: #d44636; box-shadow: 0 4px 28px rgba(192,57,43,0.3); color: #fff; }
+  .hero-actions .hero-btn-pack .hero-antes { opacity: 0.75; }
+  .hero-actions .hero-btn-ghost { color: rgba(240,236,224,0.78); }
+  /* Botón principal bajo el párrafo del encabezado */
+  .hero-cta {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 1.1rem;
+    margin-top: 1.9rem; padding: 1.05rem 1.7rem;
+    background: #d4a017; color: #0b0907; text-decoration: none;
+    font-family: "Courier Prime", monospace; font-weight: 700; font-size: 0.82rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.18s;
+    animation: fadeUp 0.8s ease 0.5s both;
+  }
+  .hero-cta:hover { background: #e8b82a; box-shadow: 0 4px 28px rgba(212,160,23,0.28); transform: translateY(-1px); }
+  .hero-cta:hover .btn-arrow { transform: translateX(5px); }
+  .hero-cta .btn-arrow { font-size: 1.05rem; }
+  @media (max-width: 640px) { .hero-cta { display: flex; width: 100%; box-sizing: border-box; margin-top: 1.5rem; } }
+  /* Escritorio: que el botón principal entre completo en la primera pantalla */
+  @media (min-width: 900px) {
+    .hero h1 { font-size: clamp(4.5rem, min(15vw, 19vh), 11.5rem); }
+    .hero .hero-divider { margin: 1.4rem 0 1.1rem; }
+    .hero .hero-cta { margin-top: 1.4rem; }
+  }
   .cd-strip {
     display: flex; align-items: center; justify-content: center; gap: 1rem;
     padding: 1.05rem 1.5rem; margin-bottom: 2.5rem;
@@ -2519,16 +2546,17 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
       <h1>Investigá.<br><em>Descubrí.</em></h1>
       <div class="hero-divider"></div>
       <p class="hero-body">Archivos recuperados. Documentos clasificados. Pistas ocultas. Experiencias de investigación interactiva digital para resolver solo o con otros — todo desde tu dispositivo, sin instalar nada.</p>
+      <a href="/caso-gratis" class="hero-cta"><span>Probá gratis · 2 casos</span><span class="btn-arrow">→</span></a>
     </div>
   </section>
 
   <!-- BOTONES BANDA -->
   <div class="hero-actions" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-    <a href="https://archivocero.mitiendanube.com/productos/pack-investigador-3-casos-interactivos-100-online-1ljjt/" target="_blank" rel="noopener" class="hero-btn hero-btn-primary">
-      <span>Pack 3 casos online — <s class="hero-antes">$20.000</s> $12.900</span><span class="btn-arrow">→</span>
-    </a>
-    <a href="/caso-gratis" class="hero-btn hero-btn-secondary">
+    <a href="/caso-gratis" class="hero-btn hero-btn-go">
       <span>Experimentá gratis Archivo Cero®</span><span class="btn-arrow">→</span>
+    </a>
+    <a href="https://archivocero.mitiendanube.com/productos/pack-investigador-3-casos-interactivos-100-online-1ljjt/" target="_blank" rel="noopener" class="hero-btn hero-btn-pack">
+      <span>Pack 3 casos online — <s class="hero-antes">$20.000</s> $12.900</span><span class="btn-arrow">→</span>
     </a>
     <a href="#" class="hero-btn hero-btn-ghost" onclick="showSection('que-es'); return false;">
       <span>¿Qué es Archivo Cero®?</span><span class="btn-arrow">→</span>
