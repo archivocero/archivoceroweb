@@ -212,6 +212,21 @@ button.cd-sus:disabled,button.cd-op:disabled{cursor:default}
 .cd-sus.conf,.cd-op.conf{border-color:#c0392b}
 .cd-sus.fail,.cd-op.fail{border-color:#c0392b;background:rgba(192,57,43,.14)}
 .cd-sus.fail .cd-sn,.cd-sus.fail .cd-sd{text-decoration:none}
+/* Mejoras de claridad para quien llega por primera vez */
+.cd-resumen{margin:.2rem 0 .8rem;text-align:center;font-family:"Courier Prime",monospace;font-size:.86rem;line-height:1.55;color:rgba(240,236,224,.9)}
+.cd-resumen b{color:#d4a017}
+.cd-meta.dos{grid-template-columns:repeat(2,1fr);max-width:360px}
+.cd-ayuda{margin:-.2rem 0 .9rem;font-family:"Courier Prime",monospace;font-size:.84rem;line-height:1.5;color:#d4a017}
+.cd-sus .cd-tocar,.cd-op .cd-tocar{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:#d4a017;border-top:1px dashed rgba(212,160,23,.4);padding-top:.5rem;margin-top:.6rem}
+@media (max-width:480px){
+.cd-sos{gap:.5rem}
+.cd-sus{padding:.7rem .8rem;gap:.15rem .7rem}
+.cd-av{width:38px;height:38px;font-size:1.2rem}
+.cd-sn{font-size:1.2rem}
+.cd-sd{font-size:.94rem;line-height:1.45}
+.cd-sus .cd-tocar,.cd-op .cd-tocar{margin-top:.35rem;padding-top:.4rem}
+.cd-resumen{font-size:.8rem}
+}
 .cd-nivel{font-family:"Courier Prime",monospace;font-style:normal;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;background:#c0392b;color:#fff;padding:.18rem .5rem;margin-left:.4rem;vertical-align:middle}
 button.cd-pista.cerrada{width:100%;text-align:left;font:inherit;color:rgba(240,236,224,.9);cursor:pointer;border:0;border-left:3px solid #d4a017;background:#0f0d0b;padding:.75rem .95rem;animation:none}
 button.cd-pista.cerrada:hover{background:#1a1612}
@@ -344,7 +359,7 @@ function vista(){
     h+='<div class="cd-card cd-dom"><h2>EL GRAN CASO</h2><p>Los domingos no hay interrogatorio rápido: hay <b>un caso grande</b>, para pensar con calma y cerrar el misterio de la semana.</p><p style="color:rgba(240,236,224,.6);font-size:.9rem">(Está en preparación. Mientras tanto, podés ver la versión de prueba.)</p><a class="cd-btn sec" href="/caso-del-dia-prueba" style="display:block;text-align:center;text-decoration:none">VER PRUEBA DEL GRAN CASO</a></div>';
     h+=bloqueFrag(fr,-1);h+=testBox();app.innerHTML=h;return}
   h+='<p class="cd-titulo">«'+esc(caso.titulo)+'»'+(caso.nivel?' <span class="cd-nivel">'+esc(caso.nivel)+'</span>':'')+'</p>';
-  h+='<div class="cd-meta"><div><small>Expediente</small><b>#'+nExp+'</b></div><div><small>Próximo en</small><b id="cdCuenta">'+quedan()+'</b></div><div><small>Racha</small><b>'+r.n+'</b></div><div><small>Rango</small><b class="rg">'+rango(r.total||0)+'</b></div></div></div>';
+  h+='<div class="cd-meta'+((r.total||0)>0?'':' dos')+'"><div><small>Expediente</small><b>#'+nExp+'</b></div><div><small>Próximo en</small><b id="cdCuenta">'+quedan()+'</b></div>'+((r.total||0)>0?'<div><small>Racha</small><b>'+r.n+'</b></div><div><small>Rango</small><b class="rg">'+rango(r.total||0)+'</b></div>':'')+'</div></div>';
   h+=(window.cdContextoHtml?window.cdContextoHtml(DIA):'');
   h+='<div class="cd-regla"><b>Descartá con lógica.</b> Una coartada solo vale si cubre la hora del robo, y no todas las pruebas sirven. <b>Si descartás al culpable, se cierra el caso.</b> Cuando quede uno solo, es la respuesta.</div>';
   h+='<div class="cd-card"><h2>La escena</h2><p class="cd-escena">'+esc(caso.escena)+'</p></div>';
@@ -363,9 +378,9 @@ function ronda(i){
     if(win)return '<div class="cd-porque ok"><b>'+(motivo?(rev?'Era este el motivo.':'¡Ese es el motivo!'):(rev?'Era '+esc(nombre)+'.':'¡Es '+esc(nombre.split(' ')[0])+'!'))+'</b></div>';
     if(cur&&!cerrada){
       if(conf===id)return '<div class="cd-conf">¿Descartar'+(motivo?' «'+esc(nombre)+'»':' a '+esc(nombre.split(' ')[0]))+'? Si '+(motivo?'era el motivo real':'era el culpable')+', <b>se cierra el caso</b>. Tocá de nuevo para confirmar.</div>';
-      return '<div class="cd-tocar">Tocá para descartar</div>'}
+      return '<div class="cd-tocar">☝ Tocá para descartar</div>'}
     return ''}
-  h+='<div class="cd-card cd-ronda'+(S.done?' hecha':'')+'"><p class="cd-paso">Pregunta '+(i+1)+' de '+caso.rondas.length+'</p><h2>'+esc(R.q)+'</h2>';
+  h+='<div class="cd-card cd-ronda'+(S.done?' hecha':'')+'"><p class="cd-paso">Pregunta '+(i+1)+' de '+caso.rondas.length+'</p><h2>'+esc(R.q)+'</h2>'+((cur&&!cerrada)?'<p class="cd-ayuda">'+(motivo?'Tocá los motivos que no encajan.':'Tocá a quien no pudo haberlo hecho.')+'</p>':'');
   if(i===1){var cu=caso.sos.filter(function(s){return s.id===caso.rondas[0].resp})[0];h+='<p class="cd-nota" style="text-align:left;margin:-.2rem 0 .8rem">El culpable es <b style="color:#d4a017">'+esc(cu.n)+'</b>. Ahora, el motivo.</p>'}
   if(!motivo){
     h+='<div class="cd-sos">';

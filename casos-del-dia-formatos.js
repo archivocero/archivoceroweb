@@ -70,7 +70,7 @@ document.addEventListener('submit',function(e){
   ev('newsletter_suscripcion',{origen:'caso_del_dia'});
   setTimeout(function(){ss('news_ok',true);var c=f.closest('.cd-card');if(c)c.outerHTML=window.cdNewsHtml()},500)});
 /* --- contexto de la semana: "Semana N · Día X de 7", frase con tus palabras y tarjeta de qué es esto --- */
-var introAbierta=!ls('intro_visto',false);ss('intro_visto',true);
+var introAbierta=false;ss('intro_visto',true);   // la explicación larga arranca plegada; arriba va un resumen de una línea
 document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='cdIntro'&&e.target.open!==introAbierta){introAbierta=e.target.open;ev('cd4_intro_'+(introAbierta?'abrir':'cerrar'),{})}},true);   // solo cuenta cuando la persona la abre o la cierra (no cada vez que se redibuja la pantalla)
 window.cdContextoHtml=function(d){
   if(!d)return '';
@@ -80,6 +80,7 @@ window.cdContextoHtml=function(d){
   var h='<div class="cd-prog"><small>Semana '+(si+1)+(S.nombre?' · '+esc(S.nombre):'')+' · Día '+d+' de 7</small><div class="cd-frag">';
   frase.forEach(function(w,i){var ok=fr.indexOf(i)>=0;h+='<span class="'+(ok?'ok':(i===d-1?'hoy':''))+'">'+(ok?esc(w):'•••')+'</span>'});
   h+='</div></div>';
+  h+='<p class="cd-resumen"><b>7 días, 7 juegos.</b> Resolvé cada caso, juntá una palabra por día y ganá 20% de descuento al completar la frase.</p>';
   h+='<details class="cd-intro" id="cdIntro"'+(introAbierta?' open':'')+'><summary>¿De qué va esto?</summary><div class="cd-intro-c">';
   h+='<p><b>El Caso del Día</b> es un expediente nuevo cada día, de lunes a domingo. Cada día es un juego distinto, pero todos cuentan la misma historia durante la semana.</p>';
   h+='<p><b>Esta semana:</b> '+esc(sin)+'</p>';
@@ -123,7 +124,7 @@ function bloqueFrag(fr,nuevo){
   return h+'</div>'}
 function cabeceraBase(d,titulo){
   var r=racha();
-  return '<div class="cd-top"><p class="cd-kicker">// Archivo Cero® · un expediente por día</p><h1>El <span class="a">Caso</span> del Día</h1><p class="cd-titulo">'+LARGO[d]+' · '+NOM[d]+'<br>«'+esc(titulo)+'»</p><div class="cd-meta"><div><small>Expediente</small><b>#'+d+'</b></div><div><small>Próximo en</small><b id="cdCuenta">'+quedan()+'</b></div><div><small>Racha</small><b>'+r.n+'</b></div><div><small>Rango</small><b class="rg">'+rango(r.total||0)+'</b></div></div></div>'}
+  return '<div class="cd-top"><p class="cd-kicker">// Archivo Cero® · un expediente por día</p><h1>El <span class="a">Caso</span> del Día</h1><p class="cd-titulo">'+LARGO[d]+' · '+NOM[d]+'<br>«'+esc(titulo)+'»</p><div class="cd-meta'+((r.total||0)>0?'':' dos')+'"><div><small>Expediente</small><b>#'+d+'</b></div><div><small>Próximo en</small><b id="cdCuenta">'+quedan()+'</b></div>'+((r.total||0)>0?'<div><small>Racha</small><b>'+r.n+'</b></div><div><small>Rango</small><b class="rg">'+rango(r.total||0)+'</b></div>':'')+'</div></div>'}
 function cabecera(d,titulo){return cabeceraBase(d,titulo)+window.cdContextoHtml(d)}
 function arranca(st){if(!st.t0){st.t0=Date.now();ev('cd4_inicio',{expediente:DIA,formato:NOM[DIA]})}}
 
