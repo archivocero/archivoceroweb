@@ -418,13 +418,13 @@ function resultado(fr){
   if(st.perdido){
     h='<div class="cd-res no"><h2>CASO PERDIDO</h2><div class="cd-sello perdido"><b>✕ ✕ ✕</b><small>Expediente #'+nExp+' · sin resolver</small></div>'+(e?'<div class="cd-emo">'+e+'</div>':'')+'<p style="text-align:center">Descartaste al culpable y el caso se cierra. Mañana hay otro.</p><p style="text-align:center">Era <b style="color:#d4a017">'+esc(cu.n)+'</b> · motivo: <b style="color:#d4a017">'+esc(mo.n)+'</b></p>';
     h+='<div class="cd-ex"><small>Cómo se resolvía</small><p>'+esc(caso.exp)+'</p></div></div>';
-    h+=bloqueFrag(fr,-1)+'<p class="cd-nota" style="margin:-.6rem 0 1rem">Hoy no sumás palabra a la frase.</p>'}
+    h+=bloqueFrag(fr,-1)+(window.cdAvisoPerdida?window.cdAvisoPerdida(DIA||(diaSem+1),fr):'<p class="cd-nota" style="margin:-.6rem 0 1rem">Hoy no sumás palabra a la frase.</p>')}
   else{
     h='<div class="cd-res"><h2>CASO RESUELTO</h2><div class="cd-sello"><b>ARCHIVO<i>_</i>CERO</b><small>Caso cerrado · Expediente #'+nExp+'</small></div>'+(e?'<div class="cd-emo">'+e+'</div>':'')+'<p style="text-align:center"><b style="color:#d4a017">'+esc(cu.n)+'</b> · motivo: <b style="color:#d4a017">'+esc(mo.n)+'</b></p><p style="text-align:center">Resuelto en <b style="color:#d4a017">'+t+'</b>.</p>';
     h+='<div class="cd-ex"><small>Cómo se resolvía</small><p>'+esc(caso.exp)+'</p></div></div>';
     h+=bloqueFrag(fr,st.nuevoFrag?diaSem:-1)}
   h+='<button class="cd-btn" id="cdShare">Compartir mi resultado</button>';
-  h+='<div class="cd-card" style="margin-top:1.1rem;text-align:center"><h2>¿Querés un caso entero?</h2><p class="cd-escena" style="font-size:.98rem">Probá dos casos completos <b style="color:#d4a017">gratis</b>: uno en PDF y otro interactivo online.</p><a class="cd-btn" id="cdCta" href="'+URL_CASOS_GRATIS+'" style="display:block;text-align:center;text-decoration:none">PEDIR LOS CASOS GRATIS</a></div>';
+  h+='<div class="cd-card" style="margin-top:1.1rem;text-align:center"><h2>¿Querés un caso entero?</h2><p class="cd-escena" style="font-size:.98rem">Probá dos casos completos <b style="color:#d4a017">gratis</b>: uno en PDF y otro interactivo online.</p><a class="cd-btn sec" id="cdCta" href="'+URL_CASOS_GRATIS+'" style="display:block;text-align:center;text-decoration:none">PEDIR LOS CASOS GRATIS</a></div>';
   h+=(window.cdNewsHtml?window.cdNewsHtml():'');
   h+='<p class="cd-tease">'+esc((DIA&&window.CD_TEASE&&window.CD_TEASE[DIA])||caso.tease)+'</p>';
   return h}

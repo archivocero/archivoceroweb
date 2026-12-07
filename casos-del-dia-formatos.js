@@ -87,6 +87,13 @@ window.cdContextoHtml=function(d){
   h+='<p><b>Cómo se gana:</b> cada caso que resolvés revela una palabra de la frase de la semana. Con las 7 armás la frase y ganás un 20% de descuento en <a href="'+caso.url+'" style="color:#d4a017">'+esc(caso.nombre)+'</a>.</p>';
   h+='<p class="cd-nota" style="text-align:left;margin:.4rem 0 0">Los casos se juegan el día en que salen.</p></div></details>';
   return h};
+/* --- aviso al perder un día: cuenta si todavía se puede ganar el descuento (se puede completar la frase a mano el domingo con hasta 2 palabras faltantes) --- */
+window.cdAvisoPerdida=function(d,fr){
+  var base='Hoy no sumás palabra a la frase.';
+  var si=Math.max(0,semanaDe(hoy)),S=(window.CD_SEMANAS||[])[mod(si,Math.max((window.CD_SEMANAS||[]).length,1))]||{frase:[]};
+  var n=(S.frase||[]).length||7,posibles=(fr||[]).length+(7-d);
+  var extra=(d>=7)?'':(posibles>=n-2?' Todavía podés ganar el 20%: si el domingo te faltan 2 palabras o menos, podés adivinarlas (tenés 3 intentos) y completar la frase.':' Esta semana ya no llegás al descuento, pero el lunes arranca una semana nueva.');
+  return '<p class="cd-nota" style="margin:-.6rem 0 1rem;font-size:.8rem;line-height:1.5;color:rgba(240,236,224,.88)">'+base+(extra?'<br><b style="color:#d4a017">'+extra.replace(/^ /,'')+'</b>':'')+'</p>'};
 /* --- web publicada: solo hay contenido escrito para SEM_ACTIVAS semanas; antes y después se muestra una pantalla de espera --- */
 var SEM_ACTIVAS=DATOS.length;
 if(window.CD_PROD){
@@ -132,12 +139,12 @@ function arranca(st){if(!st.t0){st.t0=Date.now();ev('cd4_inicio',{expediente:DIA
 function cierre(d,st,o){
   var t=tiempo((st.t1||Date.now())-(st.t0||Date.now())),fr=ls('frag_'+semanaDe(hoy),[]),h;
   if(st.perdido){
-    h='<div class="cd-res no"><h2>CASO PERDIDO</h2><div class="cd-sello perdido"><b>✕ ✕ ✕</b><small>Expediente #'+d+' · sin resolver</small></div>'+(o.extra||'')+'<div class="cd-ex"><small>Cómo se resolvía</small><p>'+esc(o.exp)+'</p></div></div>'+bloqueFrag(fr,-1)+'<p class="cd-nota" style="margin:-.6rem 0 1rem">Hoy no sumás palabra a la frase.</p>'
+    h='<div class="cd-res no"><h2>CASO PERDIDO</h2><div class="cd-sello perdido"><b>✕ ✕ ✕</b><small>Expediente #'+d+' · sin resolver</small></div>'+(o.extra||'')+'<div class="cd-ex"><small>Cómo se resolvía</small><p>'+esc(o.exp)+'</p></div></div>'+bloqueFrag(fr,-1)+window.cdAvisoPerdida(d,fr)
   }else{
     h='<div class="cd-res"><h2>CASO RESUELTO</h2><div class="cd-sello"><b>ARCHIVO<i>_</i>CERO</b><small>Caso cerrado · Expediente #'+d+'</small></div>'+(o.extra||'')+'<p style="text-align:center">Resuelto en <b style="color:#d4a017">'+t+'</b>.</p><div class="cd-ex"><small>Cómo se resolvía</small><p>'+esc(o.exp)+'</p></div></div>'+bloqueFrag(fr,st.nuevo?d-1:-1)}
   h+=(o.despues||'');
   h+='<button class="cd-btn" id="cdShare">Compartir mi resultado</button>';
-  h+='<div class="cd-card" style="margin-top:1.1rem;text-align:center"><h2>¿Querés un caso entero?</h2><p class="cd-escena" style="font-size:.98rem">Probá dos casos completos <b style="color:#d4a017">gratis</b>: uno en PDF y otro interactivo online.</p><a class="cd-btn" id="cdCta" href="/caso-gratis" style="display:block;text-align:center;text-decoration:none">PEDIR LOS CASOS GRATIS</a></div>';
+  h+='<div class="cd-card" style="margin-top:1.1rem;text-align:center"><h2>¿Querés un caso entero?</h2><p class="cd-escena" style="font-size:.98rem">Probá dos casos completos <b style="color:#d4a017">gratis</b>: uno en PDF y otro interactivo online.</p><a class="cd-btn sec" id="cdCta" href="/caso-gratis" style="display:block;text-align:center;text-decoration:none">PEDIR LOS CASOS GRATIS</a></div>';
   h+=window.cdNewsHtml();
   h+='<p class="cd-tease">'+esc(o.tease)+'</p>';
   return h}
