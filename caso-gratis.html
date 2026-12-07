@@ -59,7 +59,20 @@ h1.cg-titulo{font-family:"Bebas Neue",cursive;font-size:clamp(3rem,10vw,6.4rem);
 .cg-form label.cg-chk{display:flex;align-items:flex-start;gap:.7rem;margin:0 0 1.1rem;cursor:pointer;font-family:"Courier Prime",monospace;font-size:.78rem;line-height:1.5;color:rgba(240,236,224,.8)}
 .cg-form .cg-chk input{flex:0 0 auto;width:18px;height:18px;margin:.15rem 0 0;accent-color:#d4a017;cursor:pointer}
 .cg-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.cg-nota{font-family:"Courier Prime",monospace;font-size:.68rem;letter-spacing:.03em;line-height:1.6;color:rgba(240,236,224,.55);margin:1rem 0 0}
+.cg-nota{font-family:"Courier Prime",monospace;font-size:.7rem;letter-spacing:.03em;line-height:1.6;color:rgba(240,236,224,.75);margin:1rem 0 0}
+.cg-form label.cg-chk{font-size:.72rem;color:rgba(240,236,224,.7)}
+@media (max-width:520px){
+.cg-hero .section{padding-top:1.4rem;padding-bottom:2.4rem}
+h1.cg-titulo{font-size:clamp(2.6rem,12.5vw,3.4rem);margin:0 0 .7rem}
+.cg-lead{font-size:.95rem;line-height:1.55;margin:0 0 1.2rem}
+.cg-grid{gap:1.4rem}
+.cg-form{padding:1.1rem 1rem}
+.cg-form h2{font-size:1.9rem}
+.cg-form .cg-sub{font-size:.88rem;line-height:1.5;margin:0 0 .9rem}
+.cg-form input[type=email]{padding:.8rem .9rem;margin:0 0 .8rem}
+.cg-form label.cg-chk{margin:0 0 .9rem;font-size:.7rem}
+.cg-form button{padding:.95rem 1rem}
+}
 .cg-err{font-family:"Courier Prime",monospace;font-size:.78rem;color:#e2604f;margin:-.4rem 0 1rem;min-height:1em}
 .cg-ok h2{color:#d4a017}
 .cg-ok .cg-links{display:flex;flex-direction:column;gap:.7rem;margin:1.2rem 0}
@@ -111,7 +124,7 @@ h1.cg-titulo{font-family:"Bebas Neue",cursive;font-size:clamp(3rem,10vw,6.4rem);
 <header class="cg-hero"><div class="section">
   <p class="section-label">Expedientes gratuitos</p>
   <h1 class="cg-titulo">Probá Archivo Cero, gratis</h1>
-  <p class="cg-lead">Dos casos para investigar, dos formas distintas de jugar. Dejá tu email y accedés al instante a los dos.</p>
+  <p class="cg-lead"><strong>El Manuscrito</strong> (PDF) + <strong>La Cena de los Viernes</strong> (online). Dos casos, dos formas de jugar. Dejá tu email y accedés al instante a los dos.</p>
 
   <div class="cg-grid">
     <div class="cg-casos">
@@ -139,7 +152,7 @@ h1.cg-titulo{font-family:"Bebas Neue",cursive;font-size:clamp(3rem,10vw,6.4rem);
           <input type="text" name="email_address_check" value="" class="cg-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="locale" value="es">
           <input type="hidden" name="html_type" value="simple">
-          <label class="cg-chk"><input type="checkbox" name="lists_25[]" value="7"><span>Quiero recibir novedades, nuevos casos y descuentos de Archivo Cero. Puedo darme de baja cuando quiera.</span></label>
+          <label class="cg-chk"><input type="checkbox" name="lists_25[]" value="7"><span>Quiero recibir novedades y descuentos. Me puedo dar de baja cuando quiera.</span></label>
           <p class="cg-err" id="cgErr" role="alert"></p>
           <button type="submit">Acceder gratis →</button>
         </form>
