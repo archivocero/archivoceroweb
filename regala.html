@@ -183,6 +183,21 @@ body>*:not(.rg-print){display:none!important}
 .rg-otra{background:none;border:1px solid rgba(212,160,23,.5);color:#d4a017;font-family:"Courier Prime",monospace;font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 1rem;min-height:40px;cursor:pointer}
 .rg-otra:hover{background:rgba(212,160,23,.1);border-color:#d4a017}
 @media (max-width:900px){.rg-final .rg-fases{grid-template-columns:1fr}}
+/* pago: código chico al lado de Regalar */
+.rg-pago{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.6rem;align-items:stretch;margin-top:.2rem}
+.rg-pago .rg-cod{margin:0;padding:.45rem .6rem .45rem .75rem;gap:.1rem .6rem}
+.rg-pago .rg-cod code{font-size:1.35rem;letter-spacing:.1em}
+.rg-pago .rg-cod small{font-size:.54rem}
+.rg-pago .rg-cod button{padding:.35rem .55rem;font-size:.6rem;min-height:34px}
+.rg-pago .rg-comprar{height:100%;box-sizing:border-box}
+@media (max-width:520px){.rg-pago{grid-template-columns:1fr}}
+.rg-cond-d summary{list-style:none;color:#d4a017;gap:.45rem;text-decoration:underline;text-underline-offset:3px}
+.rg-cond-d summary::-webkit-details-marker{display:none}
+.rg-cond-d summary::after{content:"▾";text-decoration:none;display:inline-block;transition:transform .2s}
+.rg-cond-d[open] summary::after{transform:rotate(180deg)}
+.rg-otra-w{flex-direction:column;gap:.7rem;font-size:1.05rem}
+.rg-otra{display:inline-flex;align-items:center;gap:.6rem;background:#d4a017;color:#0b0907;border:0;font-size:.8rem;padding:.95rem 1.5rem;box-shadow:0 6px 24px rgba(212,160,23,.18);transition:transform .2s,box-shadow .2s}
+.rg-otra:hover{background:#e0ad22;transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,160,23,.28)}
 </style>
 </head>
 <body>
@@ -299,18 +314,20 @@ body>*:not(.rg-print){display:none!important}
         </div>
         <div class="rg-fase rg-fase-b" id="rgFaseB" aria-disabled="true">
           <p class="rg-fase-t"><span>2</span>Pagala en la tienda</p>
-          <div class="rg-cod"><small>Código de tu tarjeta</small><code id="rgCodTxt">······-···</code><button type="button" id="rgCopiar">Copiar</button></div>
           <ul class="rg-avisos">
             <li><b>Pegá este código en "Nota del pedido"</b>: aparece en el último paso de la compra (Pago), tocando "Agregar". Así sabemos qué tarjeta activar.</li>
             <li><b>Se canjea en la tienda online de Archivo Cero</b>: quien la recibe elige su caso y carga el código como cupón al pagar.</li>
             <li><b>El código se activa cuando se confirma el pago</b>, dentro de las 24 h. Hasta entonces no sirve para canjear.</li>
           </ul>
-          <a class="rg-comprar" id="rgComprar" href="#" target="_blank" rel="noopener"><span>Regalar · <b id="rgPrecio">$7.000</b></span><span aria-hidden="true">→</span></a>
+          <div class="rg-pago">
+            <div class="rg-cod"><small>Código de tu tarjeta</small><code id="rgCodTxt">······-···</code><button type="button" id="rgCopiar">Copiar</button></div>
+            <a class="rg-comprar" id="rgComprar" href="#" target="_blank" rel="noopener"><span>Regalar · <b id="rgPrecio">$7.000</b></span><span aria-hidden="true">→</span></a>
+          </div>
           <p class="rg-cond ok" id="rgAviso" role="status" hidden></p>
-          <details class="rg-cond-d"><summary>Condiciones</summary><p>El código es único y de un solo uso. Vale por el monto de la tarjeta elegida y se canjea en la tienda online de Archivo Cero (archivocero.mitiendanube.com), cargándolo como cupón de descuento al pagar. Se activa dentro de las 24 h posteriores a la confirmación del pago. Si no pegaste el código en la nota del pedido, respondé el mail de confirmación de la compra con el código y lo activamos igual.</p></details>
+          <details class="rg-cond-d"><summary>Ver condiciones</summary><p>El código es único y de un solo uso. Vale por el monto de la tarjeta elegida y se canjea en la tienda online de Archivo Cero (archivocero.mitiendanube.com), cargándolo como cupón de descuento al pagar. Se activa dentro de las 24 h posteriores a la confirmación del pago. Si no pegaste el código en la nota del pedido, respondé el mail de confirmación de la compra con el código y lo activamos igual.</p></details>
         </div>
       </div>
-      <div class="rg-otra-w"><span>¿Querés hacer otro regalo?</span><button type="button" class="rg-otra" id="rgOtra">+ Armar otra tarjeta con código nuevo</button></div>
+      <div class="rg-otra-w"><span>¿Querés hacer otro regalo?</span><button type="button" class="rg-otra" id="rgOtra"><span aria-hidden="true">🎁</span> Armar otra tarjeta con código nuevo</button></div>
     </section>
   </form>
 </div>
