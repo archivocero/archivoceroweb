@@ -194,6 +194,7 @@ body>*:not(.rg-print){display:none!important}
     <li><a href="/preguntas-frecuentes"><span class="nav-item-number">03</span><span class="nav-item-title">Preguntas frecuentes</span><span class="nav-item-arrow">→</span></a></li>
     <li><a href="/guias"><span class="nav-item-number">04</span><span class="nav-item-title">Guías</span><span class="nav-item-arrow">→</span></a></li>
     <li><a href="/caso-del-dia"><span class="nav-item-number">05</span><span class="nav-item-title">El Caso del Día</span><span class="nav-item-arrow">→</span></a></li>
+    <li><a href="/regala"><span class="nav-item-number" style="color:#e2604f">Nuevo</span><span class="nav-item-title">Regalá un caso</span><span class="nav-item-arrow">→</span></a></li>
     <li><a href="/#validacion"><span class="nav-item-number">06</span><span class="nav-item-title">Validar caso</span><span class="nav-item-arrow">→</span></a></li>
   </ul>
   <div class="dropdown-footer">
@@ -264,6 +265,7 @@ body>*:not(.rg-print){display:none!important}
         <div class="rg-fase" id="rgFaseA">
           <p class="rg-fase-t"><span>1</span>Descargá tu tarjeta</p>
           <p class="rg-fase-d">Ya trae su código. Guardala ahora: el código queda solo en este dispositivo.</p>
+          <p class="rg-cond ok" id="rgNuevo" role="status" hidden></p>
           <div class="rg-dl">
             <button type="button" id="rgPng"><span>Descargar imagen</span><span aria-hidden="true">↓</span></button>
             <button type="button" id="rgPdf"><span>Imprimir / PDF</span><span aria-hidden="true">⎙</span></button>
@@ -274,12 +276,13 @@ body>*:not(.rg-print){display:none!important}
           <p class="rg-fase-t"><span>2</span>Pagala en la tienda</p>
           <div class="rg-cod"><small>Código de tu tarjeta</small><code id="rgCodTxt">······-···</code><button type="button" id="rgCopiar">Copiar</button></div>
           <ul class="rg-avisos">
-            <li><b>Pegá este código en "Nota del pedido"</b> al pagar. Así sabemos qué tarjeta activar.</li>
+            <li><b>Pegá este código en "Nota del pedido"</b>: aparece en el último paso de la compra (Pago), tocando "Agregar". Así sabemos qué tarjeta activar.</li>
             <li><b>Se canjea en la tienda online de Archivo Cero</b>: quien la recibe elige su caso y carga el código como cupón al pagar.</li>
             <li><b>El código se activa cuando se confirma el pago</b>, dentro de las 24 h. Hasta entonces no sirve para canjear.</li>
           </ul>
           <a class="rg-comprar" id="rgComprar" href="#" target="_blank" rel="noopener"><span>Regalar · <b id="rgPrecio">$7.000</b></span><span aria-hidden="true">→</span></a>
           <p class="rg-cond ok" id="rgAviso" role="status" hidden></p>
+          <button type="button" class="rg-saltar rg-otra" id="rgOtra">+ Regalar otra tarjeta (con código nuevo)</button>
           <details class="rg-cond-d"><summary>Condiciones</summary><p>El código es único y de un solo uso. Vale por el monto de la tarjeta elegida y se canjea en la tienda online de Archivo Cero (archivocero.mitiendanube.com), cargándolo como cupón de descuento al pagar. Se activa dentro de las 24 h posteriores a la confirmación del pago. Si no pegaste el código en la nota del pedido, respondé el mail de confirmación de la compra con el código y lo activamos igual.</p></details>
         </div>
       </div>
@@ -444,8 +447,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $('rgSaltar').addEventListener('click',function(){faseB();$('rgFaseB').scrollIntoView({behavior:'smooth',block:'nearest'})});
   function copiar(){var ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CODIGO).catch(function(){});ok=true}}catch(e){}
     if(!ok){try{var t=document.createElement('textarea');t.value=CODIGO;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}catch(e){}}
-    var av=$('rgAviso');av.hidden=false;av.textContent='Copiamos el código '+CODIGO+'. Al pagar, pegalo en "Nota del pedido".'}
+    var av=$('rgAviso');av.hidden=false;av.textContent='Copiamos el código '+CODIGO+'. En el último paso (Pago), tocá "Agregar" en "Nota del pedido" y pegalo.'}
   $('rgCopiar').addEventListener('click',function(){copiar();this.textContent='Copiado ✓';var b=this;setTimeout(function(){b.textContent='Copiar'},2000)});
+  $('rgOtra').addEventListener('click',function(){
+    CODIGO=nuevoCodigo();try{localStorage.setItem('ac_giftcode3',CODIGO)}catch(e){}
+    var b=$('rgFaseB');b.setAttribute('aria-disabled','true');b.classList.remove('on');$('rgAviso').hidden=true;
+    dibujar();if(typeof miniaturas==='function')miniaturas();
+    var n=$('rgNuevo');n.hidden=false;n.textContent='Nueva tarjeta con código '+CODIGO+'. Cambiá nombre y mensaje si querés, y descargala antes de pagar.';
+    ev('giftcard_otra',{});var f=document.querySelector('.rg-form')||$('rgPara');f.scrollIntoView({behavior:'smooth',block:'center'})});
   $('rgComprar').addEventListener('click',function(){copiar();ev('giftcard_comprar',{valor:sel('valor'),diseno:sel('diseno')})});
   /* ver en grande */
   function abrir(){dibujar();var d=datos();if(!d)return;$('rgLbImg').src=d;$('rgLb').hidden=false;$('rgLbX').focus()}
