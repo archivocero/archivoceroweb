@@ -389,7 +389,7 @@
   .cd-strip:hover { background: rgba(212,160,23,0.14); }
   .cd-strip-tag { background: #d4a017; color: #0b0907; font-weight: 700; padding: 0.18rem 0.55rem; letter-spacing: 0.16em; flex-shrink: 0; }
   .cd-strip .btn-arrow { color: #d4a017; }
-  .novs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0 0 2.5rem; }
+  .novs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-top: 0; border-bottom: 1px solid var(--border); margin: 0 0 2.5rem; }
   .nov { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: 2.1rem clamp(1.4rem, 4vw, 3.2rem) 1.8rem; text-decoration: none; color: var(--paper); background: #0e0b09; transition: background 0.25s; min-height: 15rem; }
   .nov-cd { background: radial-gradient(ellipse at 0% 100%, rgba(212,160,23,0.12), transparent 60%), #0e0b09; }
   .nov-cd:hover { background: radial-gradient(ellipse at 0% 100%, rgba(212,160,23,0.2), transparent 60%), #120e0a; }
@@ -2595,6 +2595,14 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
     </div>
   </section>
 
+  <!-- STATS BAND -->
+  <div class="hero-stats-band">
+    <div class="stat-item"><span class="stat-num">40–90</span><span class="stat-label">Min por caso</span></div>
+    <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Casos disponibles</span></div>
+    <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Digital · Sin instalación</span></div>
+    <div class="stat-item"><span class="stat-num">+500</span><span class="stat-label">Personas ya lo experimentaron</span></div>
+  </div>
+
   <!-- NOVEDADES: CASO DEL DÍA + TARJETA DE REGALO -->
   <section class="novs" aria-label="Novedades">
     <a href="/caso-del-dia" class="nov nov-cd">
@@ -2627,14 +2635,6 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
       document.getElementById('cdSub').textContent='Un misterio nuevo cada día. Hoy: '+F[w].toLowerCase()+'.';}
   }catch(e){}})();
   </script>
-
-  <!-- STATS BAND -->
-  <div class="hero-stats-band">
-    <div class="stat-item"><span class="stat-num">40–90</span><span class="stat-label">Min por caso</span></div>
-    <div class="stat-item"><span class="stat-num">7</span><span class="stat-label">Casos disponibles</span></div>
-    <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Digital · Sin instalación</span></div>
-    <div class="stat-item"><span class="stat-num">+500</span><span class="stat-label">Personas ya lo experimentaron</span></div>
-  </div>
 
   <!-- TICKER -->
   <div class="ticker" aria-hidden="true">
@@ -2748,35 +2748,110 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
   </section>
 
 
-  <!-- TICKER 2 — debajo del bloque Caso #00 -->
-  <div class="ticker-2 ticker-reverse" aria-hidden="true">
-    <div class="ticker-track">
-      <span class="ticker-item"><span>◂</span>Archivos clasificados</span>
-      <span class="ticker-item"><span>◂</span>Pistas ocultas</span>
-      <span class="ticker-item"><span>◂</span>Documentos reales</span>
-      <span class="ticker-item"><span>◂</span>Investigación interactiva</span>
-      <span class="ticker-item"><span>◂</span>Descifrá la verdad</span>
-      <span class="ticker-item"><span>◂</span>Probalo gratis</span>
-      <span class="ticker-item"><span>◂</span>Audios originales</span>
-      <span class="ticker-item"><span>◂</span>Experiencia sin precedentes</span>
-      <span class="ticker-item"><span>◂</span>Archivos clasificados</span>
-      <span class="ticker-item"><span>◂</span>Pistas ocultas</span>
-      <span class="ticker-item"><span>◂</span>Documentos reales</span>
-      <span class="ticker-item"><span>◂</span>Investigación interactiva</span>
-      <span class="ticker-item"><span>◂</span>Descifrá la verdad</span>
-      <span class="ticker-item"><span>◂</span>Probalo gratis</span>
-      <span class="ticker-item"><span>◂</span>Audios originales</span>
-      <span class="ticker-item"><span>◂</span>Experiencia sin precedentes</span>
+  <!-- CÓMO FUNCIONA -->
+  <section class="como-funciona">
+    <div class="como-funciona-inner">
+      <p class="section-label reveal">El proceso</p>
+      <h2 class="reveal">¿Cómo funciona?</h2>
+      <div class="steps-grid">
+        <div class="step-item reveal">
+          <span class="step-num">01</span>
+          <span class="step-icon">📁</span>
+          <span class="step-title">Elegís tu caso</span>
+          <p class="step-desc">Navegás el catálogo, elegís el caso que más te llama y lo comprás. Una vez confirmado el pago, recibís el enlace de acceso directamente en tu correo — de forma inmediata.</p>
+        </div>
+        <div class="step-item reveal reveal-delay-1">
+          <span class="step-num">02</span>
+          <span class="step-icon">🔍</span>
+          <span class="step-title">Explorás las pistas</span>
+          <p class="step-desc">Documentos, transcripciones de audios, imágenes y archivos. Cada elemento es parte de la historia. Nada está de más. Te recomendamos escuchar el teaser antes de arrancar, para entrar en atmósfera.</p>
+        </div>
+        <div class="step-item reveal reveal-delay-2">
+          <span class="step-num">03</span>
+          <span class="step-icon">🧩</span>
+          <span class="step-title">Conectás la información</span>
+          <p class="step-desc">Analizás, deducís y reconstruís lo ocurrido a tu ritmo, sin tiempo límite.</p>
+        </div>
+        <div class="step-item reveal reveal-delay-3">
+          <span class="step-num">04</span>
+          <span class="step-icon">✓</span>
+          <span class="step-title">Llegás a la verdad (o no)</span>
+          <p class="step-desc">El sistema de validación confirma si tu hipótesis es correcta. Sin spoilers, sin atajos.</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- PACK INVESTIGADOR -->
+  <section class="pack-section" id="packs">
+    <div class="pack-inner pack-destacado reveal">
+      <span class="pack-recomendado">★ Mejor precio por caso</span>
+      <div class="pack-left">
+        <p class="section-label">Oferta</p>
+        <h2 class="pack-titulo">Pack<br><span class="pack-titulo-accent">Investigador</span><br><span class="pack-titulo-casos">3 casos</span></h2>
+        <p class="pack-precio"><span class="pack-precio-antes">Antes <s>$20.000</s></span><span class="pack-precio-label">Todo por</span><span class="pack-precio-valor">$12.900</span><span class="pack-ahorro">Ahorrás $7.100 · −36%</span></p>
+      </div>
+      <div class="pack-right">
+        <p class="pack-desc">Descubrí tres casos interactivos online de Archivo Cero®. Experiencias de investigación para resolver solo, en pareja o con amigos, directo desde la web.</p>
+        <div class="pack-items">
+          <div class="pack-grupo">
+            <span class="pack-grupo-label">🖥 Casos interactivos — 100% online</span>
+            <span class="pack-item">· La Última Firma</span>
+            <span class="pack-item">· La Donante Anónima</span>
+            <span class="pack-item">· La Última Señal</span>
+          </div>
+        </div>
+        <div class="pack-meta">
+          <span>👥 Solo o en grupo</span>
+          <span>🕒 +3 horas de investigación</span>
+          <span>📩 Acceso inmediato</span>
+        </div>
+        <a href="https://archivocero.mitiendanube.com/productos/pack-investigador-3-casos-interactivos-100-online-1ljjt/" target="_blank" rel="noopener" class="pack-btn">
+          <span>Quiero el pack online</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+    <div class="pack-inner reveal">
+      <div class="pack-left">
+        <p class="section-label">Oferta</p>
+        <h2 class="pack-titulo">Pack<br><span class="pack-titulo-accent">Investigador</span><br><span class="pack-titulo-casos">4 casos</span></h2>
+        <p class="pack-precio"><span class="pack-precio-antes">Antes <s>$25.000</s></span><span class="pack-precio-label">Todo por</span><span class="pack-precio-valor">$17.900</span><span class="pack-ahorro">Ahorrás $7.100 · −28%</span></p>
+      </div>
+      <div class="pack-right">
+        <p class="pack-desc">Descubrí la colección completa de Archivo Cero®. Cuatro experiencias de investigación para resolver solo, en pareja o con amigos.</p>
+        <div class="pack-items">
+          <div class="pack-grupo">
+            <span class="pack-grupo-label">🖥 Casos interactivos — 100% online</span>
+            <span class="pack-item">· La Última Firma</span>
+            <span class="pack-item">· La Donante Anónima</span>
+          </div>
+          <div class="pack-grupo">
+            <span class="pack-grupo-label">📁 Expedientes digitales en PDF</span>
+            <span class="pack-item">· El Último Backup</span>
+            <span class="pack-item">· Rastro Perdido <span class="pack-solidario">🐾 Solidario</span></span>
+          </div>
+        </div>
+        <div class="pack-meta">
+          <span>👥 Solo o en grupo</span>
+          <span>🕒 +4 horas de investigación</span>
+          <span>📩 Acceso inmediato</span>
+        </div>
+        <a href="https://archivocero.mitiendanube.com/productos/pack-investigador-4-casos/" target="_blank" rel="noopener" class="pack-btn">
+          <span>Quiero el pack completo</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- NOVEDADES / ÚLTIMO LANZAMIENTO -->
   <section class="novedades-section">
     <div class="section">
       <div class="novedades-header reveal">
         <div>
-          <p class="section-label">Último lanzamiento</p>
-          <h2>Novedad</h2>
+          <p class="section-label">Recién salido</p>
+          <h2>Último caso</h2>
         </div>
       </div>
       <div class="casos-grid reveal" style="margin-top:0;">
@@ -2823,40 +2898,6 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
             </div>
           </div>
           <div class="stamp stamp-interactivo">X·C</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CÓMO FUNCIONA -->
-  <section class="como-funciona">
-    <div class="como-funciona-inner">
-      <p class="section-label reveal">El proceso</p>
-      <h2 class="reveal">¿Cómo funciona?</h2>
-      <div class="steps-grid">
-        <div class="step-item reveal">
-          <span class="step-num">01</span>
-          <span class="step-icon">📁</span>
-          <span class="step-title">Elegís tu caso</span>
-          <p class="step-desc">Navegás el catálogo, elegís el caso que más te llama y lo comprás. Una vez confirmado el pago, recibís el enlace de acceso directamente en tu correo — de forma inmediata.</p>
-        </div>
-        <div class="step-item reveal reveal-delay-1">
-          <span class="step-num">02</span>
-          <span class="step-icon">🔍</span>
-          <span class="step-title">Explorás las pistas</span>
-          <p class="step-desc">Documentos, transcripciones de audios, imágenes y archivos. Cada elemento es parte de la historia. Nada está de más. Te recomendamos escuchar el teaser antes de arrancar, para entrar en atmósfera.</p>
-        </div>
-        <div class="step-item reveal reveal-delay-2">
-          <span class="step-num">03</span>
-          <span class="step-icon">🧩</span>
-          <span class="step-title">Conectás la información</span>
-          <p class="step-desc">Analizás, deducís y reconstruís lo ocurrido a tu ritmo, sin tiempo límite.</p>
-        </div>
-        <div class="step-item reveal reveal-delay-3">
-          <span class="step-num">04</span>
-          <span class="step-icon">✓</span>
-          <span class="step-title">Llegás a la verdad (o no)</span>
-          <p class="step-desc">El sistema de validación confirma si tu hipótesis es correcta. Sin spoilers, sin atajos.</p>
         </div>
       </div>
     </div>
@@ -2917,70 +2958,6 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
           </div>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA BANNER -->
-  <!-- PACK INVESTIGADOR -->
-  <section class="pack-section" id="packs">
-    <div class="pack-inner pack-destacado reveal">
-      <span class="pack-recomendado">★ Mejor precio por caso</span>
-      <div class="pack-left">
-        <p class="section-label">Oferta</p>
-        <h2 class="pack-titulo">Pack<br><span class="pack-titulo-accent">Investigador</span><br><span class="pack-titulo-casos">3 casos</span></h2>
-        <p class="pack-precio"><span class="pack-precio-antes">Antes <s>$20.000</s></span><span class="pack-precio-label">Todo por</span><span class="pack-precio-valor">$12.900</span><span class="pack-ahorro">Ahorrás $7.100 · −36%</span></p>
-      </div>
-      <div class="pack-right">
-        <p class="pack-desc">Descubrí tres casos interactivos online de Archivo Cero®. Experiencias de investigación para resolver solo, en pareja o con amigos, directo desde la web.</p>
-        <div class="pack-items">
-          <div class="pack-grupo">
-            <span class="pack-grupo-label">🖥 Casos interactivos — 100% online</span>
-            <span class="pack-item">· La Última Firma</span>
-            <span class="pack-item">· La Donante Anónima</span>
-            <span class="pack-item">· La Última Señal</span>
-          </div>
-        </div>
-        <div class="pack-meta">
-          <span>👥 Solo o en grupo</span>
-          <span>🕒 +3 horas de investigación</span>
-          <span>📩 Acceso inmediato</span>
-        </div>
-        <a href="https://archivocero.mitiendanube.com/productos/pack-investigador-3-casos-interactivos-100-online-1ljjt/" target="_blank" rel="noopener" class="pack-btn">
-          <span>Quiero el pack online</span>
-          <span>→</span>
-        </a>
-      </div>
-    </div>
-    <div class="pack-inner reveal">
-      <div class="pack-left">
-        <p class="section-label">Oferta</p>
-        <h2 class="pack-titulo">Pack<br><span class="pack-titulo-accent">Investigador</span><br><span class="pack-titulo-casos">4 casos</span></h2>
-        <p class="pack-precio"><span class="pack-precio-antes">Antes <s>$25.000</s></span><span class="pack-precio-label">Todo por</span><span class="pack-precio-valor">$17.900</span><span class="pack-ahorro">Ahorrás $7.100 · −28%</span></p>
-      </div>
-      <div class="pack-right">
-        <p class="pack-desc">Descubrí la colección completa de Archivo Cero®. Cuatro experiencias de investigación para resolver solo, en pareja o con amigos.</p>
-        <div class="pack-items">
-          <div class="pack-grupo">
-            <span class="pack-grupo-label">🖥 Casos interactivos — 100% online</span>
-            <span class="pack-item">· La Última Firma</span>
-            <span class="pack-item">· La Donante Anónima</span>
-          </div>
-          <div class="pack-grupo">
-            <span class="pack-grupo-label">📁 Expedientes digitales en PDF</span>
-            <span class="pack-item">· El Último Backup</span>
-            <span class="pack-item">· Rastro Perdido <span class="pack-solidario">🐾 Solidario</span></span>
-          </div>
-        </div>
-        <div class="pack-meta">
-          <span>👥 Solo o en grupo</span>
-          <span>🕒 +4 horas de investigación</span>
-          <span>📩 Acceso inmediato</span>
-        </div>
-        <a href="https://archivocero.mitiendanube.com/productos/pack-investigador-4-casos/" target="_blank" rel="noopener" class="pack-btn">
-          <span>Quiero el pack completo</span>
-          <span>→</span>
-        </a>
       </div>
     </div>
   </section>
