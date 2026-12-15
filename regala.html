@@ -202,6 +202,36 @@ body>*:not(.rg-print){display:none!important}
 .rg-otra-s .rg-otra-w{margin:0;padding:0;border:0}
 .rg-otra{background:transparent;color:#d4a017;border:1px solid rgba(212,160,23,.6);box-shadow:none;font-size:.74rem;padding:.8rem 1.3rem}
 .rg-otra:hover{background:rgba(212,160,23,.1);border-color:#d4a017;transform:none;box-shadow:none}
+/* más aire (Lu 15/12): menos compacto, lectura más amena */
+.rg-top{margin-bottom:2.6rem}
+.rg-sub{line-height:1.65}
+#rgForm>section{margin:0 0 2rem}
+.rg-card{padding:1.9rem 2rem 2rem}
+.rg-card h2{font-size:1.8rem;margin:0 0 1.4rem;padding-bottom:.85rem;border-bottom:1px solid rgba(240,236,224,.1)}
+.rg-s1 .rg-vals{gap:1rem}
+.rg-val{padding:1.05rem 1.2rem}
+.rg-val-d{margin-top:.25rem;line-height:1.45}
+.rg-s2 .rg-edit{gap:1.6rem 2.4rem}
+.rg-l{margin-bottom:.5rem}
+.rg-in{margin-bottom:1.25rem}
+.rg-dos{gap:0 1rem}
+.rg-sug{gap:.55rem}
+.rg-sug-t{margin:.5rem 0 .75rem}
+.rg-dis{gap:.65rem}
+.rg-final .rg-fases{gap:1.6rem}
+.rg-fase{padding:1.4rem 1.5rem 1.5rem}
+.rg-fase-t{margin-bottom:.7rem}
+.rg-fase-d{font-size:1rem;line-height:1.7;margin-bottom:1.2rem}
+.rg-dl{gap:.7rem}
+.rg-saltar{margin-top:.9rem}
+.rg-avisos{gap:.85rem;margin-bottom:1.5rem}
+.rg-avisos li{font-size:.98rem;line-height:1.7;padding-left:1.4rem}
+.rg-pago{gap:.8rem}
+.rg-cond-d{margin-top:1.1rem}
+.rg-cond-d p{line-height:1.8;margin-top:.7rem;max-width:62ch}
+.rg-otra-s{padding:2.2rem 1.5rem}
+@media (max-width:900px){.rg-s2 .rg-edit{gap:1.4rem}.rg-final .rg-fases{gap:1.2rem}}
+@media (max-width:480px){.rg-card{padding:1.35rem 1.05rem 1.5rem}.rg-card h2{font-size:1.6rem;margin-bottom:1.1rem}.rg-fase{padding:1.15rem 1.05rem}#rgForm>section{margin-bottom:1.4rem}}
 </style>
 </head>
 <body>
@@ -476,7 +506,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ctx.fillStyle=t.fuera;ctx.beginPath();ctx.arc(S.x,Ty,22,0,7);ctx.fill();ctx.beginPath();ctx.arc(S.x+S.w,Ty,22,0,7);ctx.fill();
     ctx.fillStyle=t.suave;ctx.font='26px Georgia';ctx.fillText('✂',S.x+44,Ty-10);
     ctx.font='bold 20px "Courier Prime"';ctx.fillStyle=t.label;espaciado('CÓDIGO',X,Ty+90,6);
-    var cs=encajar(CODIGO,460,64,'{s}px "Bebas Neue"');ctx.fillStyle=t.tinta;espaciado(CODIGO,X,Ty+96+cs*0.92,6);
+    var cs=encajar(CODIGO,460,64,'{s}px "Bebas Neue"');ctx.fillStyle=t.tinta;espaciado(CODIGO,X,Ty+96+cs*0.92,6);ctx.font='bold 17px "Courier Prime"';ctx.fillStyle=t.suave;espaciado('VÁLIDA POR 12 MESES DESDE LA COMPRA',X,Ty+186,2);
     var qs=150,qx=R-qs-(t.navidad?90:0),qy=Ty+28,ix=X+560;
     ctx.font='italic 27px Georgia';ctx.fillStyle=t.suave;var esPack=sel('valor')!=='uno'&&!!sel('valor'),tl1='Canjeala en la tienda de archivo0.com.ar:',tl2=esPack?'sumá el '+(sel('valor')==='pack3'?'Pack 3 casos':'Pack 4 casos')+' y cargá el código como cupón.':'elegí tu caso y cargá el código como cupón.';encajar(tl2.length>tl1.length?tl2:tl1,qx-ix-30,27,'italic {s}px Georgia',20);ctx.fillText(tl1,ix,Ty+92);ctx.fillText(tl2,ix,Ty+132);
     ctx.font='bold 20px "Courier Prime"';ctx.fillStyle=t.label;espaciado('@ARCHIVOCERO0',ix,Ty+186,3);
