@@ -158,7 +158,7 @@ h1.cg-titulo{font-size:clamp(2.6rem,12.5vw,3.4rem);margin:0 0 .7rem}
           <input type="text" name="email_address_check" value="" class="cg-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="locale" value="es">
           <input type="hidden" name="html_type" value="simple">
-          <label class="cg-chk"><input type="checkbox" name="lists_25[]" value="7"><span>Quiero recibir novedades y descuentos. Me puedo dar de baja cuando quiera.</span></label>
+          <label class="cg-chk"><input type="checkbox" id="cgNov"><span>Quiero recibir novedades y descuentos. Me puedo dar de baja cuando quiera.</span></label>
           <p class="cg-err" id="cgErr" role="alert"></p>
           <button type="submit">Acceder gratis →</button>
         </form>
@@ -195,7 +195,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()}
   function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}
   var f=document.getElementById('cgF'),em=document.getElementById('cgEmail'),err=document.getElementById('cgErr');
   var utm=(location.search||'').replace(/^\?/,'');
+  /* La casilla solo suma a Novedades, nunca saca: tildada usa el formulario de Brevo
+     "Caso gratis + Novedades" (listas Caso gratis y Novedades); sin tildar, el de solo Caso gratis. */
+  var ACT_SOLO=f.getAttribute('action'),ACT_NOV='https://5ae6c970.sibforms.com/serve/MUIFAMAYnU-Ac-Rd32AJXDEaFI9iGyyE9GFb_s0kSnjhGYsQjBg7wyBUU0lTz_TXynH0uc-gfOxMIU54eGIS9moVamp7xdeUdgwzDGZFZpJc0H0lK-rC65b09x8IE2HmYzQmZ02giFPk4DbzHO4KCvaR59R8BFlwSPEuqv10dXkAg9QqP6xC0qGCvkldaAwMTFmaCXD4hxw-iTXhKg==';
   f.addEventListener('submit',function(e){
+    f.setAttribute('action',document.getElementById('cgNov').checked?ACT_NOV:ACT_SOLO);
     var v=(em.value||'').trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){e.preventDefault();err.textContent='Revisá el email: parece que falta algo.';em.focus();return}
     err.textContent='';
