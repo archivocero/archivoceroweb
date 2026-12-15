@@ -384,6 +384,19 @@
   .cd-strip:hover { background: rgba(212,160,23,0.14); }
   .cd-strip-tag { background: #d4a017; color: #0b0907; font-weight: 700; padding: 0.18rem 0.55rem; letter-spacing: 0.16em; flex-shrink: 0; }
   .cd-strip .btn-arrow { color: #d4a017; }
+  .cd-strip + .cd-strip { margin-top: -2.5rem; border-top: 0; }
+  @media (max-width: 640px) { .cd-strip + .cd-strip { margin-top: -1.8rem; } }
+  .cd-strip-regalo { background: rgba(192,57,43,0.09); }
+  .cd-strip-regalo:hover { background: rgba(192,57,43,0.18); }
+  .cd-strip-regalo .cd-strip-tag { background: #c0392b; color: #f0ece0; }
+  .cd-strip-regalo .btn-arrow { color: #e2604f; }
+  .hero-regalo { display: inline-flex; align-items: center; gap: 0.7rem; margin: 0 0 1.4rem; padding: 0.4rem 0.9rem 0.4rem 0.4rem; border: 1px solid rgba(192,57,43,0.55); background: rgba(192,57,43,0.1); font-family: "Courier Prime", monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); text-decoration: none; transition: background 0.22s, border-color 0.22s; }
+  .hero-regalo:hover { background: rgba(192,57,43,0.22); border-color: #c0392b; }
+  .hero-regalo-tag { background: #c0392b; color: #f0ece0; font-weight: 700; padding: 0.15rem 0.5rem; letter-spacing: 0.16em; }
+  .hero-regalo .btn-arrow { color: #e2604f; }
+  .hero-regalo:hover .btn-arrow { transform: translateX(4px); }
+  @media (max-width: 640px) { .hero-regalo { font-size: 0.64rem; letter-spacing: 0.06em; gap: 0.5rem; margin-bottom: 1rem; } }
+
   .cd-strip:hover .btn-arrow { transform: translateX(5px); }
   @media (max-width: 640px) { .cd-strip { padding: 0.95rem 1.1rem; gap: 0.7rem; font-size: 0.68rem; letter-spacing: 0.08em; text-align: left; margin-bottom: 1.8rem; } }
   .btn-arrow { font-size: 1rem; transition: transform 0.22s; flex-shrink: 0; }
@@ -2523,6 +2536,7 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
     <li><a href="#" onclick="showSection('faq'); return false;"><span class="nav-item-number">03</span><span class="nav-item-title">Preguntas frecuentes</span><span class="nav-item-arrow">→</span></a></li>
     <li><a href="/guias"><span class="nav-item-number">04</span><span class="nav-item-title">Guías</span><span class="nav-item-arrow">→</span></a></li>
     <li><a href="/caso-del-dia"><span class="nav-item-number">05</span><span class="nav-item-title">El Caso del Día</span><span class="nav-item-arrow">→</span></a></li>
+    <li><a href="/regala"><span class="nav-item-number" style="color:#e2604f">Nuevo</span><span class="nav-item-title">Regalá un caso</span><span class="nav-item-arrow">→</span></a></li>
     <li><a href="#" onclick="showSection('validacion'); return false;"><span class="nav-item-number">06</span><span class="nav-item-title">Validar caso</span><span class="nav-item-arrow">→</span></a></li>
   </ul>
   <div class="dropdown-footer">
@@ -2542,6 +2556,7 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
     <span class="hero-case-num">ARCHIVO CERO · ACCESO AUTORIZADO</span>
 
     <div class="hero-content">
+      <a href="/regala" class="hero-regalo"><span class="hero-regalo-tag">Nuevo</span><span>Ahora también podés regalar un caso</span><span class="btn-arrow">→</span></a>
       <p class="hero-eyebrow">Juegos de misterio para resolver en casa</p>
       <h1>Investigá.<br><em>Descubrí.</em></h1>
       <div class="hero-divider"></div>
@@ -2567,6 +2582,11 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
   <a href="/caso-del-dia" class="cd-strip" aria-label="El Caso del Día: un misterio nuevo cada día">
     <span class="cd-strip-tag" id="cdStripTag">Nuevo</span>
     <span class="cd-strip-txt" id="cdStripTxt">El Caso del Día · un misterio nuevo cada día, de lunes a domingo</span>
+    <span class="btn-arrow">→</span>
+  </a>
+  <a href="/regala" class="cd-strip cd-strip-regalo" aria-label="Tarjeta de regalo: regalá un caso de misterio">
+    <span class="cd-strip-tag">Regalá</span>
+    <span class="cd-strip-txt">Tarjeta de regalo · armala con nombre y mensaje, y regalá un misterio</span>
     <span class="btn-arrow">→</span>
   </a>
   <script>
