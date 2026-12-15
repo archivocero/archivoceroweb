@@ -389,7 +389,8 @@
   .cd-strip:hover { background: rgba(212,160,23,0.14); }
   .cd-strip-tag { background: #d4a017; color: #0b0907; font-weight: 700; padding: 0.18rem 0.55rem; letter-spacing: 0.16em; flex-shrink: 0; }
   .cd-strip .btn-arrow { color: #d4a017; }
-  .novs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-top: 0; border-bottom: 1px solid var(--border); margin: 0 0 2.5rem; }
+  .novs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 2.5rem 0 0; }
+  .hero-stats-band + .ticker { margin-top: 2.5rem; }
   .nov { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: 2.1rem clamp(1.4rem, 4vw, 3.2rem) 1.8rem; text-decoration: none; color: var(--paper); background: #0e0b09; transition: background 0.25s; min-height: 15rem; }
   .nov-cd { background: radial-gradient(ellipse at 0% 100%, rgba(212,160,23,0.12), transparent 60%), #0e0b09; }
   .nov-cd:hover { background: radial-gradient(ellipse at 0% 100%, rgba(212,160,23,0.2), transparent 60%), #120e0a; }
@@ -417,7 +418,8 @@
   @media (prefers-reduced-motion: reduce) { .nov-luces i { animation: none; } }
   .nov-cinta { position: absolute; top: 0; bottom: 0; right: 1.4rem; width: 12px; background: linear-gradient(90deg, #8e1f16, #c0392b 40%, #a8261c); opacity: 0.9; }
   @media (max-width: 760px) {
-    .novs { grid-template-columns: 1fr; margin: 0 0 1.8rem; }
+    .novs { grid-template-columns: 1fr; margin: 1.8rem 0 0; }
+    .hero-stats-band + .ticker { margin-top: 1.8rem; }
     .nov { min-height: 0; padding: 1.7rem 1.2rem 1.4rem; }
     .nov-gift { padding-right: 10.6rem; }
     .nov-img { width: 8.4rem; right: 2rem; bottom: 1.3rem; }
@@ -2603,6 +2605,30 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
     <div class="stat-item"><span class="stat-num">+500</span><span class="stat-label">Personas ya lo experimentaron</span></div>
   </div>
 
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item"><span>▸</span>Misterios</span>
+      <span class="ticker-item"><span>▸</span>No se explica, se experimenta</span>
+      <span class="ticker-item"><span>▸</span>40–90 minutos por caso</span>
+      <span class="ticker-item"><span>▸</span>Solo o en equipo</span>
+      <span class="ticker-item"><span>▸</span>Sin instalación</span>
+      <span class="ticker-item"><span>▸</span>7 casos disponibles</span>
+      <span class="ticker-item"><span>▸</span>Desarrollado en Argentina</span>
+      <span class="ticker-item"><span>▸</span>Narrativa digital interactiva</span>
+      
+      <span class="ticker-item"><span>▸</span>Misterios</span>
+      <span class="ticker-item"><span>▸</span>No se explica, se experimenta</span>
+      <span class="ticker-item"><span>▸</span>40–90 minutos por caso</span>
+      <span class="ticker-item"><span>▸</span>Solo o en equipo</span>
+      <span class="ticker-item"><span>▸</span>Sin instalación</span>
+      <span class="ticker-item"><span>▸</span>7 casos disponibles</span>
+      <span class="ticker-item"><span>▸</span>Desarrollado en Argentina</span>
+      <span class="ticker-item"><span>▸</span>Narrativa digital interactiva</span>
+      
+    </div>
+  </div>
+
   <!-- NOVEDADES: CASO DEL DÍA + TARJETA DE REGALO -->
   <section class="novs" aria-label="Novedades">
     <a href="/caso-del-dia" class="nov nov-cd">
@@ -2635,30 +2661,6 @@ h2 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
       document.getElementById('cdSub').textContent='Un misterio nuevo cada día. Hoy: '+F[w].toLowerCase()+'.';}
   }catch(e){}})();
   </script>
-
-  <!-- TICKER -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span class="ticker-item"><span>▸</span>Misterios</span>
-      <span class="ticker-item"><span>▸</span>No se explica, se experimenta</span>
-      <span class="ticker-item"><span>▸</span>40–90 minutos por caso</span>
-      <span class="ticker-item"><span>▸</span>Solo o en equipo</span>
-      <span class="ticker-item"><span>▸</span>Sin instalación</span>
-      <span class="ticker-item"><span>▸</span>7 casos disponibles</span>
-      <span class="ticker-item"><span>▸</span>Desarrollado en Argentina</span>
-      <span class="ticker-item"><span>▸</span>Narrativa digital interactiva</span>
-      
-      <span class="ticker-item"><span>▸</span>Misterios</span>
-      <span class="ticker-item"><span>▸</span>No se explica, se experimenta</span>
-      <span class="ticker-item"><span>▸</span>40–90 minutos por caso</span>
-      <span class="ticker-item"><span>▸</span>Solo o en equipo</span>
-      <span class="ticker-item"><span>▸</span>Sin instalación</span>
-      <span class="ticker-item"><span>▸</span>7 casos disponibles</span>
-      <span class="ticker-item"><span>▸</span>Desarrollado en Argentina</span>
-      <span class="ticker-item"><span>▸</span>Narrativa digital interactiva</span>
-      
-    </div>
-  </div>
 
   <!-- 2 EXPERIENCIAS GRATIS -->
   <section class="caso0-section">
