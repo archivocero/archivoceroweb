@@ -165,6 +165,17 @@ body>*:not(.rg-print){display:none!important}
 .rg-fases{align-items:start}
 @media (max-width:900px){.rg-guia{display:none}}
 @media (min-width:561px) and (max-width:900px){.rg-prev-box{width:64%;margin:0 auto}.rg-prev-cap{width:64%;margin-left:auto;margin-right:auto}}
+/* secciones horizontales */
+#rgForm>section{margin:0 0 1.2rem}
+.rg-s1 .rg-vals{grid-template-columns:repeat(3,1fr);gap:.7rem}
+.rg-s2 .rg-edit{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"prev ctrl" "fmt ctrl";grid-template-rows:auto 1fr;gap:1.2rem 1.6rem}
+.rg-s2 .rg-prev{grid-area:prev}.rg-s2 .rg-fmt{grid-area:fmt}.rg-s2 .rg-ctrl{grid-area:ctrl}
+.rg-s2 .rg-fmt .rg-dis{margin:0}
+.rg-s2 .rg-prev{top:5.5rem}
+.rg-final .rg-fases{grid-template-columns:1fr 1.25fr;gap:1rem}
+@media (max-width:900px){.rg-s2 .rg-edit{grid-template-columns:1fr;grid-template-areas:"prev" "fmt" "ctrl";grid-template-rows:auto;gap:1rem}.rg-s1 .rg-vals{grid-template-columns:1fr}.rg-final .rg-fases{grid-template-columns:1fr}.rg-s2 .rg-prev{top:3.9rem}}
+@media (max-width:760px){.rg-s1 .rg-vals{grid-template-columns:1fr}.rg-final .rg-fases{grid-template-columns:1fr}}
+.rg-s2 .rg-ctrl{display:block}
 </style>
 </head>
 <body>
@@ -219,36 +230,32 @@ body>*:not(.rg-print){display:none!important}
   </header>
 
   <form id="rgForm" onsubmit="return false">
-    <div class="rg-edit">
-      <aside class="rg-prev" aria-label="Vista previa de la tarjeta">
-        <button type="button" class="rg-prev-box" id="rgZoom" aria-label="Ver la tarjeta en grande"><canvas id="rgCanvas" width="1600" height="1000" role="img" aria-label="Vista previa de la tarjeta de regalo"></canvas></button>
-        <p class="rg-prev-cap"><span>Vista previa en vivo · tocala para verla en grande</span><b id="rgCapVal">Un caso · $7.000</b></p>
-        <ol class="rg-guia" aria-label="Cómo funciona">
-          <li><b>Armala</b><span>Elegí valor, formato, nombre y mensaje. Cada tarjeta trae su código.</span></li>
-          <li><b>Pagala</b><span>En la tienda, con el código en "Nota del pedido".</span></li>
-          <li><b>Se activa</b><span>Dentro de las 24 h de confirmado el pago. Quien la recibe elige su caso y la canjea como cupón.</span></li>
-        </ol>
-      </aside>
+    <section class="rg-card rg-s1">
+      <h2><small>01</small>Elegí el valor</h2>
+      <div class="rg-vals" role="radiogroup" aria-label="Valor de la tarjeta">
+        <label class="rg-val"><input type="radio" name="valor" value="uno" checked><span class="rg-val-t">Un caso</span><span class="rg-val-d">A elección · online o PDF</span><b class="rg-val-p">$7.000</b></label>
+        <label class="rg-val"><input type="radio" name="valor" value="pack3"><span class="rg-val-t">Pack de 3 casos</span><span class="rg-val-d">Los 3 interactivos online</span><b class="rg-val-p">$12.900</b></label>
+        <label class="rg-val"><input type="radio" name="valor" value="pack4"><span class="rg-val-t">Pack de 4 casos</span><span class="rg-val-d">Online + PDF</span><b class="rg-val-p">$17.900</b></label>
+      </div>
+    </section>
 
-      <div class="rg-ctrl">
-        <section class="rg-card">
-          <h2><small>01</small>Elegí el valor</h2>
-          <div class="rg-vals" role="radiogroup" aria-label="Valor de la tarjeta">
-            <label class="rg-val"><input type="radio" name="valor" value="uno" checked><span class="rg-val-t">Un caso</span><span class="rg-val-d">A elección · online o PDF</span><b class="rg-val-p">$7.000</b></label>
-            <label class="rg-val"><input type="radio" name="valor" value="pack3"><span class="rg-val-t">Pack de 3 casos</span><span class="rg-val-d">Los 3 interactivos online</span><b class="rg-val-p">$12.900</b></label>
-            <label class="rg-val"><input type="radio" name="valor" value="pack4"><span class="rg-val-t">Pack de 4 casos</span><span class="rg-val-d">Online + PDF</span><b class="rg-val-p">$17.900</b></label>
-          </div>
-        </section>
-
-        <section class="rg-card">
-          <h2><small>02</small>Personalizala</h2>
-          <span class="rg-l" id="rgDisL">Formato</span>
-          <div class="rg-dis" role="radiogroup" aria-labelledby="rgDisL">
-            <label><input type="radio" name="diseno" value="expediente" checked><canvas width="240" height="150" data-t="expediente" aria-hidden="true"></canvas>Expediente</label>
-            <label><input type="radio" name="diseno" value="oscuro"><canvas width="240" height="150" data-t="oscuro" aria-hidden="true"></canvas>Oscuro</label>
-            <label><input type="radio" name="diseno" value="claro"><canvas width="240" height="150" data-t="claro" aria-hidden="true"></canvas>Claro</label>
-            <label><input type="radio" name="diseno" value="navidad"><canvas width="240" height="150" data-t="navidad" aria-hidden="true"></canvas>Navidad</label>
-          </div>
+    <section class="rg-card rg-s2">
+      <h2><small>02</small>Diseñala</h2>
+      <div class="rg-edit">
+        <aside class="rg-prev" aria-label="Vista previa de la tarjeta">
+          <button type="button" class="rg-prev-box" id="rgZoom" aria-label="Ver la tarjeta en grande"><canvas id="rgCanvas" width="1600" height="1000" role="img" aria-label="Vista previa de la tarjeta de regalo"></canvas></button>
+          <p class="rg-prev-cap"><span>Vista previa en vivo · tocala para verla en grande</span><b id="rgCapVal">Un caso · $7.000</b></p>
+        </aside>
+        <div class="rg-fmt">
+            <span class="rg-l" id="rgDisL">Formato</span>
+            <div class="rg-dis" role="radiogroup" aria-labelledby="rgDisL">
+              <label><input type="radio" name="diseno" value="expediente" checked><canvas width="240" height="150" data-t="expediente" aria-hidden="true"></canvas>Expediente</label>
+              <label><input type="radio" name="diseno" value="oscuro"><canvas width="240" height="150" data-t="oscuro" aria-hidden="true"></canvas>Oscuro</label>
+              <label><input type="radio" name="diseno" value="claro"><canvas width="240" height="150" data-t="claro" aria-hidden="true"></canvas>Claro</label>
+              <label><input type="radio" name="diseno" value="navidad"><canvas width="240" height="150" data-t="navidad" aria-hidden="true"></canvas>Navidad</label>
+            </div>
+        </div>
+        <div class="rg-ctrl">
           <div class="rg-dos">
             <div><label class="rg-l" for="rgPara">Para</label><input class="rg-in" id="rgPara" maxlength="22" placeholder="Martina" autocomplete="off"></div>
             <div><label class="rg-l" for="rgDe">De parte de</label><input class="rg-in" id="rgDe" maxlength="22" placeholder="Tu nombre" autocomplete="off"></div>
@@ -266,40 +273,38 @@ body>*:not(.rg-print){display:none!important}
             <button type="button" aria-pressed="false">Una noche, una copa de vino y un caso por resolver. Te espero.</button>
             <button type="button" class="rg-propio" id="rgPropio">✎ Escribir mi mensaje</button>
           </div>
-        </section>
-
-      <section class="rg-card rg-final">
-        <h2><small>03</small>Regalala</h2>
-        <div class="rg-fases">
-          <div class="rg-fase" id="rgFaseA">
-            <p class="rg-fase-t"><span>1</span>Descargá tu tarjeta</p>
-            <p class="rg-fase-d">Ya trae su código. Guardala ahora: el código queda solo en este dispositivo.</p>
-            <p class="rg-cond ok" id="rgNuevo" role="status" hidden></p>
-            <div class="rg-dl">
-              <button type="button" id="rgPng"><span>Descargar imagen</span><span aria-hidden="true">↓</span></button>
-              <button type="button" id="rgPdf"><span>Imprimir / PDF</span><span aria-hidden="true">⎙</span></button>
-            </div>
-            <button type="button" class="rg-saltar" id="rgSaltar">Ya la tengo, seguir →</button>
-          </div>
-          <div class="rg-fase rg-fase-b" id="rgFaseB" aria-disabled="true">
-            <p class="rg-fase-t"><span>2</span>Pagala en la tienda</p>
-            <div class="rg-cod"><small>Código de tu tarjeta</small><code id="rgCodTxt">······-···</code><button type="button" id="rgCopiar">Copiar</button></div>
-            <ul class="rg-avisos">
-              <li><b>Pegá este código en "Nota del pedido"</b>: aparece en el último paso de la compra (Pago), tocando "Agregar". Así sabemos qué tarjeta activar.</li>
-              <li><b>Se canjea en la tienda online de Archivo Cero</b>: quien la recibe elige su caso y carga el código como cupón al pagar.</li>
-              <li><b>El código se activa cuando se confirma el pago</b>, dentro de las 24 h. Hasta entonces no sirve para canjear.</li>
-            </ul>
-            <a class="rg-comprar" id="rgComprar" href="#" target="_blank" rel="noopener"><span>Regalar · <b id="rgPrecio">$7.000</b></span><span aria-hidden="true">→</span></a>
-            <p class="rg-cond ok" id="rgAviso" role="status" hidden></p>
-            <button type="button" class="rg-saltar rg-otra" id="rgOtra">+ Regalar otra tarjeta (con código nuevo)</button>
-            <details class="rg-cond-d"><summary>Condiciones</summary><p>El código es único y de un solo uso. Vale por el monto de la tarjeta elegida y se canjea en la tienda online de Archivo Cero (archivocero.mitiendanube.com), cargándolo como cupón de descuento al pagar. Se activa dentro de las 24 h posteriores a la confirmación del pago. Si no pegaste el código en la nota del pedido, respondé el mail de confirmación de la compra con el código y lo activamos igual.</p></details>
-          </div>
         </div>
-      </section>
       </div>
-    </div>
+    </section>
 
-
+    <section class="rg-card rg-final">
+      <h2><small>03</small>Descargá y regalá</h2>
+      <div class="rg-fases">
+        <div class="rg-fase" id="rgFaseA">
+          <p class="rg-fase-t"><span>1</span>Descargá tu tarjeta</p>
+          <p class="rg-fase-d">Ya trae su código. Guardala ahora: el código queda solo en este dispositivo.</p>
+          <p class="rg-cond ok" id="rgNuevo" role="status" hidden></p>
+          <div class="rg-dl">
+            <button type="button" id="rgPng"><span>Descargar imagen</span><span aria-hidden="true">↓</span></button>
+            <button type="button" id="rgPdf"><span>Imprimir / PDF</span><span aria-hidden="true">⎙</span></button>
+          </div>
+          <button type="button" class="rg-saltar" id="rgSaltar">Ya la tengo, seguir →</button>
+        </div>
+        <div class="rg-fase rg-fase-b" id="rgFaseB" aria-disabled="true">
+          <p class="rg-fase-t"><span>2</span>Pagala en la tienda</p>
+          <div class="rg-cod"><small>Código de tu tarjeta</small><code id="rgCodTxt">······-···</code><button type="button" id="rgCopiar">Copiar</button></div>
+          <ul class="rg-avisos">
+            <li><b>Pegá este código en "Nota del pedido"</b>: aparece en el último paso de la compra (Pago), tocando "Agregar". Así sabemos qué tarjeta activar.</li>
+            <li><b>Se canjea en la tienda online de Archivo Cero</b>: quien la recibe elige su caso y carga el código como cupón al pagar.</li>
+            <li><b>El código se activa cuando se confirma el pago</b>, dentro de las 24 h. Hasta entonces no sirve para canjear.</li>
+          </ul>
+          <a class="rg-comprar" id="rgComprar" href="#" target="_blank" rel="noopener"><span>Regalar · <b id="rgPrecio">$7.000</b></span><span aria-hidden="true">→</span></a>
+          <p class="rg-cond ok" id="rgAviso" role="status" hidden></p>
+          <button type="button" class="rg-saltar rg-otra" id="rgOtra">+ Regalar otra tarjeta (con código nuevo)</button>
+          <details class="rg-cond-d"><summary>Condiciones</summary><p>El código es único y de un solo uso. Vale por el monto de la tarjeta elegida y se canjea en la tienda online de Archivo Cero (archivocero.mitiendanube.com), cargándolo como cupón de descuento al pagar. Se activa dentro de las 24 h posteriores a la confirmación del pago. Si no pegaste el código en la nota del pedido, respondé el mail de confirmación de la compra con el código y lo activamos igual.</p></details>
+        </div>
+      </div>
+    </section>
   </form>
 </div>
 </main>
