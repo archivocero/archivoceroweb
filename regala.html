@@ -242,6 +242,12 @@ body>*:not(.rg-print){display:none!important}
 .rg-pago .rg-comprar{font-size:.74rem;padding:.8rem 1.1rem}
 @media (max-width:1100px) and (min-width:901px){.rg-pago{grid-template-columns:1fr}}
 @media (max-width:520px){.rg-pago{grid-template-columns:1fr}}
+/* fases a la misma altura; código y Regalar mitad y mitad (Lu 15/12) */
+.rg-final .rg-fases{align-items:stretch}
+.rg-pago{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rg-pago .rg-comprar{font-size:.8rem;padding:1rem 1.2rem}
+@media (max-width:1100px) and (min-width:901px){.rg-pago{grid-template-columns:1fr}}
+@media (max-width:520px){.rg-pago{grid-template-columns:1fr}}
 </style>
 <style>@media (max-width:420px){.nav-logo{letter-spacing:.04em!important;font-size:1.05rem!important}.nav-right{gap:.3rem!important}.nav-ig{width:30px!important;height:30px!important}}@media (max-width:360px){.nav-ig[aria-label="Spotify"]{display:none!important}}</style>
 </head>
