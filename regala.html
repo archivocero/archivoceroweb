@@ -177,6 +177,12 @@ body>*:not(.rg-print){display:none!important}
 @media (max-width:760px){.rg-s1 .rg-vals{grid-template-columns:1fr}.rg-final .rg-fases{grid-template-columns:1fr}}
 .rg-s2 .rg-ctrl{display:block}
 @media (min-width:901px){.rg-s2 .rg-prev{position:static}}
+.rg-final .rg-fases{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.rg-final .rg-dl{grid-template-columns:1fr}
+.rg-otra-w{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1rem;margin-top:1.1rem;padding-top:1rem;border-top:1px dashed rgba(240,236,224,.15);font-family:Georgia,serif;font-style:italic;font-size:.92rem;color:rgba(240,236,224,.7)}
+.rg-otra{background:none;border:1px solid rgba(212,160,23,.5);color:#d4a017;font-family:"Courier Prime",monospace;font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.6rem 1rem;min-height:40px;cursor:pointer}
+.rg-otra:hover{background:rgba(212,160,23,.1);border-color:#d4a017}
+@media (max-width:900px){.rg-final .rg-fases{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -301,10 +307,10 @@ body>*:not(.rg-print){display:none!important}
           </ul>
           <a class="rg-comprar" id="rgComprar" href="#" target="_blank" rel="noopener"><span>Regalar · <b id="rgPrecio">$7.000</b></span><span aria-hidden="true">→</span></a>
           <p class="rg-cond ok" id="rgAviso" role="status" hidden></p>
-          <button type="button" class="rg-saltar rg-otra" id="rgOtra">+ Regalar otra tarjeta (con código nuevo)</button>
           <details class="rg-cond-d"><summary>Condiciones</summary><p>El código es único y de un solo uso. Vale por el monto de la tarjeta elegida y se canjea en la tienda online de Archivo Cero (archivocero.mitiendanube.com), cargándolo como cupón de descuento al pagar. Se activa dentro de las 24 h posteriores a la confirmación del pago. Si no pegaste el código en la nota del pedido, respondé el mail de confirmación de la compra con el código y lo activamos igual.</p></details>
         </div>
       </div>
+      <div class="rg-otra-w"><span>¿Querés hacer otro regalo?</span><button type="button" class="rg-otra" id="rgOtra">+ Armar otra tarjeta con código nuevo</button></div>
     </section>
   </form>
 </div>
