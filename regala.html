@@ -50,6 +50,10 @@
 .rg-prev{top:3.9rem;background:#0b0907;padding:.4rem 0 .5rem;margin:0 -.2rem}
 .rg-prev-cap span{display:none}
 }
+.rg-guia{list-style:none;counter-reset:g;margin:1.3rem 0 0;padding:1rem 0 0;border-top:1px solid rgba(240,236,224,.12);display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.rg-guia li{counter-increment:g;font-family:Georgia,serif;font-size:.84rem;line-height:1.45;color:rgba(240,236,224,.65)}
+.rg-guia li::before{content:"0" counter(g);display:block;font-family:"Courier Prime",monospace;font-size:.66rem;letter-spacing:.2em;color:#d4a017;margin-bottom:.25rem}
+.rg-guia b{display:block;font-family:"Bebas Neue",cursive;font-weight:400;font-size:1.25rem;letter-spacing:.05em;color:#f0ece0}
 .rg-prev-box{display:block;width:100%;border:1px solid rgba(240,236,224,.14);background:#0f0d0b;padding:.6rem;box-shadow:0 24px 60px rgba(0,0,0,.5);cursor:zoom-in}
 .rg-prev-box:focus-visible{outline:2px solid #d4a017;outline-offset:2px}
 #rgCanvas{display:block;width:100%;height:auto}
@@ -100,8 +104,8 @@
 .sw-nav{background:linear-gradient(135deg,transparent 0 62%,#b3261e 62% 74%,transparent 74%),#14110e}
 
 /* paso 3 en dos fases */
-.rg-final{margin-top:1.4rem}
-.rg-fases{display:grid;grid-template-columns:1fr 1.25fr;gap:1rem}
+.rg-final{margin-top:0}
+.rg-fases{display:grid;grid-template-columns:1fr;gap:.8rem}
 @media (max-width:760px){.rg-fases{grid-template-columns:1fr}}
 .rg-fase{border-left:3px solid #d4a017;background:#0f0d0b;padding:.95rem 1.05rem}
 .rg-fase-b{border-left-color:rgba(240,236,224,.2);transition:opacity .3s}
@@ -159,6 +163,8 @@ body>*:not(.rg-print){display:none!important}
 .rg-print img{width:100%;height:auto}
 }
 .rg-fases{align-items:start}
+@media (max-width:900px){.rg-guia{display:none}}
+@media (min-width:561px) and (max-width:900px){.rg-prev-box{width:64%;margin:0 auto}.rg-prev-cap{width:64%;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -217,6 +223,11 @@ body>*:not(.rg-print){display:none!important}
       <aside class="rg-prev" aria-label="Vista previa de la tarjeta">
         <button type="button" class="rg-prev-box" id="rgZoom" aria-label="Ver la tarjeta en grande"><canvas id="rgCanvas" width="1600" height="1000" role="img" aria-label="Vista previa de la tarjeta de regalo"></canvas></button>
         <p class="rg-prev-cap"><span>Vista previa en vivo · tocala para verla en grande</span><b id="rgCapVal">Un caso · $7.000</b></p>
+        <ol class="rg-guia" aria-label="Cómo funciona">
+          <li><b>Armala</b><span>Elegí valor, formato, nombre y mensaje. Cada tarjeta trae su código.</span></li>
+          <li><b>Pagala</b><span>En la tienda, con el código en "Nota del pedido".</span></li>
+          <li><b>Se activa</b><span>Dentro de las 24 h de confirmado el pago. Quien la recibe elige su caso y la canjea como cupón.</span></li>
+        </ol>
       </aside>
 
       <div class="rg-ctrl">
@@ -256,37 +267,39 @@ body>*:not(.rg-print){display:none!important}
             <button type="button" class="rg-propio" id="rgPropio">✎ Escribir mi mensaje</button>
           </div>
         </section>
+
+      <section class="rg-card rg-final">
+        <h2><small>03</small>Regalala</h2>
+        <div class="rg-fases">
+          <div class="rg-fase" id="rgFaseA">
+            <p class="rg-fase-t"><span>1</span>Descargá tu tarjeta</p>
+            <p class="rg-fase-d">Ya trae su código. Guardala ahora: el código queda solo en este dispositivo.</p>
+            <p class="rg-cond ok" id="rgNuevo" role="status" hidden></p>
+            <div class="rg-dl">
+              <button type="button" id="rgPng"><span>Descargar imagen</span><span aria-hidden="true">↓</span></button>
+              <button type="button" id="rgPdf"><span>Imprimir / PDF</span><span aria-hidden="true">⎙</span></button>
+            </div>
+            <button type="button" class="rg-saltar" id="rgSaltar">Ya la tengo, seguir →</button>
+          </div>
+          <div class="rg-fase rg-fase-b" id="rgFaseB" aria-disabled="true">
+            <p class="rg-fase-t"><span>2</span>Pagala en la tienda</p>
+            <div class="rg-cod"><small>Código de tu tarjeta</small><code id="rgCodTxt">······-···</code><button type="button" id="rgCopiar">Copiar</button></div>
+            <ul class="rg-avisos">
+              <li><b>Pegá este código en "Nota del pedido"</b>: aparece en el último paso de la compra (Pago), tocando "Agregar". Así sabemos qué tarjeta activar.</li>
+              <li><b>Se canjea en la tienda online de Archivo Cero</b>: quien la recibe elige su caso y carga el código como cupón al pagar.</li>
+              <li><b>El código se activa cuando se confirma el pago</b>, dentro de las 24 h. Hasta entonces no sirve para canjear.</li>
+            </ul>
+            <a class="rg-comprar" id="rgComprar" href="#" target="_blank" rel="noopener"><span>Regalar · <b id="rgPrecio">$7.000</b></span><span aria-hidden="true">→</span></a>
+            <p class="rg-cond ok" id="rgAviso" role="status" hidden></p>
+            <button type="button" class="rg-saltar rg-otra" id="rgOtra">+ Regalar otra tarjeta (con código nuevo)</button>
+            <details class="rg-cond-d"><summary>Condiciones</summary><p>El código es único y de un solo uso. Vale por el monto de la tarjeta elegida y se canjea en la tienda online de Archivo Cero (archivocero.mitiendanube.com), cargándolo como cupón de descuento al pagar. Se activa dentro de las 24 h posteriores a la confirmación del pago. Si no pegaste el código en la nota del pedido, respondé el mail de confirmación de la compra con el código y lo activamos igual.</p></details>
+          </div>
+        </div>
+      </section>
       </div>
     </div>
 
-    <section class="rg-card rg-final">
-      <h2><small>03</small>Regalala</h2>
-      <div class="rg-fases">
-        <div class="rg-fase" id="rgFaseA">
-          <p class="rg-fase-t"><span>1</span>Descargá tu tarjeta</p>
-          <p class="rg-fase-d">Ya trae su código. Guardala ahora: el código queda solo en este dispositivo.</p>
-          <p class="rg-cond ok" id="rgNuevo" role="status" hidden></p>
-          <div class="rg-dl">
-            <button type="button" id="rgPng"><span>Descargar imagen</span><span aria-hidden="true">↓</span></button>
-            <button type="button" id="rgPdf"><span>Imprimir / PDF</span><span aria-hidden="true">⎙</span></button>
-          </div>
-          <button type="button" class="rg-saltar" id="rgSaltar">Ya la tengo, seguir →</button>
-        </div>
-        <div class="rg-fase rg-fase-b" id="rgFaseB" aria-disabled="true">
-          <p class="rg-fase-t"><span>2</span>Pagala en la tienda</p>
-          <div class="rg-cod"><small>Código de tu tarjeta</small><code id="rgCodTxt">······-···</code><button type="button" id="rgCopiar">Copiar</button></div>
-          <ul class="rg-avisos">
-            <li><b>Pegá este código en "Nota del pedido"</b>: aparece en el último paso de la compra (Pago), tocando "Agregar". Así sabemos qué tarjeta activar.</li>
-            <li><b>Se canjea en la tienda online de Archivo Cero</b>: quien la recibe elige su caso y carga el código como cupón al pagar.</li>
-            <li><b>El código se activa cuando se confirma el pago</b>, dentro de las 24 h. Hasta entonces no sirve para canjear.</li>
-          </ul>
-          <a class="rg-comprar" id="rgComprar" href="#" target="_blank" rel="noopener"><span>Regalar · <b id="rgPrecio">$7.000</b></span><span aria-hidden="true">→</span></a>
-          <p class="rg-cond ok" id="rgAviso" role="status" hidden></p>
-          <button type="button" class="rg-saltar rg-otra" id="rgOtra">+ Regalar otra tarjeta (con código nuevo)</button>
-          <details class="rg-cond-d"><summary>Condiciones</summary><p>El código es único y de un solo uso. Vale por el monto de la tarjeta elegida y se canjea en la tienda online de Archivo Cero (archivocero.mitiendanube.com), cargándolo como cupón de descuento al pagar. Se activa dentro de las 24 h posteriores a la confirmación del pago. Si no pegaste el código en la nota del pedido, respondé el mail de confirmación de la compra con el código y lo activamos igual.</p></details>
-        </div>
-      </div>
-    </section>
+
   </form>
 </div>
 </main>
