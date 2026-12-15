@@ -198,6 +198,10 @@ body>*:not(.rg-print){display:none!important}
 .rg-otra-w{flex-direction:column;gap:.7rem;font-size:1.05rem}
 .rg-otra{display:inline-flex;align-items:center;gap:.6rem;background:#d4a017;color:#0b0907;border:0;font-size:.8rem;padding:.95rem 1.5rem;box-shadow:0 6px 24px rgba(212,160,23,.18);transition:transform .2s,box-shadow .2s}
 .rg-otra:hover{background:#e0ad22;transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,160,23,.28)}
+.rg-otra-s{padding:1.6rem 1.2rem}
+.rg-otra-s .rg-otra-w{margin:0;padding:0;border:0}
+.rg-otra{background:transparent;color:#d4a017;border:1px solid rgba(212,160,23,.6);box-shadow:none;font-size:.74rem;padding:.8rem 1.3rem}
+.rg-otra:hover{background:rgba(212,160,23,.1);border-color:#d4a017;transform:none;box-shadow:none}
 </style>
 </head>
 <body>
@@ -327,6 +331,9 @@ body>*:not(.rg-print){display:none!important}
           <details class="rg-cond-d"><summary>Ver condiciones</summary><p>El código es único y de un solo uso. Vale por el monto de la tarjeta elegida y se canjea en la tienda online de Archivo Cero (archivocero.mitiendanube.com), cargándolo como cupón de descuento al pagar. Se activa dentro de las 24 h posteriores a la confirmación del pago y es válido por 12 meses desde la fecha de compra. Si no pegaste el código en la nota del pedido, respondé el mail de confirmación de la compra con el código y lo activamos igual.</p></details>
         </div>
       </div>
+    </section>
+
+    <section class="rg-card rg-otra-s">
       <div class="rg-otra-w"><span>¿Querés hacer otro regalo?</span><button type="button" class="rg-otra" id="rgOtra"><span aria-hidden="true">🎁</span> Armar otra tarjeta con código nuevo</button></div>
     </section>
   </form>
