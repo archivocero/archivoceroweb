@@ -1797,5 +1797,288 @@ window.AC2={"id": "x", "pregunta": "¿A quién acusás de la muerte de Tomás?",
 })();
 
 </script>
+<script id="ac-mecanicas-js">
+window.ACM_KEY="acm_x";
+window.ACM={"dichos": [{"id": "d1", "c": 2, "quien": "Nicolás · declaración", "t": "En ningún momento entré a la cocina después de las 23:00."}, {"id": "d2", "c": 1, "quien": "Nicolás · coartada", "t": "Estuve fumando en el balcón entre las 23:15 y las 23:30."}, {"id": "d3", "c": 2, "quien": "Martín · declaración", "t": "Sara estuvo conmigo toda la noche, en ningún momento se movió."}, {"id": "d4", "c": 1, "quien": "Julieta · coartada", "t": "Estuve en la cocina preparando el postre entre las 22:50 y las 23:20."}, {"id": "d5", "c": 2, "quien": "Sara · declaración", "t": "A las 23:35 fui al baño. Estuve cinco minutos, no más."}, {"id": "d6", "c": 2, "quien": "Julieta · declaración", "t": "La cocina estaba sola cuando me fui. Tomás no había entrado."}], "pruebas": [{"id": "p1", "c": 3, "fuente": "Registro Wi-Fi · 23:22", "t": "El celular de N. Ferraro se conecta a la antena de la cocina."}, {"id": "p2", "c": 2, "fuente": "Foto del balcón · 23:27", "t": "Julieta saca una foto desde el balcón. No se ve a nadie más ahí."}, {"id": "p3", "c": 3, "fuente": "Registro Wi-Fi · 23:35", "t": "El celular de S. Molina se conecta a la antena del baño y el pasillo."}, {"id": "p4", "c": 3, "fuente": "Registro Wi-Fi · 22:51 a 23:20", "t": "El celular de J. Rivas está en la antena de la cocina."}, {"id": "p5", "c": 3, "fuente": "Cámara del pasillo · 23:08", "t": "Un hombre de remera oscura sale al pasillo de servicio y vuelve a las 23:14."}, {"id": "p6", "c": 2, "fuente": "Chat Tomás–Nico · 23:31", "t": "Tomás le escribe: «Tenemos que hablar ahora. Vení a la cocina»."}], "contras": [{"id": "nico_cocina", "titulo": "Nicolás dice que no entró a la cocina, pero su celular estaba ahí a las 23:22.", "pares": [["d1", "p1"]], "expl": "Nicolás asegura que después de las 23:00 no pisó la cocina. El Wi-Fi registra su celular en la antena de la cocina a las 23:22, justo en el período crítico."}, {"id": "nico_balcon", "titulo": "Nicolás dice que estaba en el balcón, pero no aparece en la foto de las 23:27.", "pares": [["d2", "p2"], ["d2", "p1"]], "expl": "Nicolás dice que fumó en el balcón de 23:15 a 23:30. Pero en la foto que Julieta sacó desde el balcón a las 23:27 no hay nadie más, y a las 23:22 su celular estaba en la cocina."}, {"id": "martin_sara", "titulo": "Martín jura que Sara no se movió, pero Sara fue al baño a las 23:35.", "pares": [["d3", "p3"]], "expl": "Martín asegura que Sara no se movió en toda la noche. El Wi-Fi ubica el celular de Sara en el baño a las 23:35, como ella misma declaró. Martín miente o no prestó atención; igual, eso pasó después de la hora de la muerte."}], "mostrar": [{"id": "coartada", "c": 1, "boton": "¿Dónde estabas entre las 23:00 y las 23:40?", "q": "¿Dónde estabas entre las 23:00 y las 23:40?"}, {"id": "tomas", "c": 1, "boton": "¿Cómo estaba tu relación con Tomás?", "q": "¿Cómo estaba tu relación con Tomás?"}, {"id": "chat", "c": 2, "boton": "Mostrar: su chat con Tomás", "q": "Le mostrás su chat con Tomás."}, {"id": "foto", "c": 2, "boton": "Mostrar: la foto del balcón (23:27)", "q": "Le mostrás la foto del balcón de las 23:27."}, {"id": "wifi", "c": 3, "boton": "Mostrar: el registro del Wi-Fi", "q": "Le mostrás el registro del Wi-Fi."}, {"id": "camara", "c": 3, "boton": "Mostrar: la cámara del pasillo (23:08)", "q": "Le mostrás la cámara del pasillo de las 23:08."}, {"id": "pastillero", "c": 3, "boton": "Mostrar: el pastillero", "q": "Le mostrás el análisis del pastillero."}], "interrog": {"Sara Molina": {"coartada": "En el living con Martín casi todo el tiempo. A las 23:35 fui al baño, cinco minutos.", "tomas": "Era mi mejor amigo. Teníamos un tema pendiente, sí, pero me iba a escuchar. Él era así.", "chat": "Lo del estudio Belén es un error mío y lo iba a arreglar. Tomás lo sabía. Eso no es un motivo para matar a nadie.", "foto": "Yo no salí al balcón en toda la noche. Ahí iban los que fuman.", "wifi": "Sí, 23:35, el baño. Ya lo dije. Martín se confundió, no le presto tanta atención como cree.", "camara": "¿Alguien bajó al pasillo? Yo no fui. ¿Un hombre, decís?", "pastillero": "Tomás tomaba sus pastillas a la noche, todos lo sabíamos. Pero yo nunca toqué ese pastillero."}, "Martín Acosta": {"coartada": "En el living. Toda la noche. Con Sara.", "tomas": "Lo conozco desde el colegio. Le debía plata y me lo recordaba. Incómodo, sí. Era mi amigo igual.", "chat": "Sí, me pedía la plata. ¿Vos matarías a alguien por una deuda que pensabas pagar a fin de mes?", "foto": "Ni idea. Yo no fumo, no salí al balcón.", "wifi": "¿Sara en el baño a las 23:35? Puede ser… Dije que no se movió porque estaba con el celular. Me equivoqué.", "camara": "¿Remera oscura? Yo tenía una camisa celeste. Preguntale a cualquiera.", "pastillero": "Estaba siempre en la mesada de la cocina. Cualquiera podía verlo."}, "Julieta Rivas": {"coartada": "En la cocina con el postre hasta las 23:20. Después en el balcón, fumando. Tengo la foto.", "tomas": "Fuimos pareja hace dos años. Me avisó que estaba saliendo con alguien. Me dolió, pero me lo dijo bien.", "chat": "Me escribió antes para que no me enterara de golpe. Eso dice mucho de él.", "foto": "La saqué yo, a las 23:27. En el balcón estaba sola. ¿Nico? No, Nico no estaba ahí.", "wifi": "Claro que mi celular estaba en la cocina: estaba haciendo el postre. Después salí al balcón.", "camara": "Yo no salí del departamento. Además dice «un hombre», ¿no?", "pastillero": "Lo vi en la mesada mientras cocinaba. Estaba cerrado. No lo toqué."}, "Nicolás Ferraro": {"coartada": "Balcón. De 23:15 a 23:30, fumando. Después volví al living.", "tomas": "Éramos compañeros de trabajo. Un poco de tensión por el proyecto, nada raro.", "chat": "Números que no le cerraban. Cosas de laburo. Me citó en la cocina, sí, pero no fui. Ya estaba con los demás.", "foto": "Bueno… capaz entré un momento a buscar algo. No me acuerdo bien de los horarios.", "wifi": "El Wi-Fi se equivoca, las antenas saltan solas. Yo estaba afuera.", "camara": "Bajé a tirar la basura. ¿Ahora es delito tirar la basura?", "pastillero": "¿Y eso qué tiene que ver conmigo? Yo no sé nada de remedios. …¿Puedo tomar un vaso de agua?"}}, "pistas": {"1": ["Mirá con atención los papeles del escritorio de Tomás: la agenda y el bloc.", "En la agenda dice «A→1». Es una regla para pasar números a letras.", "Usá la tabla de letras con la fila del bloc marcada con ✓ (03 05 14 01). Te da una palabra de 4 letras."], "2": ["Tomás tenía un truco del secundario para escribir cosas en secreto. La nota «★» de su celular lo usa.", "En el chat con Sara, Tomás habla de «tu código del secundario». Pensá en el abecedario dado vuelta.", "Alfabeto invertido: A↔Z, B↔Y, C↔X… Usá el taller de cifrado con XLXRMZ."], "3": ["Alguien dice que no estuvo en la cocina después de cierta hora. Los dispositivos dicen otra cosa.", "Compará la declaración de Nicolás con el registro del Wi-Fi y con la foto del balcón.", "El celular de Nicolás estaba en la cocina a las 23:22 y en la foto de las 23:27 él no está en el balcón. Mirá también quién salió al pasillo a las 23:08 y qué se guarda en el cuarto de instalaciones."]}, "tablero": ["Sara Molina", "Martín Acosta", "Julieta Rivas", "Nicolás Ferraro"], "pastillero": true, "foto": "🔎 Detalle: en el reflejo del vidrio se ve la ventana de la cocina iluminada… y una silueta junto a la mesada.", "mensajes": [{"id": "valentina", "c": 1, "min": 8, "tras": 0, "de": "Valentina Suárez (pareja de Tomás)", "t": "Perdón que escriba a esta hora. Esa tarde Tomás me dijo que en la cena iba a «aclarar un tema de plata del laburo». No quiso contarme más."}, {"id": "fiscalia", "c": 2, "min": 0, "tras": 90, "de": "Fiscalía de turno", "t": "El laboratorio encontró algo raro en el pastillero de la cocina. Prioricen quién tuvo acceso a la cocina entre las 23:00 y las 23:30."}, {"id": "encargado", "c": 3, "min": 0, "tras": 120, "de": "Encargado del edificio", "t": "Me acordé de algo: el viernes, pasadas las 23, alguien bajó por la escalera de servicio al cuarto donde los vecinos dejan cosas para tirar. Volvió enseguida."}], "reconstruir": ["Tomás anuncia que esa noche tiene algo importante para decirles.", "Nicolás sale al pasillo de servicio y vuelve del cuarto de instalaciones.", "Nicolás entra a la cocina y cambia las pastillas del compartimento del viernes.", "Julieta saca una foto desde el balcón: Nicolás no está ahí.", "Tomás le escribe a Nicolás: «Tenemos que hablar ahora. Vení a la cocina».", "Valentina entra con su llave y encuentra a Tomás en el piso de la cocina."]};
+/* Mecánicas de investigación (dic 2026): contradicciones, interrogatorio, pistas en 3 niveles,
+   tablero de sospechosos, evidencia interactiva, mensajes durante la partida y reconstrucción final. */
+(function(){
+  var KP=window.ACM_KEY||'acm_x';
+  var $=function(id){return document.getElementById(id)};
+  var lsg=function(k,d){try{var v=localStorage.getItem(KP+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+  var lss=function(k,v){try{localStorage.setItem(KP+k,JSON.stringify(v))}catch(e){}};
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+  var caso=(document.title.split('—').pop()||document.title).trim();
+  var ev=function(n,p){try{if(typeof gtag==='function'){p=p||{};p.caso=caso;gtag('event',n,p)}}catch(e){}};
+  var son=function(k){try{if(typeof sfx==='function')sfx(k)}catch(e){}};
+  var nivel=function(){try{return 1+(unlocked[1]?1:0)+(unlocked[2]?1:0)}catch(e){return 1}};
+  var resuelto=function(){var v1=$('v1');return !!(v1&&v1.disabled)};
+
+  /* ── Estilos ── */
+  var css=''+
+  '.acm-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:350;display:none;align-items:center;justify-content:center;padding:10px}'+
+  '.acm-ov.on{display:flex}'+
+  '.acm-box{background:var(--bg2);border:1px solid var(--border2);width:min(720px,100%);max-height:88vh;overflow-y:auto;padding:18px;position:relative}'+
+  '.acm-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}'+
+  '.acm-h span{font-family:var(--font-display);color:var(--amber);letter-spacing:.12em;font-size:1rem}'+
+  '.acm-x{background:none;border:none;color:var(--text-dim);font-size:1.2rem;cursor:pointer}'+
+  '.acm-sub{font-size:.82rem;color:var(--text-mid);line-height:1.6;margin-bottom:12px}'+
+  '.acm-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}'+
+  '@media(max-width:600px){.acm-cols{grid-template-columns:1fr}}'+
+  '.acm-col h5{font-size:.7rem;letter-spacing:.18em;color:var(--text-dim);margin:0 0 6px;font-weight:normal}'+
+  '.acm-opt{display:block;width:100%;text-align:left;background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:inherit;font-size:.8rem;line-height:1.5;padding:8px 10px;margin-bottom:6px;cursor:pointer}'+
+  '.acm-opt small{display:block;color:var(--text-dim);font-size:.7rem;letter-spacing:.06em}'+
+  '.acm-opt[aria-pressed="true"]{border-color:var(--amber);background:var(--amber-muted)}'+
+  '.acm-opt.ok{border-color:var(--green-dim);opacity:.55}'+
+  '.acm-go{display:block;width:100%;margin-top:10px;background:var(--amber);border:1px solid var(--amber);color:#111;font-family:var(--font-display);letter-spacing:.12em;padding:11px;cursor:pointer;font-size:.9rem}'+
+  '.acm-go:disabled{opacity:.4;cursor:default}'+
+  '.acm-res{margin-top:12px;font-size:.85rem;line-height:1.6;min-height:1em}'+
+  '.acm-stamp{display:inline-block;border:3px solid var(--red,#c33);color:var(--red,#e55);font-family:var(--font-display);letter-spacing:.15em;padding:6px 12px;transform:rotate(-4deg);margin:4px 0 8px;animation:acmS .35s ease-out}'+
+  '@keyframes acmS{from{transform:rotate(-4deg) scale(2.2);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}'+
+  '.acm-found{margin-top:14px;border-top:1px solid var(--border2);padding-top:10px;font-size:.78rem;color:var(--text-mid);line-height:1.6}'+
+  '.acm-found li{margin-bottom:4px}'+
+  '.acm-cnt{display:inline-block;min-width:1.6em;margin-left:4px;padding:0 4px;border:1px solid currentColor;font-size:.75em}'+
+  '.acm-int{display:block;width:100%;margin-top:10px;background:var(--bg3);border:1px solid var(--amber-dim);color:var(--amber);font-family:var(--font-display);letter-spacing:.12em;font-size:.78rem;padding:9px;cursor:pointer}'+
+  '.acm-int:hover{background:var(--amber-muted)}'+
+  '.acm-log{border:1px solid var(--border2);background:var(--bg3);padding:10px;min-height:90px;max-height:38vh;overflow-y:auto;margin-bottom:10px;font-size:.83rem;line-height:1.6}'+
+  '.acm-log p{margin:0 0 8px}.acm-log .q{color:var(--text-dim);font-size:.75rem;letter-spacing:.05em}.acm-log .a{color:var(--text)}'+
+  '.acm-chips{display:flex;flex-wrap:wrap;gap:6px}'+
+  '.acm-chip{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:inherit;font-size:.76rem;padding:7px 10px;cursor:pointer}'+
+  '.acm-chip:hover{border-color:var(--amber);color:var(--amber)}.acm-chip.used{opacity:.55}'+
+  '.acm-lvl{border-left:2px solid var(--amber-dim);padding:6px 10px;margin:8px 0;font-size:.85rem;line-height:1.6}'+
+  '.acm-lvl b{display:block;font-size:.68rem;letter-spacing:.16em;color:var(--amber);font-weight:normal;margin-bottom:2px}'+
+  '.acm-more{background:none;border:1px solid var(--amber-dim);color:var(--amber);font-family:inherit;font-size:.76rem;padding:7px 10px;cursor:pointer;margin-top:4px}'+
+  '.acm-tab{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--border2);background:var(--bg3);overflow-x:auto;align-items:stretch}'+
+  '.acm-tab>span{font-size:.65rem;letter-spacing:.15em;color:var(--text-dim);writing-mode:vertical-rl;transform:rotate(180deg)}'+
+  '.acm-fi{flex:1 0 110px;max-width:170px;background:var(--bg2);border:1px solid var(--border2);padding:6px 8px;cursor:pointer;text-align:left;color:var(--text);font-family:inherit;font-size:.78rem;position:relative}'+
+  '.acm-fi small{display:block;color:var(--text-dim);font-size:.66rem;line-height:1.3;margin-top:2px}'+
+  '.acm-fi.tach{opacity:.55}.acm-fi.tach strong{text-decoration:line-through;text-decoration-color:var(--red,#c33);text-decoration-thickness:2px}'+
+  '.acm-why{display:none;gap:6px;padding:8px 10px;background:var(--bg3);border-bottom:1px solid var(--border2)}.acm-why.on{display:flex}'+
+  '.acm-why input{flex:1;background:var(--bg2);border:1px solid var(--border2);color:var(--text);font-family:inherit;font-size:.8rem;padding:7px}'+
+  '.acm-why button{background:var(--amber-muted);border:1px solid var(--amber-dim);color:var(--amber);font-family:inherit;font-size:.78rem;padding:7px 10px;cursor:pointer}'+
+  '.acm-pill{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 10px}'+
+  '.acm-pill button{background:var(--bg3);border:1px solid var(--border2);color:var(--text-mid);font-family:inherit;font-size:.7rem;letter-spacing:.08em;padding:8px 0 6px;cursor:pointer}'+
+  '.acm-pill button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}'+
+  '.acm-pilld{border:1px solid var(--border2);background:var(--bg3);padding:10px;font-size:.82rem;line-height:1.6;display:flex;gap:12px;align-items:center;min-height:60px}'+
+  '.acm-pilld svg{flex:0 0 70px}'+
+  '.acm-msgs{position:fixed;right:14px;bottom:70px;z-index:320;width:min(360px,calc(100vw - 28px))}'+
+  '.acm-msg{background:var(--bg2);border:1px solid var(--amber-dim);box-shadow:0 8px 30px rgba(0,0,0,.6);padding:12px 14px;margin-top:8px;font-size:.83rem;line-height:1.55;animation:acmIn .35s ease-out}'+
+  '.acm-msg b{display:block;color:var(--amber);font-weight:normal;font-size:.72rem;letter-spacing:.12em;margin-bottom:4px}'+
+  '.acm-msg button{margin-top:8px;background:none;border:1px solid var(--border2);color:var(--text-mid);font-family:inherit;font-size:.72rem;padding:5px 9px;cursor:pointer}'+
+  '@keyframes acmIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}'+
+  '.acm-rec{border:1px solid var(--amber-dim);background:var(--bg3);padding:14px;margin-top:16px}'+
+  '.acm-rec h4{font-family:var(--font-display);color:var(--amber);font-size:.95rem;letter-spacing:.08em;margin:0 0 4px;font-weight:normal}'+
+  '.acm-rec ol{list-style:none;padding:0;margin:10px 0;counter-reset:r}'+
+  '.acm-rec li{counter-increment:r;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border2);padding:8px;margin-bottom:6px;font-size:.82rem;line-height:1.45}'+
+  '.acm-rec li:before{content:counter(r);font-family:var(--font-display);color:var(--amber);min-width:1.4em;text-align:center}'+
+  '.acm-rec li span{flex:1}.acm-rec li.ok{border-color:var(--green-dim)}'+
+  '.acm-rec li button{background:var(--bg3);border:1px solid var(--border2);color:var(--text);width:34px;height:30px;cursor:pointer;font-size:.9rem}'+
+  '.acm-rec li[draggable]{cursor:grab}'+'@media(max-width:680px){.acm-tl{display:none}}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+  var D=window.ACM||{};
+  var modal=function(id,titulo){
+    var o=document.createElement('div');o.className='acm-ov';o.id=id;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+    o.innerHTML='<div class="acm-box"><div class="acm-h"><span>'+titulo+'</span><button class="acm-x" aria-label="Cerrar">✕</button></div><div class="acm-body"></div></div>';
+    document.body.appendChild(o);
+    o.querySelector('.acm-x').onclick=function(){o.classList.remove('on')};
+    o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('on')});
+    return o;
+  };
+  var topBtn=function(html,fn){
+    var ref=document.querySelector('.t-right button[onclick="openHints()"]');if(!ref)return null;
+    var b=document.createElement('button');b.className='tbtn amber';b.type='button';b.innerHTML=html;b.onclick=fn;
+    ref.parentNode.insertBefore(b,ref);return b;
+  };
+
+  /* ═══ 1. CONTRADICCIONES ═══ */
+  if(D.dichos&&D.pruebas&&D.contras){
+    var hall=lsg('_contra',[]);
+    var oc=modal('acmContra','⚡ MARCAR UNA CONTRADICCIÓN');
+    var selD=null,selP=null;
+    var btnC=topBtn('⚡<span class="acm-tl"> CONTRADICCIÓN</span><span class="acm-cnt" id="acmCnt"></span>',function(){pintarC();oc.classList.add('on');ev('contradiccion_abrir')});
+    var cnt=function(){var c=$('acmCnt');if(c)c.textContent=hall.length+'/'+D.contras.length};
+    var grupoDe=function(d,p){for(var i=0;i<D.contras.length;i++){var g=D.contras[i];if(g.pares.some(function(x){return x[0]===d&&x[1]===p}))return g}return null};
+    var pintarC=function(){
+      var n=nivel();
+      var ds=D.dichos.filter(function(x){return x.c<=n}),ps=D.pruebas.filter(function(x){return x.c<=n});
+      var b=oc.querySelector('.acm-body');
+      b.innerHTML='<div class="acm-sub">Elegí algo que dijo alguien y una prueba que lo desmienta. Solo aparecen los documentos de las carpetas que ya abriste.</div>'+
+        '<div class="acm-cols"><div class="acm-col"><h5>LO QUE ALGUIEN DIJO</h5>'+ds.map(function(x){return '<button class="acm-opt" data-d="'+x.id+'" aria-pressed="'+(selD===x.id)+'"><small>'+esc(x.quien)+'</small>“'+esc(x.t)+'”</button>'}).join('')+'</div>'+
+        '<div class="acm-col"><h5>LO QUE MUESTRA LA EVIDENCIA</h5>'+ps.map(function(x){return '<button class="acm-opt" data-p="'+x.id+'" aria-pressed="'+(selP===x.id)+'"><small>'+esc(x.fuente)+'</small>'+esc(x.t)+'</button>'}).join('')+'</div></div>'+
+        '<button class="acm-go" id="acmCGo" '+(selD&&selP?'':'disabled')+'>CONFRONTAR</button><div class="acm-res" id="acmCRes" aria-live="polite"></div>'+
+        '<div class="acm-found"><b style="color:var(--amber);font-weight:normal;letter-spacing:.12em;font-size:.72rem">CONTRADICCIONES ENCONTRADAS · '+hall.length+' DE '+D.contras.length+'</b>'+
+        (hall.length?'<ul style="margin:6px 0 0;padding-left:18px">'+hall.map(function(id){var g=D.contras.filter(function(x){return x.id===id})[0];return g?'<li>'+esc(g.titulo)+'</li>':''}).join('')+'</ul>':'<div style="margin-top:4px">Todavía ninguna.'+(n<3?' Algunas aparecen recién con las carpetas siguientes.':'')+'</div>')+'</div>';
+    };
+    oc.addEventListener('click',function(e){
+      var t=e.target.closest('[data-d],[data-p],#acmCGo');if(!t)return;
+      if(t.dataset.d){selD=t.dataset.d;pintarC();son('tick');return}
+      if(t.dataset.p){selP=t.dataset.p;pintarC();son('tick');return}
+      var g=grupoDe(selD,selP),r;
+      if(g&&hall.indexOf(g.id)<0){hall.push(g.id);lss('_contra',hall);cnt();son('stamp');ev('contradiccion_encontrada',{contradiccion:g.id});
+        selD=selP=null;pintarC();r=$('acmCRes');r.innerHTML='<div class="acm-stamp">CONTRADICCIÓN DETECTADA</div><div>'+esc(g.expl)+'</div>';}
+      else if(g){selD=selP=null;pintarC();$('acmCRes').innerHTML='<div style="color:var(--text-mid)">Esa contradicción ya la tenías anotada.</div>'}
+      else{son('err');ev('contradiccion_fallida');$('acmCRes').innerHTML='<div style="color:var(--red,#e55)">✗ Esas dos cosas no se contradicen. Puede que las dos sean ciertas.</div>'}
+    });
+    cnt();
+  }
+
+  /* ═══ 2. INTERROGATORIO ═══ */
+  if(D.interrog){
+    var oi=modal('acmInt','🎙 INTERROGATORIO');var actual=null;
+    var log={};
+    var pintarI=function(){
+      var s=D.interrog[actual];if(!s)return;var n=nivel();
+      var ps=D.mostrar.filter(function(x){return x.c<=n});
+      var b=oi.querySelector('.acm-body');
+      var l=log[actual]||[];
+      b.innerHTML='<div class="acm-sub">Estás frente a <b style="color:var(--text)">'+esc(actual)+'</b>. Elegí qué le mostrás o qué le preguntás. Fijate cómo reacciona.</div>'+
+        '<div class="acm-log" id="acmLog">'+(l.length?l.map(function(x){return '<p class="q">▸ '+esc(x[0])+'</p><p class="a">“'+esc(x[1])+'”</p>'}).join(''):'<p class="q">Sin preguntas todavía.</p>')+'</div>'+
+        '<div class="acm-chips">'+ps.map(function(x){var u=l.some(function(y){return y[0]===x.q});return '<button class="acm-chip'+(u?' used':'')+'" data-k="'+x.id+'">'+esc(x.boton)+'</button>'}).join('')+'</div>'+
+        (n<3?'<div class="acm-sub" style="margin:10px 0 0;font-size:.74rem">Vas a tener más evidencia para mostrar cuando abras las carpetas siguientes.</div>':'');
+      var lg=$('acmLog');if(lg)lg.scrollTop=lg.scrollHeight;
+    };
+    oi.addEventListener('click',function(e){
+      var t=e.target.closest('[data-k]');if(!t)return;
+      var k=t.dataset.k,p=D.mostrar.filter(function(x){return x.id===k})[0],r=(D.interrog[actual]||{})[k];
+      if(!p||!r)return;
+      log[actual]=log[actual]||[];log[actual].push([p.q,r]);son('msg');ev('interrogatorio',{sospechoso:actual,evidencia:k});pintarI();
+    });
+    var abrirI=function(nombre){actual=nombre;pintarI();oi.classList.add('on')};
+    [].slice.call(document.querySelectorAll('.sosp-card')).forEach(function(c){
+      var nm=c.querySelector('.sosp-name');if(!nm)return;var nombre=nm.textContent.trim();if(!D.interrog[nombre])return;
+      var b=document.createElement('button');b.type='button';b.className='acm-int';b.textContent='🎙 INTERROGAR';b.onclick=function(){abrirI(nombre)};
+      (c.querySelector('.sosp-info')||c).appendChild(b);
+    });
+  }
+
+  /* ═══ 3. PISTAS EN TRES NIVELES ═══ */
+  if(D.pistas&&typeof requestHint==='function'){
+    var niv=lsg('_hn',{});
+    try{var extra=0;Object.keys(niv).forEach(function(k){extra+=Math.max(0,(niv[k]||1)-1)});if(typeof hintsN!=='undefined')setTimeout(function(){try{hintsN+=extra}catch(e){}},0)}catch(e){}
+    var pintarH=function(n){
+      var c=$('hintContent');if(!c)return;var L=D.pistas[n]||[];var v=Math.max(1,niv[n]||1);
+      var nom=['EMPUJÓN','DIRECCIÓN','CASI LA RESPUESTA'];
+      c.innerHTML=L.slice(0,v).map(function(t,i){return '<div class="acm-lvl"><b>NIVEL '+(i+1)+' · '+nom[i]+'</b>'+esc(t)+'</div>'}).join('')+
+        (v<L.length?'<button class="acm-more" data-n="'+n+'">Necesito más ayuda (nivel '+(v+1)+')</button>':'');
+    };
+    var _rq=requestHint;
+    requestHint=function(n){var r=_rq.apply(this,arguments);if(!niv[n]){niv[n]=1;lss('_hn',niv)}pintarH(n);return r};
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.acm-more');if(!b)return;var n=+b.dataset.n;niv[n]=(niv[n]||1)+1;lss('_hn',niv);try{hintsN++}catch(x){}ev('pista_nivel',{pista:n,nivel:niv[n]});son('tick');pintarH(n)});
+  }
+
+  /* ═══ 4. TABLERO DE SOSPECHOSOS (en la Pizarra) ═══ */
+  if(D.tablero){
+    var tools=document.querySelector('.piz-tools');
+    if(tools){
+      var tab=lsg('_tab',{});var edit=null;
+      var w=document.createElement('div');w.className='acm-tab';w.id='acmTab';
+      var why=document.createElement('div');why.className='acm-why';why.innerHTML='<input id="acmWhy" maxlength="90" placeholder="¿Por qué la descartás? (opcional)"><button type="button" id="acmWhyOk">Tachar</button><button type="button" id="acmWhyNo">Cancelar</button>';
+      tools.parentNode.insertBefore(w,tools.nextSibling);w.parentNode.insertBefore(why,w.nextSibling);
+      var pintarT=function(){
+        w.innerHTML='<span>SOSPECHOSOS</span>'+D.tablero.map(function(nm){var t=tab[nm];return '<button type="button" class="acm-fi'+(t?' tach':'')+'" data-s="'+esc(nm)+'" aria-pressed="'+(!!t)+'"><strong>'+esc(nm)+'</strong><small>'+(t?esc(t.r||'Descartada'):'Tocá para tachar')+'</small></button>'}).join('');
+      };
+      w.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;var nm=b.dataset.s;
+        if(tab[nm]){delete tab[nm];lss('_tab',tab);pintarT();son('tick');return}
+        edit=nm;why.classList.add('on');var i=$('acmWhy');i.value='';i.placeholder='¿Por qué descartás a '+nm+'? (opcional)';i.focus()});
+      var ok=function(){if(!edit)return;tab[edit]={r:$('acmWhy').value.trim()};lss('_tab',tab);ev('sospechoso_tachado',{sospechoso:edit});edit=null;why.classList.remove('on');pintarT();son('stamp')};
+      $('acmWhyOk').onclick=ok;$('acmWhy').addEventListener('keydown',function(e){if(e.key==='Enter')ok()});
+      $('acmWhyNo').onclick=function(){edit=null;why.classList.remove('on')};
+      pintarT();
+    }
+  }
+
+  /* ═══ 5. EVIDENCIA QUE REACCIONA ═══ */
+  if(D.pastillero){
+    var pm=$('page-medicacion');var body=pm&&pm.querySelector('.inf-body');
+    if(body){
+      var dias=['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
+      var box=document.createElement('div');
+      box.innerHTML='<div style="font-size:.7rem;letter-spacing:.16em;color:var(--text-dim);margin-bottom:6px">PASTILLERO · TOCÁ CADA COMPARTIMENTO</div><div class="acm-pill">'+dias.map(function(d,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+d+'</button>'}).join('')+'</div><div class="acm-pilld" id="acmPillD"><span style="color:var(--text-dim)">Elegí un día para ver qué había adentro.</span></div><hr class="inf-sep">';
+      body.insertBefore(box,body.firstChild);
+      var pillSvg=function(raro){return raro?'<svg viewBox="0 0 70 40" width="70" height="40"><rect x="4" y="10" width="28" height="14" rx="7" fill="#e9c46a" stroke="#8a6d1f"/><rect x="38" y="14" width="28" height="14" rx="7" fill="#e9c46a" stroke="#8a6d1f"/><text x="18" y="20" font-size="6" text-anchor="middle" fill="#6b5212">V120</text></svg>':'<svg viewBox="0 0 70 40" width="70" height="40"><circle cx="18" cy="20" r="9" fill="#f2f2f2" stroke="#999"/><line x1="10" y1="20" x2="26" y2="20" stroke="#bbb"/><circle cx="48" cy="20" r="9" fill="#f2f2f2" stroke="#999"/><line x1="40" y1="20" x2="56" y2="20" stroke="#bbb"/></svg>'};
+      box.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;var i=+b.dataset.i,raro=(i===4);
+        [].slice.call(box.querySelectorAll('[data-i]')).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+        $('acmPillD').innerHTML=pillSvg(raro)+'<span>'+(raro?'<b style="color:var(--red,#e55)">VIERNES:</b> 2 cápsulas amarillas y alargadas, con la marca “V120”. Son distintas a las de los otros días.':'<b style="color:var(--text)">'+dias[i]+':</b> 2 comprimidos blancos, redondos, ranurados. Propranolol 40 mg, como indica la receta.')+'</span>';
+        son(raro?'err':'tick');if(raro)ev('evidencia_pastillero')});
+    }
+  }
+  if(D.foto&&$('phI')){
+    var svg=$('phI');
+    svg.insertAdjacentHTML('beforeend','<g id="acmRefl" opacity="0"><rect x="23" y="156" width="42" height="38" fill="#e8c860" opacity=".22"/><path d="M40 194v-14c0-3 2-5 4-5s4 2 4 5v14z" fill="#05070d" opacity=".85"/><circle cx="44" cy="171" r="3.2" fill="#05070d" opacity=".85"/><rect x="27" y="186" width="34" height="3" fill="#2a2a2a"/></g>');
+    var cap=document.createElement('div');cap.id='acmFotoCap';cap.style.cssText='display:none;margin-top:6px;font-size:.8rem;color:var(--amber);line-height:1.5';
+    cap.textContent=D.foto;
+    var rng=svg.closest('.phw')&&svg.closest('.phw').querySelector('input[type=range]');if(rng)rng.parentNode.insertBefore(cap,rng.nextSibling);
+    var visto=false;
+    if(typeof phZ==='function'){var _pz=phZ;phZ=function(v){_pz.apply(this,arguments);var on=+v>=2.4;if(on&&!visto&&!svg.style.transformOrigin)svg.style.transformOrigin='15% 88%';$('acmRefl').setAttribute('opacity',on?'1':'0');cap.style.display=on?'block':'none';if(on&&!visto){visto=true;son('ok');ev('evidencia_foto')}}}
+  }
+
+  /* ═══ 6. MENSAJES DURANTE LA PARTIDA ═══ */
+  if(D.mensajes){
+    var rec=lsg('_msg',[]);var cont=document.createElement('div');cont.className='acm-msgs';cont.setAttribute('aria-live','polite');document.body.appendChild(cont);
+    var om=modal('acmMsgs','📱 MENSAJES RECIBIDOS');
+    var bm=topBtn('📱<span class="acm-cnt" id="acmMCnt"></span>',function(){pintarM();om.classList.add('on')});
+    var pintarM=function(){om.querySelector('.acm-body').innerHTML=rec.length?rec.map(function(id){var m=D.mensajes.filter(function(x){return x.id===id})[0];return m?'<div class="acm-lvl"><b>'+esc(m.de)+'</b>'+esc(m.t)+'</div>':''}).join(''):'<div class="acm-sub">Todavía no llegó ningún mensaje.</div>'};
+    var mc=function(){var c=$('acmMCnt');if(c)c.textContent=rec.length;if(bm)bm.style.display=rec.length?'':'none'};
+    var mostrar=function(m){
+      rec.push(m.id);lss('_msg',rec);mc();son('msg');ev('mensaje_recibido',{mensaje:m.id});
+      var d=document.createElement('div');d.className='acm-msg';d.innerHTML='<b>📱 '+esc(m.de)+'</b>'+esc(m.t)+'<br><button type="button">Cerrar</button>';
+      d.querySelector('button').onclick=function(){d.remove()};cont.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},25000);
+    };
+    var desde={};
+    setInterval(function(){
+      if(resuelto()||document.hidden)return;
+      if(typeof timerStarted!=='undefined'&&!timerStarted)return;
+      var t=(typeof timerSeconds==='number')?timerSeconds:0,n=nivel();
+      for(var q=1;q<=n;q++)if(desde[q]===undefined)desde[q]=t;
+      for(var i=0;i<D.mensajes.length;i++){var m=D.mensajes[i];if(rec.indexOf(m.id)>-1)continue;
+        if(n>=m.c&&t>=m.min*60&&(t-desde[m.c])>=(m.tras||0)){mostrar(m);break}}
+    },4000);
+    mc();
+  }
+
+  /* ═══ 7. RECONSTRUCCIÓN ANTES DE CERRAR ═══ */
+  if(D.reconstruir&&$('submitWrap')){
+    var sw=$('submitWrap'),okR=!!lsg('_rec',false),orden=null;
+    var pv=$('page-validacion');
+    var rb=document.createElement('div');rb.className='acm-rec';rb.id='acmRec';rb.style.display='none';
+    pv.insertBefore(rb,sw);
+    var mezclar=function(){var a=D.reconstruir.map(function(x,i){return i});do{for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}}while(a.every(function(x,i){return x===i}));return a};
+    var pintarR=function(msg){
+      rb.innerHTML='<h4>// RECONSTRUÍ LA NOCHE</h4><div class="acm-sub" style="margin:0">Último paso: ordená lo que pasó, del primer hecho al último. Usá las flechas'+(window.matchMedia&&matchMedia('(pointer:fine)').matches?' o arrastrá cada tarjeta':'')+'.</div>'+
+        '<ol>'+orden.map(function(k,i){return '<li draggable="true" data-k="'+k+'"><span>'+esc(D.reconstruir[k])+'</span><button type="button" data-up="'+i+'" aria-label="Subir">▲</button><button type="button" data-dn="'+i+'" aria-label="Bajar">▼</button></li>'}).join('')+'</ol>'+
+        '<button type="button" class="acm-go" id="acmRGo">VERIFICAR EL ORDEN</button><div class="acm-res" id="acmRRes" aria-live="polite">'+(msg||'')+'</div>';
+    };
+    var mover=function(i,j){if(j<0||j>=orden.length)return;var t=orden[i];orden[i]=orden[j];orden[j]=t;pintarR();son('tick')};
+    var dragI=null;
+    rb.addEventListener('dragstart',function(e){var li=e.target.closest('li');if(li)dragI=[].indexOf.call(li.parentNode.children,li)});
+    rb.addEventListener('dragover',function(e){e.preventDefault()});
+    rb.addEventListener('drop',function(e){e.preventDefault();var li=e.target.closest('li');if(li===null||dragI===null)return;var j=[].indexOf.call(li.parentNode.children,li);var x=orden.splice(dragI,1)[0];orden.splice(j,0,x);dragI=null;pintarR();son('tick')});
+    rb.addEventListener('click',function(e){
+      var t=e.target;
+      if(t.dataset.up!==undefined){mover(+t.dataset.up,+t.dataset.up-1);return}
+      if(t.dataset.dn!==undefined){mover(+t.dataset.dn,+t.dataset.dn+1);return}
+      if(t.id==='acmRGo'){
+        var bien=orden.filter(function(k,i){return k===i}).length;
+        if(bien===orden.length){okR=true;lss('_rec',true);son('ok');ev('reconstruccion_ok');
+          rb.innerHTML='<h4>// NOCHE RECONSTRUIDA</h4><div class="acm-sub" style="margin:0;color:var(--green)">✓ Así pasó. Ya podés cerrar el caso.</div>';sw.classList.add('show');sw.style.display=''}
+        else{son('err');ev('reconstruccion_intento',{bien:bien});pintarR('<span style="color:var(--red,#e55)">'+bien+' de '+orden.length+' están en su lugar. Revisá la cronología, el Wi-Fi y los mensajes.</span>');
+          [].slice.call(rb.querySelectorAll('li')).forEach(function(li,i){if(+li.dataset.k===i)li.classList.add('ok')})}
+      }
+    });
+    var revisar=function(){
+      if(resuelto()||okR){rb.style.display=okR&&!resuelto()?'block':'none';if(okR&&!resuelto()&&!rb.innerHTML)rb.innerHTML='<h4>// NOCHE RECONSTRUIDA</h4><div class="acm-sub" style="margin:0;color:var(--green)">✓ Así pasó. Ya podés cerrar el caso.</div>';return}
+      var todo=(typeof correct!=='undefined')&&correct[1]&&correct[2]&&correct[3];
+      if(todo){sw.classList.remove('show');if(!orden){orden=mezclar();pintarR()}rb.style.display='block'}
+    };
+    if(typeof checkV==='function'){var _cv=checkV;checkV=function(){var r=_cv.apply(this,arguments);revisar();return r}}
+    setTimeout(revisar,800);
+  }
+
+  /* Reiniciar el caso borra también esto */
+  if(typeof doReset==='function'){var _dr=doReset;doReset=function(){try{['_contra','_hn','_tab','_msg','_rec'].forEach(function(k){localStorage.removeItem(KP+k)})}catch(e){}return _dr.apply(this,arguments)}}
+})();
+
+</script>
 </body>
 </html>
