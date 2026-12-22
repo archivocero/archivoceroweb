@@ -1907,6 +1907,7 @@ window.ACM={"dichos": [{"id": "d1", "c": 2, "quien": "Drault · correo del 19 de
   var caso=(document.title.split('—').pop()||document.title).trim();
   var ev=function(n,p){try{if(typeof gtag==='function'){p=p||{};p.caso=caso;gtag('event',n,p)}}catch(e){}};
   var son=function(k){try{if(typeof sfx==='function')sfx(k)}catch(e){}};
+  window.ACMH={lsg:lsg,lss:lss,esc:esc,ev:ev,son:son};
   var nivel=function(){try{return 1+(unlocked[1]?1:0)+(unlocked[2]?1:0)}catch(e){return 1}};
   var resuelto=function(){var v1=$('v1');return !!(v1&&v1.disabled)};
 
@@ -2175,7 +2176,79 @@ window.ACM={"dichos": [{"id": "d1", "c": 2, "quien": "Drault · correo del 19 de
   }
 
   /* Reiniciar el caso borra también esto */
-  if(typeof doReset==='function'){var _dr=doReset;doReset=function(){try{['_contra','_hn','_tab','_msg','_rec'].forEach(function(k){localStorage.removeItem(KP+k)})}catch(e){}return _dr.apply(this,arguments)}}
+  if(typeof doReset==='function'){var _dr=doReset;doReset=function(){try{['_contra','_hn','_tab','_msg','_rec','_est'].forEach(function(k){localStorage.removeItem(KP+k)})}catch(e){}return _dr.apply(this,arguments)}}
+})();
+
+/* Mecánica estrella — La Donante Anónima: «¿Original o copia?» */
+(function(){
+  var H=window.ACMH;if(!H)return;
+  var pg=document.getElementById('page-informe-museo');if(!pg)return;
+  var st=H.lsg('_est',{f:[],m:0,ok:false});
+  var DIF=[
+    {k:'firma',x:188,y:282,r:30,t:'La firma',d:'En la foto de tasación la firma es rojiza y en cursiva. En la obra recibida está en negro y con otro trazo.'},
+    {k:'barniz',x:62,y:62,r:48,t:'El barniz',d:'La obra recibida tiene un brillo parejo y nuevo en la esquina superior. El barniz original estaba apagado por los años.'},
+    {k:'arco',x:204,y:40,r:32,t:'El semicírculo',d:'Arriba a la derecha, la foto muestra un semicírculo azul. En la copia no está.'},
+    {k:'color',ring:[38,58],t:'El anillo rojo',d:'Uno de los anillos es rojo en la foto y naranja en la obra recibida: otro pigmento.'},
+    {k:'grietas',x:36,y:262,r:36,t:'El craquelado',d:'La pintura original tiene grietas finas de sesenta años en la esquina inferior. La copia está lisa.'}
+  ];
+  var cx=120,cy=135;
+  function cuadro(copia){
+    var g='<svg viewBox="0 0 240 300" class="acmE-svg" data-copia="'+(copia?1:0)+'" role="img" aria-label="'+(copia?'Obra recibida por el museo':'Foto de tasación del 8 de septiembre')+'">';
+    g+='<rect width="240" height="300" fill="#e8dec6"/>';
+    g+='<rect x="0" y="0" width="240" height="300" fill="none" stroke="#3a2e1c" stroke-width="6"/>';
+    for(var i=0;i<9;i++)g+='<rect x="'+(14+i*24)+'" y="228" width="10" height="44" fill="'+(i%2?'#1d2a4a':'#c8b48a')+'"/>';
+    var R=[[92,'#1d2a4a'],[76,'#e8dec6'],[58,'#c8402a'],[38,'#e8dec6'],[26,'#1d2a4a'],[12,'#e8dec6']];
+    R.forEach(function(r){var c=r[1];if(copia&&r[0]===58)c='#d6602e';g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r[0]+'" fill="'+c+'"/>'});
+    g+='<line x1="'+cx+'" y1="30" x2="'+cx+'" y2="240" stroke="#1d2a4a" stroke-width="3"/>';
+    if(!copia)g+='<path d="M180 40 A24 24 0 0 1 228 40 Z" fill="#1d2a4a"/>';
+    if(!copia)g+='<g stroke="#7d6f55" stroke-width=".7" fill="none" opacity=".8"><path d="M6 248 l10 6 l4 10 l9 3"/><path d="M14 280 l8 -6 l12 2 l6 -8"/><path d="M26 252 l-4 12 l7 9"/><path d="M40 292 l6 -10 l12 -3"/></g>';
+    if(copia)g+='<defs><linearGradient id="acmEg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="0" y="0" width="130" height="130" fill="url(#acmEg)"/>';
+    g+=copia?'<text x="200" y="290" font-family="Arial,sans-serif" font-size="11" fill="#111" text-anchor="middle">E. M. 62</text>':'<text x="200" y="290" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#7a2a1a" text-anchor="middle">E.M. 62</text>';
+    g+='<g class="acmE-marks"></g></svg>';return g;
+  }
+  var css='.acmE{margin-top:18px;border:1px solid var(--amber-dim,#7a5a1a);background:var(--bg2,#0d1410);padding:16px}'+
+  '.acmE h3{margin:0 0 6px;font-family:var(--font-display,monospace);font-size:.9rem;letter-spacing:.14em;color:var(--amber,#f5a623);font-weight:normal}'+
+  '.acmE p{font-size:.82rem;line-height:1.6;color:var(--text-mid,#9ab);margin:0 0 12px}'+
+  '.acmE-par{display:grid;grid-template-columns:1fr 1fr;gap:12px}.acmE-par figure{margin:0}.acmE-par figcaption{font-size:.7rem;letter-spacing:.08em;color:var(--text-dim,#789);margin-bottom:6px;text-transform:uppercase}'+
+  '.acmE-svg{width:100%;height:auto;display:block;cursor:crosshair;touch-action:manipulation}'+
+  '.acmE-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:.78rem;color:var(--text-mid,#9ab)}.acmE-bar b{color:var(--amber,#f5a623);font-weight:normal}'+
+  '.acmE-bar button{background:transparent;border:1px solid var(--border2,#345);color:var(--text-mid,#9ab);font-family:inherit;font-size:.74rem;padding:7px 10px;cursor:pointer}'+
+  '.acmE-lst{margin:12px 0 0;padding:0;list-style:none}.acmE-lst li{font-size:.8rem;line-height:1.55;color:var(--text,#cde);padding:6px 0;border-top:1px dashed var(--border,#234)}.acmE-lst li b{color:var(--green,#3dff7a);font-weight:normal}'+
+  '.acmE-ok{margin-top:12px;border:2px solid var(--red,#e05050);color:var(--red,#e05050);padding:10px 12px;font-family:var(--font-display,monospace);letter-spacing:.12em;font-size:.85rem;transform:rotate(-1deg);display:inline-block}'+
+  '.acmE-msg{min-height:1.2em;font-size:.78rem;color:var(--text-dim,#789);margin-top:8px}'+
+  '@media(max-width:520px){.acmE-par{grid-template-columns:1fr}}';
+  var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+  var w=document.createElement('section');w.className='acmE';w.id='acmEst';
+  w.innerHTML='<h3>🔍 ¿ORIGINAL O COPIA? · MAC ENTYRE, SIN TÍTULO (1962)</h3>'+
+    '<p>A la izquierda, la foto que Drault sacó en la tasación del 8 de septiembre. A la derecha, la obra que llegó al museo. Encontrá las 5 diferencias: tocalas en cualquiera de las dos imágenes.</p>'+
+    '<div class="acmE-par"><figure><figcaption>Foto de tasación · 8 sep</figcaption>'+cuadro(false)+'</figure><figure><figcaption>Obra recibida · 12 oct</figcaption>'+cuadro(true)+'</figure></div>'+
+    '<div class="acmE-bar"><span>Diferencias: <b id="acmECnt">0/5</b></span><button type="button" id="acmEAy">Necesito una ayuda</button></div>'+
+    '<div class="acmE-msg" id="acmEMsg" aria-live="polite"></div><ul class="acmE-lst" id="acmELst"></ul><div id="acmEFin"></div>';
+  var body=pg.querySelector('.doc-body,.doc-card,.inf-body');(pg).appendChild(w);
+  function pinta(){
+    [].slice.call(w.querySelectorAll('.acmE-marks')).forEach(function(m){m.innerHTML=st.f.map(function(k){var d=DIF.filter(function(x){return x.k===k})[0];
+      if(d.ring)return '<circle cx="'+cx+'" cy="'+cy+'" r="'+((d.ring[0]+d.ring[1])/2)+'" fill="none" stroke="#3dff7a" stroke-width="3" stroke-dasharray="6 4"/>';
+      return '<circle cx="'+d.x+'" cy="'+d.y+'" r="'+d.r+'" fill="none" stroke="#3dff7a" stroke-width="3"/>'}).join('')});
+    document.getElementById('acmECnt').textContent=st.f.length+'/5';
+    document.getElementById('acmELst').innerHTML=st.f.map(function(k){var d=DIF.filter(function(x){return x.k===k})[0];return '<li><b>✓ '+H.esc(d.t)+'.</b> '+H.esc(d.d)+'</li>'}).join('');
+    var fin=document.getElementById('acmEFin');
+    if(st.f.length>=5){fin.innerHTML='<div class="acmE-ok">COPIA CONFIRMADA</div><p style="margin-top:10px">La obra que recibió el museo no es la que Drault fotografió el 8 de septiembre. El cambio fue después de esa visita.</p>';document.getElementById('acmEAy').style.display='none'}
+  }
+  function toque(e){
+    var svg=e.currentTarget,pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var p=pt.matrixTransform(svg.getScreenCTM().inverse());
+    var hit=null;DIF.forEach(function(d){if(hit)return;var dist=Math.hypot(p.x-(d.ring?cx:d.x),p.y-(d.ring?cy:d.y));if(d.ring?(dist>=d.ring[0]&&dist<=d.ring[1]):dist<=d.r)hit=d});
+    var msg=document.getElementById('acmEMsg');
+    if(hit&&st.f.indexOf(hit.k)<0){st.f.push(hit.k);H.son('tick');msg.textContent='Bien visto: '+hit.t.toLowerCase()+'.';
+      if(st.f.length>=5&&!st.ok){st.ok=true;H.son('ok');H.ev('estrella_resuelta',{mecanica:'original_copia',fallos:st.m})}}
+    else if(hit){msg.textContent='Esa ya la encontraste.'}
+    else{st.m++;H.son('err');msg.textContent='Ahí no hay diferencia. Seguí mirando.'}
+    H.lss('_est',st);pinta();
+  }
+  [].slice.call(w.querySelectorAll('.acmE-svg')).forEach(function(s){s.addEventListener('click',toque)});
+  document.getElementById('acmEAy').onclick=function(){var d=DIF.filter(function(x){return st.f.indexOf(x.k)<0})[0];if(!d)return;
+    var zonas={firma:'Mirá abajo a la derecha.',barniz:'Mirá cómo refleja la luz la esquina de arriba a la izquierda.',arco:'Mirá la esquina de arriba a la derecha.',color:'Compará los colores de los anillos.',grietas:'Mirá de cerca la esquina de abajo a la izquierda.'};
+    document.getElementById('acmEMsg').textContent='Ayuda: '+zonas[d.k];H.ev('estrella_ayuda',{mecanica:'original_copia'})};
+  pinta();
 })();
 
 </script>

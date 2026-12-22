@@ -2781,6 +2781,7 @@ window.ACM={"dichos": [{"id": "d1", "c": 1, "quien": "Cecilia · coartada", "t":
   var caso=(document.title.split('—').pop()||document.title).trim();
   var ev=function(n,p){try{if(typeof gtag==='function'){p=p||{};p.caso=caso;gtag('event',n,p)}}catch(e){}};
   var son=function(k){try{if(typeof sfx==='function')sfx(k)}catch(e){}};
+  window.ACMH={lsg:lsg,lss:lss,esc:esc,ev:ev,son:son};
   var nivel=function(){try{return 1+(unlocked[1]?1:0)+(unlocked[2]?1:0)}catch(e){return 1}};
   var resuelto=function(){var v1=$('v1');return !!(v1&&v1.disabled)};
 
@@ -3049,7 +3050,57 @@ window.ACM={"dichos": [{"id": "d1", "c": 1, "quien": "Cecilia · coartada", "t":
   }
 
   /* Reiniciar el caso borra también esto */
-  if(typeof doReset==='function'){var _dr=doReset;doReset=function(){try{['_contra','_hn','_tab','_msg','_rec'].forEach(function(k){localStorage.removeItem(KP+k)})}catch(e){}return _dr.apply(this,arguments)}}
+  if(typeof doReset==='function'){var _dr=doReset;doReset=function(){try{['_contra','_hn','_tab','_msg','_rec','_est'].forEach(function(k){localStorage.removeItem(KP+k)})}catch(e){}return _dr.apply(this,arguments)}}
+})();
+
+/* Mecánica estrella — La Última Firma: «La dosis» */
+(function(){
+  var H=window.ACMH;if(!H)return;
+  var pg=document.getElementById('page-informe-medico');if(!pg)return;
+  var st=H.lsg('_est',{a:[],p:0,q1:0,q2:0});
+  var DIAS=['DOM 29','LUN 30','MAR 1','MIÉ 2','JUE 3','VIE 4','SÁB 5','DOM 6','LUN 7','MAR 8','MIÉ 9','JUE 10','VIE 11','SÁB 12'];
+  var LLENO=function(i){return i>=8};
+  var AN=['Amlodipina 40 mg. El grabado «AM 10» está limado: alguien quiso que pareciera el de siempre.','Amlodipina 40 mg. Bordes irregulares, como si lo hubieran recortado para que entre en el alvéolo.','Amlodipina 40 mg. Mismo color y tamaño que el de 10 mg: a simple vista no se distingue.','Amlodipina 40 mg. El aluminio del alvéolo fue despegado y vuelto a pegar.','Amlodipina 40 mg. Restos de pegamento en el borde del alvéolo.','Amlodipina 40 mg. Igual que los demás.'];
+  var css='.acmD{margin-top:18px;border:1px solid var(--amber-dim,#7a5a1a);background:var(--bg2,#0d1410);padding:16px}'+
+  '.acmD h3{margin:0 0 6px;font-family:var(--font-display,monospace);font-size:.9rem;letter-spacing:.14em;color:var(--amber,#f5a623);font-weight:normal}'+
+  '.acmD p{font-size:.82rem;line-height:1.6;color:var(--text-mid,#9ab);margin:0 0 12px}'+
+  '.acmD-ref{display:flex;align-items:center;gap:12px;border:1px dashed var(--border2,#345);padding:10px 12px;margin-bottom:12px;font-size:.78rem;color:var(--text-mid,#9ab)}'+
+  '.acmD-pill{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dcd8cc);box-shadow:inset 0 -2px 3px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:8px;color:#888;font-family:Arial,sans-serif;flex:none}'+
+  '.acmD-bl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:linear-gradient(135deg,#c9ced3,#9aa1a8);padding:10px;border-radius:6px;max-width:460px}'+
+  '.acmD-c{display:flex;flex-direction:column;align-items:center;gap:3px}.acmD-c span{font-size:.56rem;color:#39424a;font-family:Arial,sans-serif;white-space:nowrap}'+'.acmD-bl button{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #7d858d;background:#b8bec4;cursor:pointer;position:relative;padding:0;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;font-size:8px;color:#888}'+
+  '.acmD-bl button.lleno{background:radial-gradient(circle at 35% 30%,#fff,#d9d4c6);box-shadow:inset 0 -2px 3px rgba(0,0,0,.25)}'+
+  '.acmD-bl button.vacio{background:#5d646b;border-style:dashed;cursor:default}'+
+  '.acmD-bl button.visto{outline:3px solid var(--red,#e05050);outline-offset:1px}'+
+  '.acmD-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:460px;padding:0 10px;font-size:.6rem;color:var(--text-dim,#789);text-align:center;margin:4px 0 10px}'+
+  '.acmD-res{font-size:.8rem;line-height:1.55;color:var(--text,#cde);min-height:1.3em;margin:6px 0 10px}.acmD-res b{color:var(--red,#e05050);font-weight:normal}'+
+  '.acmD-q{border-top:1px dashed var(--border,#234);padding-top:12px;margin-top:12px}.acmD-q b{display:block;font-weight:normal;color:var(--amber,#f5a623);font-size:.82rem;margin-bottom:8px}'+
+  '.acmD-q button{background:transparent;border:1px solid var(--border2,#345);color:var(--text,#cde);font-family:inherit;font-size:.78rem;padding:8px 11px;margin:0 6px 6px 0;cursor:pointer;text-align:left}'+
+  '.acmD-q button.ok{border-color:var(--green,#3dff7a);color:var(--green,#3dff7a)}.acmD-q button.no{border-color:var(--red,#e05050);color:var(--red,#e05050);opacity:.7}'+
+  '.acmD-ok{margin-top:12px;border:2px solid var(--red,#e05050);color:var(--red,#e05050);padding:10px 12px;font-family:var(--font-display,monospace);letter-spacing:.12em;font-size:.85rem;transform:rotate(-1deg);display:inline-block}';
+  var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+  var w=document.createElement('section');w.className='acmD';w.id='acmEst';pg.appendChild(w);
+  function q(id,preg,ops,bien,clave){
+    var v=st[clave];return '<div class="acmD-q"><b>'+preg+'</b>'+ops.map(function(o,i){var c=v===i+1?(i===bien?' ok':' no'):'';return '<button type="button" data-q="'+clave+'" data-i="'+i+'" class="'+c+'">'+H.esc(o)+'</button>'}).join('')+'</div>';
+  }
+  function pinta(){
+    var h='<h3>💊 LA DOSIS · ANÁLISIS DEL BLÍSTER</h3>'+
+      '<p>El blíster que Ernesto tenía en el cajón del escritorio, el que le llegó el 29 de septiembre. Los alvéolos vacíos son los días que ya tomó. Tocá los comprimidos que quedan para mandarlos a analizar.</p>'+
+      '<div class="acmD-ref"><div class="acmD-pill">AM 10</div><div>Muestra de farmacia: Amlodipina 10 mg, la dosis que recetó la Dra. Sandín el 24 de septiembre. Un comprimido por día.</div></div>'+
+      '<div class="acmD-bl">'+DIAS.map(function(d,i){var ll=LLENO(i),vis=st.a.indexOf(i)>=0;return '<div class="acmD-c"><button type="button" data-p="'+i+'" class="'+(ll?'lleno':'vacio')+(vis?' visto':'')+'" aria-label="'+d+(ll?', comprimido sin tomar':', vacío')+'"'+(ll?'':' disabled')+'>'+(ll?'AM 10':'')+'</button><span>'+d+'</span></div>'}).join('')+'</div>'+
+      '<div class="acmD-res" id="acmDRes" aria-live="polite">'+'Analizados: '+st.a.length+' de 6.'+(st.a.length?' <b>Laboratorio:</b> '+H.esc(AN[st.a.length-1]):'')+'</div>';
+    if(st.a.length>=3)h+=q('q1','Ernesto tomaba un comprimido por día. ¿Cuántas veces la dosis recetada estaba tomando?',['La misma (1 vez)','El doble (2 veces)','Cuatro veces','Ocho veces'],2,'q1');
+    if(st.q1===3)h+=q('q2','¿Pudo ser un error de la receta de la Dra. Sandín?',['Sí: ella subió la dosis y se equivocó','No: recetó 10 mg y desde el 24 de septiembre no volvió a tocar la medicación'],1,'q2');
+    if(st.q2===2)h+='<div class="acmD-ok">NO FUE UN ERROR MÉDICO</div><p style="margin-top:10px">Los comprimidos de 40 mg se pusieron dentro del blíster, imitando el grabado, antes de que llegara a Ernesto. Sandín recetó 10 mg y no volvió a ver la medicación. La pregunta ahora es quién le llevó este blíster.</p>';
+    w.innerHTML=h;
+  }
+  w.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');if(!b)return;
+    if(b.dataset.p!==undefined){var i=+b.dataset.p;if(!LLENO(i))return;if(st.a.indexOf(i)<0){st.a.push(i);H.son('tick')}}
+    else if(b.dataset.q){var k=b.dataset.q,n=+b.dataset.i+1,bien=k==='q1'?3:2;if(st[k]===bien)return;st[k]=n;
+      if(n===bien){H.son('ok');if(k==='q2')H.ev('estrella_resuelta',{mecanica:'dosis',fallos:st.p})}else{st.p++;H.son('err')}}
+    H.lss('_est',st);pinta();
+  });
+  pinta();
 })();
 
 </script>
