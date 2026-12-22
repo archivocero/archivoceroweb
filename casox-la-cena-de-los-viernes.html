@@ -264,6 +264,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-mono);font-si
 @media(max-width:380px){.sidebar{width:88vw}.case-meta{grid-template-columns:1fr}.sosp-grid{grid-template-columns:1fr}}
 
 .tl,.plano,.cctv,.phw,.dec{background:var(--bg2);border:1px solid var(--border2);padding:12px;margin-bottom:14px;font-size:.77rem;color:var(--text-mid)}
+.ac2-c3{display:none}html[data-ac2c3] .ac2-c3{display:table-row}html[data-ac2c3] .ac2-c3no{display:none}
 .tl-row{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;margin:6px 0}
 .tl-trk{position:relative;height:30px;background:var(--bg3)}
 .tl-trk i{position:absolute;top:3px;height:10px;opacity:.85}
@@ -564,7 +565,7 @@ mark{background:rgba(232,168,48,.35);color:inherit;cursor:pointer}
 </div>
 
 <!-- CRONOLOGÍA -->
-<div class="page" id="page-cronologia"><div class="tl"><div style="margin-bottom:6px">Línea de tiempo por persona. Barras: lo que declararon. Puntos: lo que registran el Wi-Fi y la cámara. Mové el cursor.</div><div id="tlRows"></div><input type="range" id="tlR" min="1288" max="1432" value="1288" oninput="tlMove(this.value)"><div class="tl-ro" id="tlRo"></div></div>
+<div class="page" id="page-cronologia"><div class="tl"><div style="margin-bottom:6px">Línea de tiempo por persona. <span id="ac2TlCap">Barras: lo que declaró cada persona. Mové el cursor.</span></div><div id="tlRows"></div><input type="range" id="tlR" min="1288" max="1432" value="1288" oninput="tlMove(this.value)"><div class="tl-ro" id="tlRo"></div></div>
   <div class="doc-card">
     <div class="dc-head"><span class="dc-title">CRONOLOGÍA — NOCHE DEL VIERNES 14 DE AGOSTO</span><span class="dc-ref">CRON-X</span></div>
     <div class="dc-body" style="padding:0">
@@ -573,18 +574,18 @@ mark{background:rgba(232,168,48,.35);color:inherit;cursor:pointer}
         <tbody>
           <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">21:28</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Ingreso de cuatro personas al departamento 8°B. Registrado por cámara del pasillo.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Cámara edificio</td></tr>
           <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">22:30</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Tomás anuncia que tiene algo importante para decirles. Todos los presentes lo confirman.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Declaraciones</td></tr>
-          <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">22:51</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de J. Rivas conectado a antena de cocina. Registro Wi-Fi.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
-          <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:08</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Una persona sale del departamento hacia el pasillo de servicio. Regresa a las 23:14. Cámara del pasillo.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Cámara edificio</td></tr>
-          <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:20</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de J. Rivas pasa a antena de living/balcón. Registro Wi-Fi.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
-          <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:22</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de N. Ferraro conectado a antena de cocina. Registro Wi-Fi.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
+          <tr class="ac2-c3"><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">22:51</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de J. Rivas conectado a antena de cocina. Registro Wi-Fi.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
+          <tr class="ac2-c3"><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:08</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Una persona sale del departamento hacia el pasillo de servicio. Regresa a las 23:14. Cámara del pasillo.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Cámara edificio</td></tr>
+          <tr class="ac2-c3"><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:20</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de J. Rivas pasa a antena de living/balcón. Registro Wi-Fi.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
+          <tr class="ac2-c3"><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:22</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de N. Ferraro conectado a antena de cocina. Registro Wi-Fi.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
           <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:27</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Foto tomada desde el departamento. Metadatos: ubicación balcón, 23:27.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Metadatos imagen</td></tr>
-          <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:30</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de N. Ferraro vuelve a antena de living.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
+          <tr class="ac2-c3"><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:30</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de N. Ferraro vuelve a antena de living.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
           <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:31</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Mensaje enviado desde el celular de Tomás Ferrer.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro celular</td></tr>
-          <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:35</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de S. Molina registrado en antena de baño/pasillo.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
-          <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:40</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de J. Rivas vuelve a antena de living.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
+          <tr class="ac2-c3"><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:35</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de S. Molina registrado en antena de baño/pasillo.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
+          <tr class="ac2-c3"><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:40</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Dispositivo de J. Rivas vuelve a antena de living.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Registro Wi-Fi</td></tr>
           <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px;border-bottom:1px solid var(--border)">23:48</td><td style="color:var(--text);padding:6px 11px;border-bottom:1px solid var(--border)">Valentina Suárez ingresa al departamento con su llave. Encuentra a Tomás sin vida en la cocina.</td><td style="color:var(--text-dim);padding:6px 11px;border-bottom:1px solid var(--border)">Cámara edificio / Declaración</td></tr>
           <tr><td style="color:var(--text-dim);white-space:nowrap;padding:6px 11px">23:52</td><td style="color:var(--text);padding:6px 11px">Llamada al 911 desde el departamento 8°B.</td><td style="color:var(--text-dim);padding:6px 11px">Emergencias</td></tr>
-        </tbody>
+        <tr class="ac2-c3no"><td colspan="3" style="color:var(--text-dim);padding:8px 11px;border-bottom:1px solid var(--border);font-size:.85em">🔒 Los registros del Wi-Fi y de la cámara del pasillo se suman a esta cronología cuando abras la Carpeta 3.</td></tr></tbody>
       </table>
     </div>
   </div>
@@ -1149,10 +1150,13 @@ mark{background:rgba(232,168,48,.35);color:inherit;cursor:pointer}
       <div style="font-size:.69rem;color:var(--text-dim);letter-spacing:.2em;margin-bottom:4px">TIEMPO DE INVESTIGACIÓN</div>
       <div style="font-family:var(--font-display);font-size:1.69rem;color:var(--amber);letter-spacing:.2em" id="finalTime">--:--</div>
     </div>
-    <div style="border:1px solid var(--amber-dim);background:var(--amber-muted);padding:14px;margin-bottom:16px">
-      <div style="font-size:.69rem;color:var(--amber);letter-spacing:.2em;margin-bottom:6px">MÁS CASOS EN ARCHIVO CERO</div>
-      <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;margin-bottom:14px">Este fue el caso gratuito. Los casos completos tienen más evidencia, más sospechosos y enigmas más complejos.</div>
-      <a href="https://archivo0.com.ar" target="_blank" rel="noopener" style="display:inline-block;background:var(--amber-muted);border:1px solid var(--amber-dim);color:var(--amber);font-family:var(--font-display);font-size:.85rem;padding:10px 22px;letter-spacing:.1em;text-decoration:none">VER CASOS COMPLETOS →</a>
+    <div style="border:1px solid var(--amber-dim);background:var(--amber-muted);padding:16px;margin-bottom:16px">
+      <div style="font-size:.69rem;color:var(--amber);letter-spacing:.2em;margin-bottom:8px">TU PRÓXIMO EXPEDIENTE</div>
+      <div style="font-family:var(--font-display);font-size:1.15rem;color:var(--text);letter-spacing:.06em;margin-bottom:6px">LA DONANTE ANÓNIMA</div>
+      <div style="font-size:.85rem;color:var(--text-mid);line-height:1.6;margin-bottom:6px">Una coleccionista donó todo al museo y murió dos semanas después. Cuando llegaron las obras, tres eran falsas. Seis sospechosos, diez documentos nuevos y un falsificador que todavía anda suelto.</div>
+      <div style="font-size:.75rem;color:var(--text-dim);margin-bottom:14px">100% online · 60–75 min · Dificultad media</div>
+      <a href="https://archivocero.mitiendanube.com/productos/caso-interactivo-b-la-donante-anonima-16s8a/?utm_source=caso-gratis&amp;utm_medium=final&amp;utm_campaign=proximo-caso" target="_blank" rel="noopener" data-ac2-cta="donante-anonima" style="display:block;text-align:center;background:var(--amber);border:1px solid var(--amber);color:#111;font-family:var(--font-display);font-size:.95rem;padding:12px 22px;letter-spacing:.1em;text-decoration:none">SEGUIR INVESTIGANDO →</a>
+      <a href="https://archivo0.com.ar/#casos" target="_blank" rel="noopener" data-ac2-cta="todos" style="display:block;text-align:center;margin-top:10px;font-size:.78rem;color:var(--amber);text-decoration:underline">o ver todos los casos</a>
     </div>
     <button onclick="closeCasoModal()" style="width:100%;background:var(--green-muted);border:1px solid var(--green-dim);color:var(--green);font-family:var(--font-display);font-size:13px;padding:13px;cursor:pointer;letter-spacing:.15em">✓ CERRAR INFORME →</button>
   </div>
@@ -1212,6 +1216,7 @@ function unlock2(){
   if(e2){e2.classList.remove('locked');e2.style.color='var(--amber)';e2.style.borderLeft='2px solid var(--amber-dim)';e2.setAttribute('onclick',"openEnigmaModal(2)");const lk=e2.querySelector('.sb-lock');if(lk)lk.remove()}
 }
 function unlock3(){
+  document.documentElement.setAttribute('data-ac2c3','1');var cap=document.getElementById('ac2TlCap');if(cap)cap.textContent='Barras: lo que declaró cada persona. Puntos: lo que registran el Wi-Fi y la cámara. Mové el cursor.';try{tlInit()}catch(e){}
   ['forense','wifi','mensajes-finales','medicacion','camara','validacion'].forEach(id=>{
     const el=document.getElementById('item-'+id);if(el){el.classList.remove('locked');el.setAttribute('onclick',"go('"+id+"')");const lk=el.querySelector('.sb-lock');if(lk)lk.remove()}
   });
@@ -1435,8 +1440,9 @@ function sfx(k){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkit
 const T=s=>{const a=s.split(':');return +a[0]*60+ +a[1]},T0=1288,pc=m=>((m-T0)/144*100)+'%';
 const Z={L:['Living','#3a9a5a'],LB:['Living / Balcón','#5aa07a'],C:['Cocina','#e8a830'],B:['Balcón','#6aa0d8'],W:['Baño / Pasillo','#c06090'],S:['Pasillo de servicio','#aaaaaa']};
 const TLD=[['Sara',[['23:10','23:35','L'],['23:35','23:40','W']],[['21:30','L'],['23:35','W']]],['Martín',[['23:10','23:52','L']],[['21:31','L']]],['Julieta',[['22:50','23:20','C'],['23:20','23:40','B']],[['21:33','L'],['22:51','C'],['23:20','LB'],['23:40','L']]],['Nicolás',[['23:15','23:30','B'],['23:30','23:48','L']],[['21:35','L'],['23:22','C'],['23:30','L']]],['Cámara',[['23:08','23:14','S']],[]]];
-function tlInit(){document.getElementById('tlRows').innerHTML=TLD.map(r=>'<div class="tl-row"><span>'+r[0]+'</span><div class="tl-trk">'+r[1].map(b=>'<i title="'+(r[0]=='Cámara'?'Cámara':'Declara')+': '+Z[b[2]][0]+' '+b[0]+'–'+b[1]+'" style="left:'+pc(T(b[0]))+';width:calc('+pc(T(b[1]))+' - '+pc(T(b[0]))+');background:'+Z[b[2]][1]+'"></i>').join('')+r[2].map(d=>'<b title="Registro: '+Z[d[1]][0]+' '+d[0]+'" style="left:'+pc(T(d[0]))+';background:'+Z[d[1]][1]+'"></b>').join('')+'<em class="tl-cur"></em></div></div>').join('');tlMove(T0)}
-function tlMove(v){v=+v;document.querySelectorAll('.tl-cur').forEach(e=>e.style.left=pc(v));let o='<b style="grid-column:1/3;color:var(--amber)">'+Math.floor(v/60)+':'+String(v%60).padStart(2,'0')+'</b>';TLD.forEach(r=>{const d=r[1].find(b=>T(b[0])<=v&&v<T(b[1])),g=r[2].filter(x=>T(x[0])<=v).pop();o+='<span>'+r[0]+'</span><span>'+(r[0]=='Cámara'?(d?'Movimiento en el pasillo de servicio':'—'):'declara: '+(d?Z[d[2]][0]:'—')+' · registro: '+(g?Z[g[1]][0]:'—'))+'</span>'});document.getElementById('tlRo').innerHTML=o}
+const TLDv=()=>(typeof unlocked!=='undefined'&&unlocked[2])?TLD:TLD.filter(r=>r[0]!=='Cámara').map(r=>[r[0],r[1],[]]);
+function tlInit(){document.getElementById('tlRows').innerHTML=TLDv().map(r=>'<div class="tl-row"><span>'+r[0]+'</span><div class="tl-trk">'+r[1].map(b=>'<i title="'+(r[0]=='Cámara'?'Cámara':'Declara')+': '+Z[b[2]][0]+' '+b[0]+'–'+b[1]+'" style="left:'+pc(T(b[0]))+';width:calc('+pc(T(b[1]))+' - '+pc(T(b[0]))+');background:'+Z[b[2]][1]+'"></i>').join('')+r[2].map(d=>'<b title="Registro: '+Z[d[1]][0]+' '+d[0]+'" style="left:'+pc(T(d[0]))+';background:'+Z[d[1]][1]+'"></b>').join('')+'<em class="tl-cur"></em></div></div>').join('');tlMove(T0)}
+function tlMove(v){v=+v;document.querySelectorAll('.tl-cur').forEach(e=>e.style.left=pc(v));let o='<b style="grid-column:1/3;color:var(--amber)">'+Math.floor(v/60)+':'+String(v%60).padStart(2,'0')+'</b>';TLDv().forEach(r=>{const d=r[1].find(b=>T(b[0])<=v&&v<T(b[1])),g=r[2].filter(x=>T(x[0])<=v).pop();o+='<span>'+r[0]+'</span><span>'+(r[0]=='Cámara'?(d?'Movimiento en el pasillo de servicio':'—'):'declara: '+(d?Z[d[2]][0]:'—')+' · registro: '+(g?Z[g[1]][0]:'—'))+'</span>'});document.getElementById('tlRo').innerHTML=o}
 document.getElementById('hsG').addEventListener('click',e=>{if(e.target.dataset.t){document.getElementById('plDet').textContent=e.target.dataset.t;sfx('tick')}});
 function ccSet(v){v=+v;document.getElementById('ccTs').textContent='VIE 14/08 '+Math.floor(v/60)+':'+String(v%60).padStart(2,'0')+':00 · CAM PISO 8';let x=null,c='Pasillo sin movimiento.';if(v>=1388&&v<=1394){x=15+60*Math.sin(Math.PI*(v-1388)/6);c=v<1394?'Una persona sale del depto 8°B hacia el pasillo de servicio. Imagen parcial: hombre, remera oscura.':'Regresa al depto 8°B.'}else if(v>=1428&&v<=1429){x=10+(v-1428)*8;c='Ingresa una persona adicional al depto 8°B.'}const f=document.getElementById('ccFig');f.style.display=x===null?'none':'block';if(x!==null)f.style.left=x+'%';document.getElementById('ccCap').textContent=c}
 function ccJ(v){document.getElementById('ccR').value=v;ccSet(v);sfx('tick')}
@@ -1685,5 +1691,111 @@ const _dr=doReset;doReset=function(){try{localStorage.removeItem('ac_x_seen')}ca
 })();
 </script>
 
+<script id="ac-mejoras2-js">
+window.AC2={"id": "x", "pregunta": "¿A quién acusás de la muerte de Tomás?", "sosp": [["Sara Molina", "¿Yo? Tomás era mi amigo. Sí, teníamos un tema pendiente, pero lo íbamos a hablar. A las 23:35 fui al baño, preguntale a cualquiera."], ["Martín Acosta", "Le debía plata, sí. ¿Y? Muerto no me la iba a perdonar. Estuve en el living toda la noche."], ["Julieta Rivas", "Me enteré de su novia esa misma noche y me dolió, no te lo voy a negar. Pero tengo la foto del balcón. Fijate la hora."], ["Nicolás Ferraro", "Ya dije que no entré a la cocina. ¿Cuántas veces lo tengo que repetir? …No voy a decir nada más sin un abogado."]], "var": {"1": {"604dab41c32b8bee5e79": "NICOLAS", "a2706285826b1b8f8063": "NICOLAS", "07118712f4155049398e": "NICOLAS", "1d71594c9507855e5055": "NICOLAS"}, "2": {"05b46613cdf753a90954": "MEDICACION", "98ed655f70780bc1b9be": "MEDICACION", "6c658e383eecda2d7cc4": "MEDICACION", "850538aa4807ff4bde4a": "MEDICACION", "898e491777d5a725e4d4": "MEDICACION", "063271ed9bb1cf3f80fb": "MEDICACION", "77b9eb7775fef00d320b": "MEDICACION", "94502534fd6ce773e86a": "MEDICACION", "2c4ae518805fb90a17f6": "MEDICACION", "0723e6bf97872a8a5edc": "MEDICACION"}, "3": {"f7c28b63c6397a96c1e0": "PROYECTO", "ec9b10bb9c83315a2721": "PROYECTO", "295181b9498241bac74c": "PROYECTO", "38a6c774086c55458bcf": "PROYECTO", "65ab362e581c5927270e": "PROYECTO", "05751c2378ced65d2c38": "PROYECTO", "6d1a7a8c876ebfb84c04": "PROYECTO"}}, "ayudaE1": true};
+/* Mejoras 2 (dic 2026): respuestas con variantes, acusación antes del cierre, ayuda en el Enigma 1 y clic al próximo caso. */
+(function(){
+  var C=window.AC2||{};
+  var $=function(id){return document.getElementById(id)};
+  var lsg=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+  var lss=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+  var caso=(document.title.split('—').pop()||document.title).trim();
+  var ev=function(n,p){try{if(typeof gtag==='function'){p=p||{};p.caso=caso;gtag('event',n,p)}}catch(e){}};
+  var norm=function(v){return String(v||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'')};
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+
+  /* ── 1. Respuestas finales: se aceptan formas parecidas (con espacios, apellido, sinónimos) ── */
+  if(typeof checkV==='function'&&typeof acH==='function'&&typeof AC_S!=='undefined'){
+    var _cv=checkV;
+    checkV=function(n){
+      var el=$('v'+n);
+      if(el){var v=norm(el.value),alt=(C.var&&C.var[n])||{},h=acH(AC_S+v);el.value=alt[h]||v}
+      return _cv.apply(this,arguments);
+    };
+  }
+
+  /* ── 2. Acusación: antes de las tres preguntas, la persona elige a quién acusa ── */
+  var KA='ac2_acus_'+(C.id||caso);
+  var pag=$('page-validacion');
+  var resuelto=function(){var v1=$('v1');return !!(v1&&v1.disabled)||(typeof correct!=='undefined'&&correct[1]&&correct[2]&&correct[3])};
+  var preguntas=function(){return pag?[].slice.call(pag.querySelectorAll('.val-section,.val-preg')):[]};
+  var mostrarPreguntas=function(si){preguntas().forEach(function(q){q.style.display=si?'':'none'})};
+  if(pag&&C.sosp&&C.sosp.length){
+    var st=document.createElement('style');
+    st.textContent='.ac2-acus{border:1px solid var(--amber-dim);background:var(--bg3,#111);padding:14px;margin-bottom:16px}'+
+      '.ac2-acus h4{font-family:var(--font-display);color:var(--amber);font-size:.95rem;letter-spacing:.08em;margin:0 0 4px;font-weight:normal}'+
+      '.ac2-acus p.ac2-sub{font-size:12px;color:var(--text-mid);margin:0 0 12px;line-height:1.6}'+
+      '.ac2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}'+
+      '.ac2-grid button{background:var(--bg2,#0c0c0c);border:1px solid var(--border2);color:var(--text);font-family:inherit;font-size:13px;padding:11px 8px;cursor:pointer;text-align:center}'+
+      '.ac2-grid button:hover,.ac2-grid button:focus-visible{border-color:var(--amber);color:var(--amber)}'+
+      '.ac2-grid button[aria-pressed="true"]{border-color:var(--red,#c33);color:var(--red,#e55);background:var(--red-muted,#2a0d0d)}'+
+      '.ac2-resp{margin-top:12px;border-left:2px solid var(--red,#c33);padding:8px 12px;font-size:13px;line-height:1.65;color:var(--text);display:none}'+
+      '.ac2-resp b{display:block;font-size:11px;letter-spacing:.15em;color:var(--red,#e55);margin-bottom:4px;font-weight:normal}'+
+      '.ac2-sig{margin-top:12px;font-size:12px;color:var(--amber);display:none}';
+    document.head.appendChild(st);
+    var box=document.createElement('div');box.className='ac2-acus';box.id='ac2Acus';
+    box.innerHTML='<h4>// ACUSACIÓN FORMAL</h4><p class="ac2-sub">'+esc(C.pregunta)+' Elegí a una persona: vas a escuchar su respuesta antes de cerrar el expediente.</p>'+
+      '<div class="ac2-grid">'+C.sosp.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+esc(s[0])+'</button>'}).join('')+'</div>'+
+      '<div class="ac2-resp" id="ac2Resp" aria-live="polite"></div>'+
+      '<div class="ac2-sig" id="ac2Sig">Ahora confirmá tu teoría con las tres respuestas. Si cambiaste de idea, podés acusar a otra persona.</div>';
+    var ref=pag.querySelector('.doc-card');
+    if(ref&&ref.nextSibling)pag.insertBefore(box,ref.nextSibling);else pag.insertBefore(box,pag.firstChild);
+    var elegir=function(i,silencio){
+      var s=C.sosp[i];if(!s)return;
+      [].slice.call(box.querySelectorAll('.ac2-grid button')).forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-i')===i))});
+      var r=$('ac2Resp');r.innerHTML='<b>'+esc(s[0].toUpperCase())+' RESPONDE</b>“'+esc(s[1])+'”';r.style.display='block';
+      $('ac2Sig').style.display='block';mostrarPreguntas(true);lss(KA,String(i));
+      if(!silencio){try{if(typeof sfx==='function')sfx('stamp')}catch(e){}ev('acusacion',{sospechoso:s[0]})}
+    };
+    box.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)elegir(+b.getAttribute('data-i'))});
+    var prev=lsg(KA);
+    var arrancar=function(){
+      if(resuelto()){box.style.display='none';mostrarPreguntas(true);return}
+      if(prev!==null&&C.sosp[+prev])elegir(+prev,true);else mostrarPreguntas(false);
+    };
+    arrancar();setTimeout(arrancar,700);
+    if(typeof doReset==='function'){var _dr=doReset;doReset=function(){try{localStorage.removeItem(KA)}catch(e){}return _dr.apply(this,arguments)}}
+    if(typeof cerrarCaso==='function'){var _cc=cerrarCaso;cerrarCaso=function(){var r=_cc.apply(this,arguments);box.style.display='none';return r}}
+  }
+
+  /* ── 3. Ayuda en el Enigma 1 (caso gratis): mensaje si escribe números y pista ofrecida al trabarse ── */
+  if(C.ayudaE1&&typeof unlocked!=='undefined'){
+    var fallos=0,ofrecida=false;
+    var st2=document.createElement('style');
+    st2.textContent='.ac2-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9000;width:min(440px,92vw);box-sizing:border-box;background:var(--bg3,#111);border:1px solid var(--amber-dim);box-shadow:0 8px 30px rgba(0,0,0,.6);padding:14px 16px;font-size:13px;line-height:1.55;color:var(--text)}'+
+      '.ac2-toast b{color:var(--amber);font-weight:normal;letter-spacing:.1em;display:block;font-size:11px;margin-bottom:4px}'+
+      '.ac2-toast .ac2-bt{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}'+
+      '.ac2-toast button{background:var(--amber-muted);border:1px solid var(--amber-dim);color:var(--amber);font-family:inherit;font-size:12px;padding:8px 12px;cursor:pointer}'+
+      '.ac2-toast button.ac2-no{background:none;border-color:var(--border2);color:var(--text-mid)}';
+    document.head.appendChild(st2);
+    var ofrecer=function(motivo){
+      if(ofrecida||unlocked[1]||$('ac2Toast'))return;ofrecida=true;
+      var t=document.createElement('div');t.className='ac2-toast';t.id='ac2Toast';t.setAttribute('role','status');
+      t.innerHTML='<b>// ¿TE TRABASTE?</b>El primer enigma es el más mañoso. Una pista te orienta sin darte la respuesta.<div class="ac2-bt"><button type="button" class="ac2-si">Ver la pista de la Carpeta 1</button><button type="button" class="ac2-no">Sigo solo/a</button></div>';
+      document.body.appendChild(t);
+      t.querySelector('.ac2-si').onclick=function(){t.remove();ev('ayuda_enigma1',{accion:'pista',motivo:motivo});try{requestHint(1)}catch(e){}};
+      t.querySelector('.ac2-no').onclick=function(){t.remove();ev('ayuda_enigma1',{accion:'no',motivo:motivo})};
+      ev('ayuda_enigma1',{accion:'ofrecida',motivo:motivo});
+    };
+    var leer=function(){var v='';['e1sb','e1page','enigmaModalInput'].forEach(function(id){var e=$(id);if(e&&e.value.trim())v=e.value.trim()});return v};
+    var aviso=function(v){
+      if(!/\d/.test(v))return;
+      ['e1sbmsg','e1pagemsg','enigmaModalMsg'].forEach(function(id){var e=$(id);if(e&&e.style.display!=='none'&&/Incorrecto/.test(e.textContent))e.textContent='✗ Todavía no. Vas bien: la clave es una palabra. Esos números esconden letras.'});
+    };
+    var tras=function(n){
+      if(n!==1||unlocked[1])return;
+      fallos++;aviso(leer());if(fallos>=2)ofrecer('intentos');
+    };
+    if(typeof checkE==='function'){var _ce=checkE;checkE=function(n){var r=_ce.apply(this,arguments);tras(n);return r}}
+    if(typeof submitEnigmaModal==='function'){var _sm=submitEnigmaModal;submitEnigmaModal=function(){var n=(typeof currentEnigmaN!=='undefined')?currentEnigmaN:0;var r=_sm.apply(this,arguments);tras(n);return r}}
+    var seg=0;
+    setInterval(function(){if(document.hidden||unlocked[1]||ofrecida)return;if(typeof timerStarted!=='undefined'&&!timerStarted)return;seg+=5;if(seg>=180)ofrecer('tiempo')},5000);
+  }
+
+  /* ── 4. Clic al próximo caso desde el final ── */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ac2-cta]');if(a)ev('clic_proximo_caso',{destino:a.getAttribute('data-ac2-cta')})},true);
+})();
+
+</script>
 </body>
 </html>

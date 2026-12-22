@@ -1786,5 +1786,111 @@ seenUp();
 })();
 </script>
 
+<script id="ac-mejoras2-js">
+window.AC2={"id": "b", "pregunta": "¿Quién está detrás de las obras cambiadas?", "sosp": [["Hernán Drault", "Hice mi trabajo: tasé, documenté y me fui. Si las obras llegaron cambiadas, pregúntenle al transporte del museo."], ["Valentina Acevedo", "Me sacó de la herencia, ¿y yo voy a ir a cambiarle cuadros? No distingo un óleo de una lámina."], ["Marcos Leal", "Quince años con Nora. Perdí la comisión, pero estaba en San Pablo. Tengo los pasajes."], ["Inés Varela", "Fui a una sola visita y con Drault al lado todo el tiempo. Yo restauro, no falsifico."], ["Osvaldo Pereyra", "Veinte años atendiéndola. ¿Qué está insinuando? …Esa visita del 29 fue de rutina."], ["Guillermo Saez", "Redacté un contrato, nada más. Lo que pasó con las obras no figura en ningún papel que yo haya firmado."]], "var": {"1": {"fb1c087aedc707ea0724": "DRAULT", "3e00e36272bf3e353e87": "DRAULT", "0efe174ee0a38be0d3b3": "DRAULT", "f52afc431b74972e76a4": "DRAULT"}, "3": {"3c47c19dc1c1b9e0eb7c": "PERICIA", "4d96f593a5ae08712be9": "PERICIA", "639c2dffa5a2167e9504": "PERICIA", "ae99d997c6d87b8536f8": "PERICIA", "2d951f99df2fa71ff53a": "PERICIA"}}, "ayudaE1": false};
+/* Mejoras 2 (dic 2026): respuestas con variantes, acusación antes del cierre, ayuda en el Enigma 1 y clic al próximo caso. */
+(function(){
+  var C=window.AC2||{};
+  var $=function(id){return document.getElementById(id)};
+  var lsg=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+  var lss=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+  var caso=(document.title.split('—').pop()||document.title).trim();
+  var ev=function(n,p){try{if(typeof gtag==='function'){p=p||{};p.caso=caso;gtag('event',n,p)}}catch(e){}};
+  var norm=function(v){return String(v||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'')};
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+
+  /* ── 1. Respuestas finales: se aceptan formas parecidas (con espacios, apellido, sinónimos) ── */
+  if(typeof checkV==='function'&&typeof acH==='function'&&typeof AC_S!=='undefined'){
+    var _cv=checkV;
+    checkV=function(n){
+      var el=$('v'+n);
+      if(el){var v=norm(el.value),alt=(C.var&&C.var[n])||{},h=acH(AC_S+v);el.value=alt[h]||v}
+      return _cv.apply(this,arguments);
+    };
+  }
+
+  /* ── 2. Acusación: antes de las tres preguntas, la persona elige a quién acusa ── */
+  var KA='ac2_acus_'+(C.id||caso);
+  var pag=$('page-validacion');
+  var resuelto=function(){var v1=$('v1');return !!(v1&&v1.disabled)||(typeof correct!=='undefined'&&correct[1]&&correct[2]&&correct[3])};
+  var preguntas=function(){return pag?[].slice.call(pag.querySelectorAll('.val-section,.val-preg')):[]};
+  var mostrarPreguntas=function(si){preguntas().forEach(function(q){q.style.display=si?'':'none'})};
+  if(pag&&C.sosp&&C.sosp.length){
+    var st=document.createElement('style');
+    st.textContent='.ac2-acus{border:1px solid var(--amber-dim);background:var(--bg3,#111);padding:14px;margin-bottom:16px}'+
+      '.ac2-acus h4{font-family:var(--font-display);color:var(--amber);font-size:.95rem;letter-spacing:.08em;margin:0 0 4px;font-weight:normal}'+
+      '.ac2-acus p.ac2-sub{font-size:12px;color:var(--text-mid);margin:0 0 12px;line-height:1.6}'+
+      '.ac2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}'+
+      '.ac2-grid button{background:var(--bg2,#0c0c0c);border:1px solid var(--border2);color:var(--text);font-family:inherit;font-size:13px;padding:11px 8px;cursor:pointer;text-align:center}'+
+      '.ac2-grid button:hover,.ac2-grid button:focus-visible{border-color:var(--amber);color:var(--amber)}'+
+      '.ac2-grid button[aria-pressed="true"]{border-color:var(--red,#c33);color:var(--red,#e55);background:var(--red-muted,#2a0d0d)}'+
+      '.ac2-resp{margin-top:12px;border-left:2px solid var(--red,#c33);padding:8px 12px;font-size:13px;line-height:1.65;color:var(--text);display:none}'+
+      '.ac2-resp b{display:block;font-size:11px;letter-spacing:.15em;color:var(--red,#e55);margin-bottom:4px;font-weight:normal}'+
+      '.ac2-sig{margin-top:12px;font-size:12px;color:var(--amber);display:none}';
+    document.head.appendChild(st);
+    var box=document.createElement('div');box.className='ac2-acus';box.id='ac2Acus';
+    box.innerHTML='<h4>// ACUSACIÓN FORMAL</h4><p class="ac2-sub">'+esc(C.pregunta)+' Elegí a una persona: vas a escuchar su respuesta antes de cerrar el expediente.</p>'+
+      '<div class="ac2-grid">'+C.sosp.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+esc(s[0])+'</button>'}).join('')+'</div>'+
+      '<div class="ac2-resp" id="ac2Resp" aria-live="polite"></div>'+
+      '<div class="ac2-sig" id="ac2Sig">Ahora confirmá tu teoría con las tres respuestas. Si cambiaste de idea, podés acusar a otra persona.</div>';
+    var ref=pag.querySelector('.doc-card');
+    if(ref&&ref.nextSibling)pag.insertBefore(box,ref.nextSibling);else pag.insertBefore(box,pag.firstChild);
+    var elegir=function(i,silencio){
+      var s=C.sosp[i];if(!s)return;
+      [].slice.call(box.querySelectorAll('.ac2-grid button')).forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-i')===i))});
+      var r=$('ac2Resp');r.innerHTML='<b>'+esc(s[0].toUpperCase())+' RESPONDE</b>“'+esc(s[1])+'”';r.style.display='block';
+      $('ac2Sig').style.display='block';mostrarPreguntas(true);lss(KA,String(i));
+      if(!silencio){try{if(typeof sfx==='function')sfx('stamp')}catch(e){}ev('acusacion',{sospechoso:s[0]})}
+    };
+    box.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b)elegir(+b.getAttribute('data-i'))});
+    var prev=lsg(KA);
+    var arrancar=function(){
+      if(resuelto()){box.style.display='none';mostrarPreguntas(true);return}
+      if(prev!==null&&C.sosp[+prev])elegir(+prev,true);else mostrarPreguntas(false);
+    };
+    arrancar();setTimeout(arrancar,700);
+    if(typeof doReset==='function'){var _dr=doReset;doReset=function(){try{localStorage.removeItem(KA)}catch(e){}return _dr.apply(this,arguments)}}
+    if(typeof cerrarCaso==='function'){var _cc=cerrarCaso;cerrarCaso=function(){var r=_cc.apply(this,arguments);box.style.display='none';return r}}
+  }
+
+  /* ── 3. Ayuda en el Enigma 1 (caso gratis): mensaje si escribe números y pista ofrecida al trabarse ── */
+  if(C.ayudaE1&&typeof unlocked!=='undefined'){
+    var fallos=0,ofrecida=false;
+    var st2=document.createElement('style');
+    st2.textContent='.ac2-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9000;width:min(440px,92vw);box-sizing:border-box;background:var(--bg3,#111);border:1px solid var(--amber-dim);box-shadow:0 8px 30px rgba(0,0,0,.6);padding:14px 16px;font-size:13px;line-height:1.55;color:var(--text)}'+
+      '.ac2-toast b{color:var(--amber);font-weight:normal;letter-spacing:.1em;display:block;font-size:11px;margin-bottom:4px}'+
+      '.ac2-toast .ac2-bt{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}'+
+      '.ac2-toast button{background:var(--amber-muted);border:1px solid var(--amber-dim);color:var(--amber);font-family:inherit;font-size:12px;padding:8px 12px;cursor:pointer}'+
+      '.ac2-toast button.ac2-no{background:none;border-color:var(--border2);color:var(--text-mid)}';
+    document.head.appendChild(st2);
+    var ofrecer=function(motivo){
+      if(ofrecida||unlocked[1]||$('ac2Toast'))return;ofrecida=true;
+      var t=document.createElement('div');t.className='ac2-toast';t.id='ac2Toast';t.setAttribute('role','status');
+      t.innerHTML='<b>// ¿TE TRABASTE?</b>El primer enigma es el más mañoso. Una pista te orienta sin darte la respuesta.<div class="ac2-bt"><button type="button" class="ac2-si">Ver la pista de la Carpeta 1</button><button type="button" class="ac2-no">Sigo solo/a</button></div>';
+      document.body.appendChild(t);
+      t.querySelector('.ac2-si').onclick=function(){t.remove();ev('ayuda_enigma1',{accion:'pista',motivo:motivo});try{requestHint(1)}catch(e){}};
+      t.querySelector('.ac2-no').onclick=function(){t.remove();ev('ayuda_enigma1',{accion:'no',motivo:motivo})};
+      ev('ayuda_enigma1',{accion:'ofrecida',motivo:motivo});
+    };
+    var leer=function(){var v='';['e1sb','e1page','enigmaModalInput'].forEach(function(id){var e=$(id);if(e&&e.value.trim())v=e.value.trim()});return v};
+    var aviso=function(v){
+      if(!/\d/.test(v))return;
+      ['e1sbmsg','e1pagemsg','enigmaModalMsg'].forEach(function(id){var e=$(id);if(e&&e.style.display!=='none'&&/Incorrecto/.test(e.textContent))e.textContent='✗ Todavía no. Vas bien: la clave es una palabra. Esos números esconden letras.'});
+    };
+    var tras=function(n){
+      if(n!==1||unlocked[1])return;
+      fallos++;aviso(leer());if(fallos>=2)ofrecer('intentos');
+    };
+    if(typeof checkE==='function'){var _ce=checkE;checkE=function(n){var r=_ce.apply(this,arguments);tras(n);return r}}
+    if(typeof submitEnigmaModal==='function'){var _sm=submitEnigmaModal;submitEnigmaModal=function(){var n=(typeof currentEnigmaN!=='undefined')?currentEnigmaN:0;var r=_sm.apply(this,arguments);tras(n);return r}}
+    var seg=0;
+    setInterval(function(){if(document.hidden||unlocked[1]||ofrecida)return;if(typeof timerStarted!=='undefined'&&!timerStarted)return;seg+=5;if(seg>=180)ofrecer('tiempo')},5000);
+  }
+
+  /* ── 4. Clic al próximo caso desde el final ── */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ac2-cta]');if(a)ev('clic_proximo_caso',{destino:a.getAttribute('data-ac2-cta')})},true);
+})();
+
+</script>
 </body>
 </html>
