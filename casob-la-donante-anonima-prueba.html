@@ -2232,7 +2232,7 @@ window.ACM={"dichos": [{"id": "d1", "c": 2, "quien": "Drault · correo del 19 de
     {k:'arco',x:206,y:36,r:30,ic:'◐',t:'El semicírculo',d:'Arriba a la derecha, la foto muestra un semicírculo azul. En la obra recibida no está.'},
     {k:'color',ring:[44,60],ic:'◎',t:'El anillo rojo',d:'Uno de los anillos es rojo carmín en la foto y rojo anaranjado en la obra recibida: otro pigmento, más moderno.'},
     {k:'grietas',x:34,y:258,r:30,ic:'⌇',t:'El craquelado',d:'La pintura original tiene grietas finas de sesenta años en la esquina inferior. La obra recibida está lisa.'},
-    {k:'barniz',uv:true,ic:'🔦',t:'El barniz',d:'Bajo luz UV, un barniz de los años 60 brilla verdoso. La obra recibida se ve violeta oscura: el barniz es nuevo.'}
+    {k:'barniz',uv:true,ic:'🔦',t:'El barniz',d:'Bajo luz UV, el barniz de 1962 brilla verde. La obra recibida no fluoresce: barniz sintético nuevo. (¿Te suena la palabra BARNIZ?)'}
   ];
   function cuadro(copia,sfx){
     var id='e'+(copia?'c':'o')+sfx,g='<svg viewBox="0 0 240 300" class="acmE-svg" data-copia="'+(copia?1:0)+'" role="img" aria-label="'+(copia?'Obra recibida por el museo':'Foto de tasación del 8 de septiembre')+'">';
@@ -2263,8 +2263,10 @@ window.ACM={"dichos": [{"id": "d1", "c": 2, "quien": "Drault · correo del 19 de
   '.acmE-foto:before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(222,208,170,.75);transform:rotate(2deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}'+
   '.acmE-foto figcaption{position:absolute;left:10px;right:10px;bottom:6px;font-family:Georgia,serif;font-style:italic;font-size:.74rem;color:#4a3e2a;display:flex;justify-content:space-between}.acmE-foto figcaption b{font-style:normal;font-family:var(--font-mono,monospace);font-size:.6rem;letter-spacing:.1em;color:#8a2a1a;border:1px solid #8a2a1a;padding:0 4px;transform:rotate(-3deg)}'+
   '.acmE-img{position:relative;overflow:hidden;line-height:0}.acmE-svg{width:100%;height:auto;display:block;cursor:crosshair;touch-action:manipulation}.acmE.lupa .acmE-svg{touch-action:none;cursor:none}'+
-  '.acmE-uvl{opacity:0!important;transition:opacity .35s}.acmE.uv .acmE-uvl{opacity:.6!important}.acmE.uv .acmE-svg{filter:saturate(.25) brightness(.55) hue-rotate(200deg)}.acmE.uv .acmE-foto{background:#1b1430;box-shadow:0 0 30px rgba(120,80,255,.35)}.acmE.uv .acmE-foto figcaption{color:#b9a8ff}'+
+  '.acmE-uvl{opacity:0!important;transition:opacity .35s}.acmE.uv .acmE-uvl{opacity:.78!important}.acmE.uv .acmE-svg{filter:saturate(.35)}.acmE.uv .acmE-foto{background:#1b1430;box-shadow:0 0 30px rgba(120,80,255,.35)}.acmE.uv .acmE-foto figcaption{color:#b9a8ff}'+
   '.acmE-lupa{position:absolute;width:42%;aspect-ratio:1;border-radius:50%;border:3px solid #f5b400;box-shadow:0 0 0 2px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.6);overflow:hidden;pointer-events:none;display:none;background:#000}.acmE-lupa svg{position:absolute;max-width:none}.acmE.lupa .acmE-lupa.on{display:block}'+
+  '.acmE-uvtag{position:absolute;left:8px;right:8px;bottom:8px;display:none;font-family:var(--font-mono,monospace);font-size:.66rem;line-height:1.35;letter-spacing:.06em;padding:6px 8px;border:1px solid;background:rgba(0,0,0,.72)}.acmE.uv .acmE-uvtag{display:block}.acmE-uvtag.si{color:#9dffb8;border-color:#5fe08a}.acmE-uvtag.no{color:#c9b6ff;border-color:#8a6bff}'+
+  '.acmE-lectura{margin:12px 0 0;border:1px solid #8a6bff;background:rgba(91,43,214,.12);padding:12px;font-size:.78rem;line-height:1.55;color:var(--text,#cde)}.acmE-lectura b{color:#c9b6ff;letter-spacing:.08em;font-weight:normal;display:block;margin-bottom:6px}.acmE-lectura div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acmE-lectura span{display:block;padding:8px;border-left:3px solid}.acmE-lectura .o{border-color:#5fe08a}.acmE-lectura .c{border-color:#8a6bff}@media(max-width:560px){.acmE-lectura div{grid-template-columns:1fr}}'+
   '.acmE-marks circle{animation:acmEm .5s ease-out}@keyframes acmEm{from{stroke-width:9;opacity:0}to{opacity:1}}'+
   '.acmE-msg{min-height:1.3em;font-size:.8rem;color:var(--text-mid,#9ab);margin:14px 0 4px}.acmE-msg.b{color:#3dff7a}.acmE-msg.m{color:var(--red,#e05050)}'+
   '.acmE-ays{background:transparent;border:1px solid var(--border2,#345);color:var(--text-mid,#9ab);font-family:inherit;font-size:.72rem;padding:6px 10px;cursor:pointer}'+
@@ -2277,9 +2279,9 @@ window.ACM={"dichos": [{"id": "d1", "c": 2, "quien": "Drault · correo del 19 de
   w.innerHTML='<div class="acmE-hd"><h3>🔍 MESA DE ANÁLISIS · ¿ORIGINAL O COPIA?</h3><span class="acmE-ref">EV-IB-07</span></div>'+
     '<p>Mac Entyre, <i>Sin título</i> (1962). A la izquierda, la foto que Drault sacó en la tasación. A la derecha, la obra que llegó al museo. Hay 5 diferencias: algunas se ven a simple vista, otras con la lupa y una solo con luz ultravioleta. Tocá cada diferencia en cualquiera de las dos imágenes.</p>'+
     '<div class="acmE-tools"><button type="button" id="acmELu" aria-pressed="false">🔍 Lupa</button><button type="button" id="acmEUv" aria-pressed="false">🔦 Luz UV</button><div class="acmE-slots" id="acmESl" aria-label="Diferencias encontradas"></div></div>'+
-    '<div class="acmE-mesa"><figure class="acmE-foto"><div class="acmE-img">'+cuadro(false,'a')+'<div class="acmE-lupa">'+cuadro(false,'z')+'</div></div><figcaption><span>Tasación · 8/9 · H. Drault</span><b>ORIGINAL</b></figcaption></figure>'+
-    '<figure class="acmE-foto"><div class="acmE-img">'+cuadro(true,'a')+'<div class="acmE-lupa">'+cuadro(true,'z')+'</div></div><figcaption><span>Ingreso al museo · 12/10</span><b>¿?</b></figcaption></figure></div>'+
-    '<div class="acmE-msg" id="acmEMsg" aria-live="polite"></div><button type="button" class="acmE-ays" id="acmEAy">💡 Necesito una ayuda</button><ul class="acmE-lst" id="acmELst"></ul><div id="acmEFin"></div>';
+    '<div class="acmE-mesa"><figure class="acmE-foto"><div class="acmE-img">'+cuadro(false,'a')+'<div class="acmE-lupa">'+cuadro(false,'z')+'</div><div class="acmE-uvtag si">UV · FLUORESCENCIA VERDE</div></div><figcaption><span>Tasación · 8/9 · H. Drault</span><b>ORIGINAL</b></figcaption></figure>'+
+    '<figure class="acmE-foto"><div class="acmE-img">'+cuadro(true,'a')+'<div class="acmE-lupa">'+cuadro(true,'z')+'</div><div class="acmE-uvtag no">UV · NO FLUORESCE</div></div><figcaption><span>Ingreso al museo · 12/10</span><b>¿?</b></figcaption></figure></div>'+
+    '<div class="acmE-msg" id="acmEMsg" aria-live="polite"></div><button type="button" class="acmE-ays" id="acmEAy">💡 Necesito una ayuda</button><div id="acmELec"></div><ul class="acmE-lst" id="acmELst"></ul><div id="acmEFin"></div>';
   pg.appendChild(w);
   var av=document.createElement('div');av.className='acmE-aviso';av.innerHTML='<span>🔍 <b>Mesa de análisis:</b> compará la foto de la tasación con la obra que recibió el museo.</span><button type="button">Ir a la mesa ↓</button>';
   av.querySelector('button').onclick=function(){w.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -2298,12 +2300,14 @@ window.ACM={"dichos": [{"id": "d1", "c": 2, "quien": "Drault · correo del 19 de
     if(st.f.length>=5){fin.innerHTML='<div class="acmE-ok">COPIA CONFIRMADA</div><p style="margin-top:8px">La obra que recibió el museo no es la que Drault fotografió el 8 de septiembre: el cambio fue después de esa visita. Esta prueba ya quedó anotada para confrontar ⚡.</p>';document.getElementById('acmEAy').style.display='none';
       w.querySelector('.acmE-foto+.acmE-foto figcaption b').textContent='COPIA'}
   }
+  function lectura(){document.getElementById('acmELec').innerHTML='<div class="acmE-lectura"><b>🔦 LECTURA BAJO LUZ UV</b><div><span class="o">Foto de tasación: fluorescencia verde lechosa. Barniz de resina natural, que con los años brilla así. Coincide con una obra de 1962.</span><span class="c">Obra recibida: no fluoresce, se ve violeta oscura. Barniz sintético moderno, aplicado hace poco. Una obra de 1962 no puede tener este barniz.</span></div></div>'}
   function punto(svg,cX,cY){var pt=svg.createSVGPoint();pt.x=cX;pt.y=cY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
   function msg(t,c){var m=document.getElementById('acmEMsg');m.textContent=t;m.className='acmE-msg'+(c?' '+c:'')}
-  function marcar(p){
+  function marcar(p,idx){
     var hit=null;DIF.forEach(function(d){if(hit||d.uv)return;var dist=Math.hypot(p.x-(d.ring?cx:d.x),p.y-(d.ring?cy:d.y));if(d.ring?(dist>=d.ring[0]&&dist<=d.ring[1]):dist<=d.r)hit=d});
-    if(!hit&&uv&&st.f.indexOf('barniz')<0)hit=DIF.filter(function(d){return d.uv})[0];
-    if(hit&&st.f.indexOf(hit.k)<0){st.f.push(hit.k);H.son('tick');msg('✓ Bien visto: '+hit.t.toLowerCase()+'.','b');
+    if(!hit&&uv){if(idx===0){msg('Esta brilla verde lechoso: es barniz de resina natural, el que se usaba en 1962. Todo en orden. ¿Y la otra?','b');lectura();return}
+      hit=DIF.filter(function(d){return d.uv})[0];if(st.f.indexOf('barniz')>=0){msg('Esa ya la encontraste.');return}}
+    if(hit&&st.f.indexOf(hit.k)<0){st.f.push(hit.k);H.son('tick');msg(hit.uv?'✓ Confirmado: el barniz de la obra recibida es nuevo.':'✓ Bien visto: '+hit.t.toLowerCase()+'.','b');if(hit.uv)lectura();
       if(st.f.length>=5&&!st.ok){st.ok=true;H.son('ok');H.ev('estrella_resuelta',{mecanica:'original_copia',fallos:st.m});
         try{var pin=document.querySelector('.acm-pin[data-an="p7"]');if(pin&&pin.getAttribute('aria-pressed')!=='true')pin.click()}catch(e){}}}
     else if(hit){msg('Esa ya la encontraste.')}
@@ -2319,7 +2323,7 @@ window.ACM={"dichos": [{"id": "d1", "c": 2, "quien": "Drault · correo del 19 de
       sv.style.width=(r.width*Z)+'px';sv.style.height=(r.height*Z)+'px';sv.style.left=(D/2-fx*r.width*Z)+'px';sv.style.top=(D/2-fy*r.height*Z)+'px'});
   }
   svgs.forEach(function(s){
-    s.addEventListener('click',function(e){marcar(punto(s,e.clientX,e.clientY))});
+    s.addEventListener('click',function(e){marcar(punto(s,e.clientX,e.clientY),svgs.indexOf(s))});
     s.addEventListener('pointermove',function(e){if(lupa)moverLupa(e.clientX,e.clientY)});
     s.addEventListener('pointerdown',function(e){if(lupa)moverLupa(e.clientX,e.clientY)});
     s.addEventListener('pointerleave',function(e){if(lupa&&e.pointerType==='mouse')lupas.forEach(function(l){l.classList.remove('on')})});
@@ -2327,8 +2331,9 @@ window.ACM={"dichos": [{"id": "d1", "c": 2, "quien": "Drault · correo del 19 de
   document.getElementById('acmELu').onclick=function(){lupa=!lupa;this.setAttribute('aria-pressed',lupa);w.classList.toggle('lupa',lupa);if(!lupa)lupas.forEach(function(l){l.classList.remove('on')});else msg('Lupa activa: pasá el dedo o el mouse por las imágenes. Las dos se agrandan en el mismo lugar.');H.son('tick')};
   document.getElementById('acmEUv').onclick=function(){uv=!uv;this.setAttribute('aria-pressed',uv);w.classList.toggle('uv',uv);if(uv)msg('Luz UV encendida. Compará cómo brilla cada obra.');H.son('tick');H.ev('estrella_uv',{})};
   document.getElementById('acmEAy').onclick=function(){var d=DIF.filter(function(x){return st.f.indexOf(x.k)<0})[0];if(!d)return;
-    var z={firma:'Usá la lupa abajo a la derecha, donde firman los pintores.',barniz:'Prendé la luz UV y compará cómo brilla cada obra. Después tocá la obra que no brilla igual.',arco:'Mirá la esquina de arriba a la derecha.',color:'Compará los colores de los anillos del centro.',grietas:'Con la lupa, mirá la esquina de abajo a la izquierda.'};
+    var z={firma:'Usá la lupa abajo a la derecha, donde firman los pintores.',barniz:'Prendé la luz UV y tocá la obra que no brilla verde.',arco:'Mirá la esquina de arriba a la derecha.',color:'Compará los colores de los anillos del centro.',grietas:'Con la lupa, mirá la esquina de abajo a la izquierda.'};
     msg('💡 '+z[d.k]);H.ev('estrella_ayuda',{mecanica:'original_copia'})};
+  if(st.f.indexOf('barniz')>=0)lectura();
   pinta();
 })();
 
