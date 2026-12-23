@@ -1892,5 +1892,406 @@ window.AC2={"id": "b", "pregunta": "¿Quién está detrás de las obras cambiada
 })();
 
 </script>
+<script id="ac-mecanicas-js">
+window.ACM_KEY="acm_b";
+window.ACM={"dichos": [{"id": "d1", "c": 2, "quien": "Drault · correo del 19 de septiembre", "t": "Realizamos una cuarta visita ayer para verificar el inventario final. Todo en orden.", "pg": "email-drault", "k": "Realizamos una cuarta visita ayer para verificar el inventario final"}, {"id": "d2", "c": 2, "quien": "Dr. Pereyra · declaración", "t": "Decidí ajustar la dosis temporariamente. Eso es todo lo que hice: un ajuste de rutina.", "pg": "testimonio-pereyra", "k": "decidí ajustar la dosis temporariamente"}, {"id": "d3", "c": 2, "quien": "Saez · declaración", "t": "No sabía que Nora hubiera contactado a otro perito.", "pg": "testimonio-saez", "k": "No sabía que Nora hubiera contactado a otro perito"}, {"id": "d4", "c": 1, "quien": "Drault · coartada", "t": "Estuve en el congreso de tasadores de Rosario el 27 y 28 de septiembre.", "pg": "sospechosos", "k": "Congreso de tasadores en Rosario"}, {"id": "d5", "c": 2, "quien": "Drault · correo del 24 de septiembre", "t": "El informe está completo y no requiere ninguna revisión externa.", "pg": "email-drault", "k": "no requiere ninguna revisión externa"}, {"id": "d6", "c": 1, "quien": "Valentina · perfil", "t": "No tengo ningún conocimiento técnico en arte. Trabajo en recursos humanos.", "pg": "sospechosos", "k": "Sin conocimiento técnico en arte"}], "pruebas": [{"id": "p1", "c": 2, "fuente": "Apuntes de Nora", "t": "«Desde la cuarta inspección noto diferencias. El barniz de la Mac Entyre tiene otro brillo.»", "pg": "apuntes-nora", "k": "Desde la cuarta inspección noto diferencias"}, {"id": "p2", "c": 3, "fuente": "Nota del cajón de Nora", "t": "«El tasador estuvo solo en el cuarto de la colección casi cuatro horas la última vez.»", "pg": "nota-nora", "k": "El tasador estuvo solo en el cuarto de la colección casi cuatro horas"}, {"id": "p3", "c": 3, "fuente": "Historia clínica · forense", "t": "Digoxina en sangre: 3,8 ng/mL. Corresponde a 0,75–1,0 mg por día, mucho más que lo prescripto.", "pg": "historial-medico", "k": "3.8 ng/mL — rango tóxico"}, {"id": "p4", "c": 3, "fuente": "Declaración de Carmen, la cuidadora", "t": "Después del 29, el doctor dijo que él mismo se iba a encargar del pastillero esa semana.", "pg": "testimonio-carmen", "k": "él mismo se encargaría del pastillero"}, {"id": "p5", "c": 2, "fuente": "Declaración de Claudia Brest", "t": "Nora le había dicho a su abogado que quería «una segunda mirada» sobre las obras.", "pg": "testimonio-brest", "k": "una segunda mirada"}, {"id": "p6", "c": 3, "fuente": "Correo de Saez · 24 sep, 18:42", "t": "«Si surge una revisión técnica externa… el museo podría suspender el proceso. Hablé hoy con H.»", "pg": "carta-saez", "k": "si surge una revisión técnica externa"}, {"id": "p7", "c": 1, "fuente": "Informe del museo", "t": "La Mac Entyre recibida no coincide con la foto de tasación del 8 de septiembre: otro barniz, firma irregular.", "pg": "informe-museo", "k": "no coincide con la fotografía de tasación del 8 de septiembre"}, {"id": "p8", "c": 3, "fuente": "Registro de llamadas de Drault", "t": "28 sep, 22:05: llamada con el Dr. Pereyra desde una antena de Rosario.", "pg": "registro-llamadas", "k": "22:05Dr. O. Pereyra"}], "contras": [{"id": "drault_visita", "titulo": "Drault dice que en la cuarta visita estaba «todo en orden», pero desde esa visita las obras ya no son las mismas.", "pares": [["d1", "p1"], ["d1", "p2"], ["d1", "p7"]], "expl": "Drault presenta la cuarta visita como un simple control. Pero Nora nota diferencias justo desde esa inspección, en la que él estuvo casi cuatro horas solo con la colección. Y lo que llegó al museo no coincide con sus propias fotos."}, {"id": "pereyra_dosis", "titulo": "Pereyra habla de un ajuste de rutina, pero Nora recibía una dosis tres veces mayor y él controlaba el pastillero.", "pares": [["d2", "p3"], ["d2", "p4"]], "expl": "Pereyra dice que solo subió la dosis a 0,375 mg. El forense encontró un nivel que corresponde a 0,75–1,0 mg diarios, y desde el 29 nadie más que él tocó el pastillero."}, {"id": "saez_perito", "titulo": "Saez dice que no sabía nada de otro perito, pero Nora se lo había comentado y él se lo avisó a Drault.", "pares": [["d3", "p5"], ["d3", "p6"]], "expl": "Nora le contó a su abogado que quería una segunda mirada sobre las obras. Ese mismo 24 de septiembre Saez escribe que una revisión externa podría frenar todo y que ya habló con «H.»."}], "mostrar": [{"id": "coartada", "c": 1, "boton": "¿Dónde estabas a fines de septiembre?", "q": "¿Dónde estabas a fines de septiembre?"}, {"id": "nora", "c": 1, "boton": "¿Cómo era tu relación con Nora?", "q": "¿Cómo era tu relación con Nora?"}, {"id": "visitas", "c": 2, "boton": "Mostrar: el registro de visitas", "q": "Le mostrás el registro de visitas al domicilio."}, {"id": "brest", "c": 2, "boton": "Mostrar: la declaración de Claudia Brest", "q": "Le mostrás la declaración de la perita Claudia Brest."}, {"id": "llamadas", "c": 3, "boton": "Mostrar: el registro de llamadas de Drault", "q": "Le mostrás el registro de llamadas de Drault."}, {"id": "medico", "c": 3, "boton": "Mostrar: la historia clínica", "q": "Le mostrás la historia clínica con el nivel de digoxina."}, {"id": "nota", "c": 3, "boton": "Mostrar: la nota del cajón de Nora", "q": "Le mostrás la nota que Nora guardó bajo llave."}], "interrog": {"Hernán Drault": {"coartada": "En Rosario, en el congreso de tasadores. Hay cien personas que me vieron.", "nora": "Una clienta exigente y encantadora. Le tenía mucho respeto a su ojo.", "visitas": "Cuatro visitas para veintitrés obras es lo mínimo. La cuarta fue larga porque el inventario final siempre lo es.", "brest": "¿Una perita? Nadie me dijo nada. Y si lo hubieran dicho, bienvenida: mi informe resiste cualquier revisión.", "llamadas": "Llamé a Nora para saber cómo estaba. ¿Y a Pereyra? Es… un conocido. Hablamos de otra cosa.", "medico": "Yo de medicina no sé nada. Pregúntenle al médico, no a mí.", "nota": "«Solo casi cuatro horas»… Ella misma me dejó trabajar tranquilo. No voy a pedir perdón por ser minucioso."}, "Valentina Acevedo": {"coartada": "En Mendoza con mi pareja, del 25 al 30. Tengo el hotel y las fotos.", "nora": "Me crió más que mi mamá. Lo de la donación me partió, no lo voy a negar.", "visitas": "El 10 fui a almorzar con ella. No entré al cuarto de los cuadros, ¿para qué?", "brest": "¿Nora sospechaba de las obras? Nunca me lo dijo. Conmigo hablaba de cualquier cosa menos de eso.", "llamadas": "¿El tasador llamaba al médico de mi tía? Eso sí que es raro.", "medico": "¿Tres veces la dosis? Ella era muy ordenada con las pastillas. Carmen se las preparaba.", "nota": "«H.»… Hernán. El tasador. Siempre me pareció demasiado amable."}, "Marcos Leal": {"coartada": "Del 14 al 19 en San Pablo, por trabajo. Pasajes, hotel, todo verificable.", "nora": "Quince años de trabajo juntos. Perdí la comisión, sí, pero la seguía queriendo.", "visitas": "El 20 fui a verla, con la cuidadora delante. Treinta y cinco minutos, nada más.", "brest": "Me había dicho que canceló al tasador del seguro. Ahora entiendo: estaba buscando a alguien de afuera.", "llamadas": "Drault y Pereyra… No sabía que se conocían. Eso no me gusta nada.", "medico": "Nora era estricta con su remedio. Alguien tuvo que cambiarle la dosis a propósito.", "nota": "Yo conozco esas obras de memoria. Si Nora dice que cambiaron, cambiaron."}, "Inés Varela": {"coartada": "En el taller del museo toda esa semana. Mis compañeros lo confirman.", "nora": "La vi una sola vez, el 12. Muy lúcida. Sabía exactamente lo que tenía.", "visitas": "Fui solo a la tercera visita, el 12, y con Drault al lado todo el tiempo. Las obras estaban bien ese día.", "brest": "Claudia es seria. Si Nora la llamó, era porque había visto algo de verdad.", "llamadas": "Yo no tengo nada que ver con esas llamadas.", "medico": "Eso ya no es mi área. Yo miro barnices, no análisis de sangre.", "nota": "La cuarta visita la hizo él solo. Yo no estaba. Si cambiaron las obras, fue ahí."}, "Dr. Osvaldo Pereyra": {"coartada": "En el consultorio, como todos los días. Tengo la agenda.", "nora": "Veinte años de paciente. Una mujer extraordinaria.", "visitas": "El 29 fui porque me preocupaba cómo la había escuchado por teléfono. Es mi trabajo.", "brest": "No sé quién es esa señora. Yo soy médico, no me meto con cuadros.", "llamadas": "Drault me llamó para… una consulta personal. Nada que ver con Nora. Bueno… preguntó por su salud, nada más.", "medico": "Yo receté 0,375. Si tomó más, alguien… Bueno, el pastillero lo preparé yo esa semana. Pero lo hice bien.", "nota": "No sé de qué tasador habla. Yo fui a verla como médico."}, "Guillermo Saez": {"coartada": "En Córdoba del 20 al 25, con un cliente. Lo pueden llamar.", "nora": "Mi clienta durante años. La ayudé a cumplir su deseo de donar.", "visitas": "Fui el 15 a la firma del contrato. Nada más.", "brest": "Nora habló de «una segunda mirada», sí. Pensé que era un comentario al pasar.", "llamadas": "Con Drault hablamos de plazos. Es normal que el abogado y el tasador se coordinen.", "medico": "Eso no tiene nada que ver con un contrato. No voy a opinar.", "nota": "«G. me dijo que exagero»… Le dije que el barniz cambia con la luz. No soy perito."}}, "pistas": {"1": ["La hoja suelta con la grilla de 5×5 que estaba dentro del inventario sirve para leer los códigos de las obras.", "Cada par de números es fila y columna de la grilla: 33 es fila 3, columna 3, o sea M. Abajo tenés una herramienta para probar.", "El museo habla del barniz de la Mac Entyre. Traducí el código de «Sin título» (Mac Entyre, 1962): 12·11·43·34·24·55."], "2": ["Nora dejó la clave en sus apuntes, junto a una frase sobre el espejo.", "«Todo al revés, como en el espejo»: el abecedario dado vuelta. A↔Z, B↔Y, C↔X…", "Pasá XLKRZ letra por letra con el abecedario invertido: X→C, L→O, K→P… Es una palabra de 5 letras."], "3": ["Mirá quién estuvo a solas con las obras y desde cuándo Nora empezó a notar diferencias.", "Seguí la cadena del 22 al 29 de septiembre: Nora pide una pericia, el abogado se entera, Drault llama a Nora y después al médico.", "Drault cambió las obras por copias en la cuarta visita. Lo que lo empujó a actuar contra Nora fue enterarse de la pericia independiente."]}, "tablero": ["Hernán Drault", "Valentina Acevedo", "Marcos Leal", "Inés Varela", "Dr. Osvaldo Pereyra", "Guillermo Saez"], "mensajes": [{"id": "mendez", "c": 1, "min": 8, "tras": 0, "de": "Clara Mendez (directora del museo)", "t": "Me acordé de algo. Cuando le pregunté a Drault si convenía pedir una revisión técnica extra antes de recibir las obras, se puso tenso. Me dijo que su informe alcanzaba y que «cuanto antes estén en el museo, mejor para las obras».", "tipo": "llamada"}, {"id": "brest", "c": 2, "min": 0, "tras": 90, "de": "Claudia Brest (perita)", "t": "Volví a leer el mensaje con el que Nora canceló, el 1 de octubre a las 7:02. Tenía letras cambiadas y palabras sueltas: ella nunca escribía así. Y algo más: el 25 me llamó el abogado de Nora para preguntarme si yo era «la perita». Yo nunca le había dado mi nombre a nadie.", "tipo": "mensaje"}, {"id": "fiscalia", "c": 3, "min": 0, "tras": 120, "de": "Fiscalía de turno", "t": "Le adelanto lo del laboratorio. El pastillero de Nora tenía tres o cuatro comprimidos de digoxina por toma en la semana del 29. En la tapa hay huellas de una sola persona, y no son de la cuidadora.", "tipo": "llamada"}], "reconstruir": ["Nora firma el contrato de donación con el museo.", "Drault se queda casi cuatro horas solo con la colección y cambia tres obras por copias.", "Nora nota diferencias en el barniz y llama a Claudia Brest para pedir una pericia.", "Saez le avisa a Drault que podría haber una revisión externa.", "Drault llama al Dr. Pereyra, que aparece sin aviso y se queda con el pastillero.", "Nora cancela la pericia porque se siente mal y muere el 3 de octubre."]};
+/* Mecánicas de investigación (dic 2026): contradicciones, interrogatorio, pistas en 3 niveles,
+   tablero de sospechosos, evidencia interactiva, mensajes durante la partida y reconstrucción final. */
+(function(){
+  var KP=window.ACM_KEY||'acm_x';
+  var $=function(id){return document.getElementById(id)};
+  var lsg=function(k,d){try{var v=localStorage.getItem(KP+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+  var lss=function(k,v){try{localStorage.setItem(KP+k,JSON.stringify(v))}catch(e){}};
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+  var caso=(document.title.split('—').pop()||document.title).trim();
+  var ev=function(n,p){try{if(typeof gtag==='function'){p=p||{};p.caso=caso;gtag('event',n,p)}}catch(e){}};
+  var son=function(k){try{if(typeof sfx==='function')sfx(k)}catch(e){}};
+  window.ACMH={lsg:lsg,lss:lss,esc:esc,ev:ev,son:son};
+  var nivel=function(){try{return 1+(unlocked[1]?1:0)+(unlocked[2]?1:0)}catch(e){return 1}};
+  var resuelto=function(){var v1=$('v1');return !!(v1&&v1.disabled)};
+
+  /* ── Estilos ── */
+  var css=''+
+  '.acm-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:350;display:none;align-items:center;justify-content:center;padding:10px}'+
+  '.acm-ov.on{display:flex}'+
+  '.acm-box{background:var(--bg2);border:1px solid var(--border2);width:min(720px,100%);max-height:88vh;overflow-y:auto;padding:18px;position:relative}'+
+  '.acm-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}'+
+  '.acm-h span{font-family:var(--font-display);color:var(--amber);letter-spacing:.12em;font-size:1rem}'+
+  '.acm-x{background:none;border:none;color:var(--text-dim);font-size:1.2rem;cursor:pointer}'+
+  '.acm-sub{font-size:.82rem;color:var(--text-mid);line-height:1.6;margin-bottom:12px}'+
+  '.acm-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}'+
+  '@media(max-width:600px){.acm-cols{grid-template-columns:1fr}}'+
+  '.acm-col h5{font-size:.7rem;letter-spacing:.18em;color:var(--text-dim);margin:0 0 6px;font-weight:normal}'+
+  '.acm-opt{display:block;width:100%;text-align:left;background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:inherit;font-size:.8rem;line-height:1.5;padding:8px 10px;margin-bottom:6px;cursor:pointer}'+
+  '.acm-opt small{display:block;color:var(--text-dim);font-size:.7rem;letter-spacing:.06em}'+
+  '.acm-opt[aria-pressed="true"]{border-color:var(--amber);background:var(--amber-muted)}'+
+  '.acm-opt.ok{border-color:var(--green-dim);opacity:.55}'+
+  '.acm-go{display:block;width:100%;margin-top:10px;background:var(--amber);border:1px solid var(--amber);color:#111;font-family:var(--font-display);letter-spacing:.12em;padding:11px;cursor:pointer;font-size:.9rem}'+
+  '.acm-go:disabled{opacity:.4;cursor:default}'+
+  '.acm-res{margin-top:12px;font-size:.85rem;line-height:1.6;min-height:1em}'+
+  '.acm-stamp{display:inline-block;border:3px solid var(--red,#c33);color:var(--red,#e55);font-family:var(--font-display);letter-spacing:.15em;padding:6px 12px;transform:rotate(-4deg);margin:4px 0 8px;animation:acmS .35s ease-out}'+
+  '@keyframes acmS{from{transform:rotate(-4deg) scale(2.2);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}'+
+  '.acm-found{margin-top:14px;border-top:1px solid var(--border2);padding-top:10px;font-size:.78rem;color:var(--text-mid);line-height:1.6}'+
+  '.acm-found li{margin-bottom:4px}'+
+  '.acm-cnt{display:inline-block;min-width:1.6em;margin-left:4px;padding:0 4px;border:1px solid currentColor;font-size:.75em}'+
+  '.acm-int{display:block;width:100%;margin-top:10px;background:var(--bg3);border:1px solid var(--amber-dim);color:var(--amber);font-family:var(--font-display);letter-spacing:.12em;font-size:.78rem;padding:9px;cursor:pointer}'+
+  '.acm-int:hover{background:var(--amber-muted)}'+
+  '.acm-log{border:1px solid var(--border2);background:var(--bg3);padding:10px;min-height:90px;max-height:38vh;overflow-y:auto;margin-bottom:10px;font-size:.83rem;line-height:1.6}'+
+  '.acm-log p{margin:0 0 8px}.acm-log .q{color:var(--text-dim);font-size:.75rem;letter-spacing:.05em}.acm-log .a{color:var(--text)}'+
+  '.acm-chips{display:flex;flex-wrap:wrap;gap:6px}'+
+  '.acm-chip{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:inherit;font-size:.76rem;padding:7px 10px;cursor:pointer}'+
+  '.acm-chip:hover{border-color:var(--amber);color:var(--amber)}.acm-chip.used{opacity:.55}'+
+  '.acm-lvl{border-left:2px solid var(--amber-dim);padding:6px 10px;margin:8px 0;font-size:.85rem;line-height:1.6}'+
+  '.acm-lvl b{display:block;font-size:.68rem;letter-spacing:.16em;color:var(--amber);font-weight:normal;margin-bottom:2px}'+
+  '.acm-more{background:none;border:1px solid var(--amber-dim);color:var(--amber);font-family:inherit;font-size:.76rem;padding:7px 10px;cursor:pointer;margin-top:4px}'+
+  '.acm-tab{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--border2);background:var(--bg3);overflow-x:auto;align-items:stretch}'+
+  '.acm-tab>span{font-size:.65rem;letter-spacing:.15em;color:var(--text-dim);writing-mode:vertical-rl;transform:rotate(180deg)}'+
+  '.acm-fi{flex:1 0 110px;max-width:170px;background:var(--bg2);border:1px solid var(--border2);padding:6px 8px;cursor:pointer;text-align:left;color:var(--text);font-family:inherit;font-size:.78rem;position:relative}'+
+  '.acm-fi small{display:block;color:var(--text-dim);font-size:.66rem;line-height:1.3;margin-top:2px}'+
+  '.acm-fi.tach{opacity:.55}.acm-fi.tach strong{text-decoration:line-through;text-decoration-color:var(--red,#c33);text-decoration-thickness:2px}'+
+  '.acm-why{display:none;gap:6px;padding:8px 10px;background:var(--bg3);border-bottom:1px solid var(--border2)}.acm-why.on{display:flex}'+
+  '.acm-why input{flex:1;background:var(--bg2);border:1px solid var(--border2);color:var(--text);font-family:inherit;font-size:.8rem;padding:7px}'+
+  '.acm-why button{background:var(--amber-muted);border:1px solid var(--amber-dim);color:var(--amber);font-family:inherit;font-size:.78rem;padding:7px 10px;cursor:pointer}'+
+  '.acm-pill{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:4px 0 10px}'+
+  '.acm-pill button{background:var(--bg3);border:1px solid var(--border2);color:var(--text-mid);font-family:inherit;font-size:.7rem;letter-spacing:.08em;padding:8px 0 6px;cursor:pointer}'+
+  '.acm-pill button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}'+
+  '.acm-pilld{border:1px solid var(--border2);background:var(--bg3);padding:10px;font-size:.82rem;line-height:1.6;display:flex;gap:12px;align-items:center;min-height:60px}'+
+  '.acm-pilld svg{flex:0 0 70px}'+
+  '.acm-ring{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px;animation:acmIn .25s ease}.acm-ring.fuera{opacity:0;transition:opacity .25s}'+
+  '.acm-tel{width:min(340px,92vw);background:var(--bg2,#0d1410);border:1px solid var(--amber,#f5a623);border-radius:22px;padding:26px 22px 20px;text-align:center;box-shadow:0 0 0 6px rgba(245,166,35,.08),0 20px 60px rgba(0,0,0,.7);animation:acmVib .5s linear 0s 6}'+
+  '.acm-tel.abierto{animation:none;text-align:left}.acm-tel-k{font-size:.68rem;letter-spacing:.2em;color:var(--amber,#f5a623);text-align:center}.acm-tel-ic{font-size:2.6rem;margin:12px 0 6px;text-align:center;animation:acmPul 1s ease-in-out infinite}.acm-tel.abierto .acm-tel-ic{animation:none;font-size:1.6rem}'+
+  '.acm-tel-de{font-size:1rem;color:var(--text,#cde);text-align:center;margin-bottom:14px}.acm-tel-t{font-size:.86rem;line-height:1.6;color:var(--text,#cde);border-top:1px dashed var(--border2,#345);padding-top:12px;margin-bottom:12px}.acm-tel-t small{display:block;font-size:.62rem;letter-spacing:.14em;color:var(--text-dim,#789);margin-bottom:4px}'+
+  '.acm-tel-b{display:flex;gap:10px;justify-content:center}.acm-tel-b button{flex:1;font-family:var(--font-mono,monospace);font-size:.8rem;padding:11px;cursor:pointer;border-radius:30px;border:1px solid var(--border2,#345);background:transparent;color:var(--text-mid,#9ab)}.acm-tel-b .si{background:var(--green-muted,rgba(61,255,122,.12));border-color:var(--green,#3dff7a);color:var(--green,#3dff7a)}'+
+  '@keyframes acmVib{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-1deg)}40%{transform:translateX(4px) rotate(1deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}@keyframes acmPul{50%{transform:scale(1.15)}}'+
+  '@media(prefers-reduced-motion:reduce){.acm-tel,.acm-tel-ic{animation:none}}'+'.acm-msgs{position:fixed;right:14px;bottom:70px;z-index:320;width:min(360px,calc(100vw - 28px))}'+
+  '.acm-msg{background:var(--bg2);border:1px solid var(--amber-dim);box-shadow:0 8px 30px rgba(0,0,0,.6);padding:12px 14px;margin-top:8px;font-size:.83rem;line-height:1.55;animation:acmIn .35s ease-out}'+
+  '.acm-msg b{display:block;color:var(--amber);font-weight:normal;font-size:.72rem;letter-spacing:.12em;margin-bottom:4px}'+
+  '.acm-msg button{margin-top:8px;background:none;border:1px solid var(--border2);color:var(--text-mid);font-family:inherit;font-size:.72rem;padding:5px 9px;cursor:pointer}'+
+  '@keyframes acmIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}'+
+  '.acm-rec{border:1px solid var(--amber-dim);background:var(--bg3);padding:14px;margin-top:16px}'+
+  '.acm-rec h4{font-family:var(--font-display);color:var(--amber);font-size:.95rem;letter-spacing:.08em;margin:0 0 4px;font-weight:normal}'+
+  '.acm-rec ol{list-style:none;padding:0;margin:10px 0;counter-reset:r}'+
+  '.acm-rec li{counter-increment:r;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border2);padding:8px;margin-bottom:6px;font-size:.82rem;line-height:1.45}'+
+  '.acm-rec li:before{content:counter(r);font-family:var(--font-display);color:var(--amber);min-width:1.4em;text-align:center}'+
+  '.acm-rec li span{flex:1}.acm-rec li.ok{border-color:var(--green-dim)}'+
+  '.acm-rec li button{background:var(--bg3);border:1px solid var(--border2);color:var(--text);width:34px;height:30px;cursor:pointer;font-size:.9rem}'+
+  '.acm-rec li[draggable]{cursor:grab}'+'.acm-pin{display:inline-block;margin:2px 0 2px 8px;padding:1px 7px;border:1px solid #f5b400;border-radius:3px;background:#17120a;color:#f5b400;font-family:var(--font-mono,monospace);font-size:.7rem;font-weight:bold;box-shadow:0 1px 3px rgba(0,0,0,.35);letter-spacing:.04em;line-height:1.6;cursor:pointer;vertical-align:middle;white-space:nowrap;font-style:normal;text-decoration:none;text-transform:none}.acm-pin[aria-pressed=true]{background:#f5b400;color:#17120a;border-color:#f5b400}.acm-pin:hover{filter:brightness(1.15)}.acm-vacio{font-size:.78rem;line-height:1.55;color:var(--text-dim,#789);border:1px dashed var(--border2,#345);padding:10px;margin-bottom:8px}'+'@media(max-width:680px){.acm-tl{display:none}}html.acm-compact .acm-tl{display:none}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+  var D=window.ACM||{};
+  var modal=function(id,titulo){
+    var o=document.createElement('div');o.className='acm-ov';o.id=id;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+    o.innerHTML='<div class="acm-box"><div class="acm-h"><span>'+titulo+'</span><button class="acm-x" aria-label="Cerrar">✕</button></div><div class="acm-body"></div></div>';
+    document.body.appendChild(o);
+    o.querySelector('.acm-x').onclick=function(){o.classList.remove('on')};
+    o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('on')});
+    return o;
+  };
+  var topBtn=function(html,fn){
+    var ref=document.querySelector('.t-right button[onclick="openHints()"]')||document.querySelector('.t-right button[onclick="openHintMenu()"]');if(!ref)return null;
+    var b=document.createElement('button');b.className='tbtn amber';b.type='button';b.innerHTML=html;b.onclick=fn;
+    ref.parentNode.insertBefore(b,ref);return b;
+  };
+
+  /* ═══ 1. CONTRADICCIONES ═══ */
+  if(D.dichos&&D.pruebas&&D.contras){
+    var hall=lsg('_contra',[]);
+    var oc=modal('acmContra','⚡ MARCAR UNA CONTRADICCIÓN');
+    var selD=null,selP=null;
+    var btnC=topBtn('⚡<span class="acm-tl"> CONTRADICCIÓN</span><span class="acm-cnt" id="acmCnt"></span>',function(){pintarC();oc.classList.add('on');ev('contradiccion_abrir')});
+    if(btnC){var alto=function(){return [].slice.call(btnC.parentNode.querySelectorAll('button')).some(function(x){return x.offsetParent&&x.getBoundingClientRect().height>30})};
+      var fit=function(){var h=document.documentElement;h.classList.remove('acm-compact');if(alto())h.classList.add('acm-compact')};
+      fit();window.addEventListener('resize',fit);setInterval(function(){if(!document.documentElement.classList.contains('acm-compact')&&alto())document.documentElement.classList.add('acm-compact')},1500)}
+    var an=lsg('_an',[]),auto={};
+    var sinEsp=function(t){return String(t).replace(/\s+/g,'')};
+    var anotBtn=function(b){var on=an.indexOf(b.dataset.an)>=0;b.setAttribute('aria-pressed',on);b.textContent=on?'📌 Anotado':'📌 Anotar';b.title=on?'Tocá para sacarlo de tu lista':'Anotar para confrontar después'};
+    D.dichos.concat(D.pruebas).forEach(function(x){
+      var p=x.pg&&$('page-'+x.pg);if(!p||!x.k){auto[x.id]=1;return}
+      var k=sinEsp(x.k),best=null;
+      [].slice.call(p.querySelectorAll('*')).forEach(function(el){if(/^(SCRIPT|STYLE|SVG|BUTTON|INPUT|TEXTAREA|CANVAS)$/i.test(el.tagName)||el.closest('svg,.acm-pin,#acmEst'))return;var t=sinEsp(el.textContent);if(t.indexOf(k)>=0&&(!best||t.length<=sinEsp(best.textContent).length))best=el});
+      if(!best){auto[x.id]=1;return}
+      if(best.tagName==='TR'&&best.lastElementChild)best=best.lastElementChild;
+      best.classList.add('acm-anel');var b=document.createElement('button');b.type='button';b.className='acm-pin';b.dataset.an=x.id;anotBtn(b);best.appendChild(b);
+    });
+    window.ACM_AUTO=Object.keys(auto);
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.acm-pin');if(!b)return;e.preventDefault();e.stopPropagation();var id=b.dataset.an,i=an.indexOf(id);
+      if(i<0){an.push(id);son('tick');ev('anotar',{item:id})}else an.splice(i,1);lss('_an',an);
+      [].slice.call(document.querySelectorAll('.acm-pin[data-an="'+id+'"]')).forEach(anotBtn)},true);
+    var vale=function(x,n){return auto[x.id]?x.c<=n:an.indexOf(x.id)>=0};
+    var cnt=function(){var c=$('acmCnt');if(c)c.textContent=hall.length+'/'+D.contras.length};
+    var grupoDe=function(d,p){for(var i=0;i<D.contras.length;i++){var g=D.contras[i];if(g.pares.some(function(x){return x[0]===d&&x[1]===p}))return g}return null};
+    var pintarC=function(){
+      var n=nivel();
+      var ds=D.dichos.filter(function(x){return vale(x,n)}),ps=D.pruebas.filter(function(x){return vale(x,n)});
+      var b=oc.querySelector('.acm-body');
+      var vac='<div class="acm-vacio">Todavía no anotaste nada acá. Mientras leés los documentos, tocá <b>📌 Anotar</b> al lado de lo que te parezca sospechoso.</div>';
+      b.innerHTML='<div class="acm-sub">Acá aparece lo que anotaste con 📌 mientras leías. Elegí algo que dijo alguien y una prueba que lo desmienta.</div>'+
+        '<div class="acm-cols"><div class="acm-col"><h5>LO QUE ALGUIEN DIJO</h5>'+(ds.length?'':vac)+ds.map(function(x){return '<button class="acm-opt" data-d="'+x.id+'" aria-pressed="'+(selD===x.id)+'"><small>'+esc(x.quien)+'</small>“'+esc(x.t)+'”</button>'}).join('')+'</div>'+
+        '<div class="acm-col"><h5>LO QUE MUESTRA LA EVIDENCIA</h5>'+(ps.length?'':vac)+ps.map(function(x){return '<button class="acm-opt" data-p="'+x.id+'" aria-pressed="'+(selP===x.id)+'"><small>'+esc(x.fuente)+'</small>'+esc(x.t)+'</button>'}).join('')+'</div></div>'+
+        '<button class="acm-go" id="acmCGo" '+(selD&&selP?'':'disabled')+'>CONFRONTAR</button><div class="acm-res" id="acmCRes" aria-live="polite"></div>'+
+        '<div class="acm-found"><b style="color:var(--amber);font-weight:normal;letter-spacing:.12em;font-size:.72rem">CONTRADICCIONES ENCONTRADAS · '+hall.length+' DE '+D.contras.length+'</b>'+
+        (hall.length?'<ul style="margin:6px 0 0;padding-left:18px">'+hall.map(function(id){var g=D.contras.filter(function(x){return x.id===id})[0];return g?'<li>'+esc(g.titulo)+'</li>':''}).join('')+'</ul>':'<div style="margin-top:4px">Todavía ninguna.'+(n<3?' Algunas aparecen recién con las carpetas siguientes.':'')+'</div>')+'</div>';
+    };
+    oc.addEventListener('click',function(e){
+      var t=e.target.closest('[data-d],[data-p],#acmCGo');if(!t)return;
+      if(t.dataset.d){selD=t.dataset.d;pintarC();son('tick');return}
+      if(t.dataset.p){selP=t.dataset.p;pintarC();son('tick');return}
+      var g=grupoDe(selD,selP),r;
+      if(g&&hall.indexOf(g.id)<0){hall.push(g.id);lss('_contra',hall);cnt();son('stamp');ev('contradiccion_encontrada',{contradiccion:g.id});
+        selD=selP=null;pintarC();r=$('acmCRes');r.innerHTML='<div class="acm-stamp">CONTRADICCIÓN DETECTADA</div><div>'+esc(g.expl)+'</div>';}
+      else if(g){selD=selP=null;pintarC();$('acmCRes').innerHTML='<div style="color:var(--text-mid)">Esa contradicción ya la tenías anotada.</div>'}
+      else{son('err');ev('contradiccion_fallida');$('acmCRes').innerHTML='<div style="color:var(--red,#e55)">✗ Esas dos cosas no se contradicen. Puede que las dos sean ciertas.</div>'}
+    });
+    cnt();
+  }
+
+  /* ═══ 2. INTERROGATORIO ═══ */
+  if(D.interrog){
+    var oi=modal('acmInt','🎙 INTERROGATORIO');var actual=null;
+    var log={};
+    var pintarI=function(){
+      var s=D.interrog[actual];if(!s)return;var n=nivel();
+      var ps=D.mostrar.filter(function(x){return x.c<=n});
+      var b=oi.querySelector('.acm-body');
+      var l=log[actual]||[];
+      b.innerHTML='<div class="acm-sub">Estás frente a <b style="color:var(--text)">'+esc(actual)+'</b>. Elegí qué le mostrás o qué le preguntás. Fijate cómo reacciona.</div>'+
+        '<div class="acm-log" id="acmLog">'+(l.length?l.map(function(x){return '<p class="q">▸ '+esc(x[0])+'</p><p class="a">“'+esc(x[1])+'”</p>'}).join(''):'<p class="q">Sin preguntas todavía.</p>')+'</div>'+
+        '<div class="acm-chips">'+ps.map(function(x){var u=l.some(function(y){return y[0]===x.q});return '<button class="acm-chip'+(u?' used':'')+'" data-k="'+x.id+'">'+esc(x.boton)+'</button>'}).join('')+'</div>'+
+        (n<3?'<div class="acm-sub" style="margin:10px 0 0;font-size:.74rem">Vas a tener más evidencia para mostrar cuando abras las carpetas siguientes.</div>':'');
+      var lg=$('acmLog');if(lg)lg.scrollTop=lg.scrollHeight;
+    };
+    oi.addEventListener('click',function(e){
+      var t=e.target.closest('[data-k]');if(!t)return;
+      var k=t.dataset.k,p=D.mostrar.filter(function(x){return x.id===k})[0],r=(D.interrog[actual]||{})[k];
+      if(!p||!r)return;
+      log[actual]=log[actual]||[];log[actual].push([p.q,r]);son('msg');ev('interrogatorio',{sospechoso:actual,evidencia:k});pintarI();
+    });
+    var abrirI=function(nombre){actual=nombre;pintarI();oi.classList.add('on')};
+    [].slice.call(document.querySelectorAll('.sosp-card')).forEach(function(c){
+      var nm=c.querySelector('.sosp-name')||c.querySelector('.sosp-nombre');if(!nm)return;var nombre=nm.textContent.trim();if(!D.interrog[nombre])return;
+      var b=document.createElement('button');b.type='button';b.className='acm-int';b.textContent='🎙 INTERROGAR';b.onclick=function(){abrirI(nombre)};
+      (c.querySelector('.sosp-info')||c).appendChild(b);
+    });
+  }
+
+  /* ═══ 3. PISTAS EN TRES NIVELES ═══ */
+  if(D.pistas&&typeof requestHint==='function'){
+    var niv=lsg('_hn',{});
+    try{var extra=0;Object.keys(niv).forEach(function(k){extra+=Math.max(0,(niv[k]||1)-1)});if(typeof hintsN!=='undefined')setTimeout(function(){try{hintsN+=extra}catch(e){}},0)}catch(e){}
+    var pintarH=function(n){
+      var c=$('hintContent')||$('hintModalText');if(!c)return;var L=D.pistas[n]||[];var v=Math.max(1,niv[n]||1);
+      var nom=['EMPUJÓN','DIRECCIÓN','CASI LA RESPUESTA'];
+      c.innerHTML=L.slice(0,v).map(function(t,i){return '<div class="acm-lvl"><b>NIVEL '+(i+1)+' · '+nom[i]+'</b>'+esc(t)+'</div>'}).join('')+
+        (v<L.length?'<button class="acm-more" data-n="'+n+'">Necesito más ayuda (nivel '+(v+1)+')</button>':'');
+    };
+    var _rq=requestHint;
+    requestHint=function(n){var r=_rq.apply(this,arguments);try{if(typeof hintsUsed==='object'&&!hintsUsed[n])return r}catch(x){}if(!niv[n]){niv[n]=1;lss('_hn',niv)}pintarH(n);return r};
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.acm-more');if(!b)return;var n=+b.dataset.n;niv[n]=(niv[n]||1)+1;lss('_hn',niv);try{hintsN++}catch(x){}ev('pista_nivel',{pista:n,nivel:niv[n]});son('tick');pintarH(n)});
+  }
+
+  /* ═══ 4. TABLERO DE SOSPECHOSOS (en la Pizarra) ═══ */
+  if(D.tablero){
+    var tools=document.querySelector('.piz-tools');
+    if(tools){
+      var tab=lsg('_tab',{});var edit=null;
+      var w=document.createElement('div');w.className='acm-tab';w.id='acmTab';
+      var why=document.createElement('div');why.className='acm-why';why.innerHTML='<input id="acmWhy" maxlength="90" placeholder="¿Por qué la descartás? (opcional)"><button type="button" id="acmWhyOk">Tachar</button><button type="button" id="acmWhyNo">Cancelar</button>';
+      tools.parentNode.insertBefore(w,tools.nextSibling);w.parentNode.insertBefore(why,w.nextSibling);
+      var pintarT=function(){
+        w.innerHTML='<span>SOSPECHOSOS</span>'+D.tablero.map(function(nm){var t=tab[nm];return '<button type="button" class="acm-fi'+(t?' tach':'')+'" data-s="'+esc(nm)+'" aria-pressed="'+(!!t)+'"><strong>'+esc(nm)+'</strong><small>'+(t?esc(t.r||'Descartada'):'Tocá para tachar')+'</small></button>'}).join('');
+      };
+      w.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;var nm=b.dataset.s;
+        if(tab[nm]){delete tab[nm];lss('_tab',tab);pintarT();son('tick');return}
+        edit=nm;why.classList.add('on');var i=$('acmWhy');i.value='';i.placeholder='¿Por qué descartás a '+nm+'? (opcional)';i.focus()});
+      var ok=function(){if(!edit)return;tab[edit]={r:$('acmWhy').value.trim()};lss('_tab',tab);ev('sospechoso_tachado',{sospechoso:edit});edit=null;why.classList.remove('on');pintarT();son('stamp')};
+      $('acmWhyOk').onclick=ok;$('acmWhy').addEventListener('keydown',function(e){if(e.key==='Enter')ok()});
+      $('acmWhyNo').onclick=function(){edit=null;why.classList.remove('on')};
+      pintarT();
+    }
+  }
+
+  /* ═══ 5. EVIDENCIA QUE REACCIONA ═══ */
+  if(D.pastillero){
+    var pm=$('page-medicacion');var body=pm&&pm.querySelector('.inf-body');
+    if(body){
+      var dias=['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
+      var box=document.createElement('div');
+      box.innerHTML='<div style="font-size:.7rem;letter-spacing:.16em;color:var(--text-dim);margin-bottom:6px">PASTILLERO · TOCÁ CADA COMPARTIMENTO</div><div class="acm-pill">'+dias.map(function(d,i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+d+'</button>'}).join('')+'</div><div class="acm-pilld" id="acmPillD"><span style="color:var(--text-dim)">Elegí un día para ver qué había adentro.</span></div><hr class="inf-sep">';
+      body.insertBefore(box,body.firstChild);
+      var pillSvg=function(raro){return raro?'<svg viewBox="0 0 70 40" width="70" height="40"><rect x="4" y="10" width="28" height="14" rx="7" fill="#e9c46a" stroke="#8a6d1f"/><rect x="38" y="14" width="28" height="14" rx="7" fill="#e9c46a" stroke="#8a6d1f"/><text x="18" y="20" font-size="6" text-anchor="middle" fill="#6b5212">V120</text></svg>':'<svg viewBox="0 0 70 40" width="70" height="40"><circle cx="18" cy="20" r="9" fill="#f2f2f2" stroke="#999"/><line x1="10" y1="20" x2="26" y2="20" stroke="#bbb"/><circle cx="48" cy="20" r="9" fill="#f2f2f2" stroke="#999"/><line x1="40" y1="20" x2="56" y2="20" stroke="#bbb"/></svg>'};
+      box.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;var i=+b.dataset.i,raro=(i===4);
+        [].slice.call(box.querySelectorAll('[data-i]')).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+        $('acmPillD').innerHTML=pillSvg(raro)+'<span>'+(raro?'<b style="color:var(--red,#e55)">VIERNES:</b> 2 cápsulas amarillas y alargadas, con la marca “V120”. Son distintas a las de los otros días.':'<b style="color:var(--text)">'+dias[i]+':</b> 2 comprimidos blancos, redondos, ranurados. Propranolol 40 mg, como indica la receta.')+'</span>';
+        son(raro?'err':'tick');if(raro)ev('evidencia_pastillero')});
+    }
+  }
+  if(D.foto&&$('phI')){
+    var svg=$('phI');
+    svg.insertAdjacentHTML('beforeend','<g id="acmRefl" opacity="0"><rect x="23" y="156" width="42" height="38" fill="#e8c860" opacity=".22"/><path d="M40 194v-14c0-3 2-5 4-5s4 2 4 5v14z" fill="#05070d" opacity=".85"/><circle cx="44" cy="171" r="3.2" fill="#05070d" opacity=".85"/><rect x="27" y="186" width="34" height="3" fill="#2a2a2a"/></g>');
+    var cap=document.createElement('div');cap.id='acmFotoCap';cap.style.cssText='display:none;margin-top:6px;font-size:.8rem;color:var(--amber);line-height:1.5';
+    cap.textContent=D.foto;
+    var rng=svg.closest('.phw')&&svg.closest('.phw').querySelector('input[type=range]');if(rng)rng.parentNode.insertBefore(cap,rng.nextSibling);
+    var visto=false;
+    if(typeof phZ==='function'){var _pz=phZ;phZ=function(v){_pz.apply(this,arguments);var on=+v>=2.4;if(on&&!visto&&!svg.style.transformOrigin)svg.style.transformOrigin='15% 88%';$('acmRefl').setAttribute('opacity',on?'1':'0');cap.style.display=on?'block':'none';if(on&&!visto){visto=true;son('ok');ev('evidencia_foto')}}}
+  }
+
+  /* ═══ 6. MENSAJES DURANTE LA PARTIDA ═══ */
+  if(D.mensajes){
+    var rec=lsg('_msg',[]);var cont=document.createElement('div');cont.className='acm-msgs';cont.setAttribute('aria-live','polite');document.body.appendChild(cont);
+    var om=modal('acmMsgs','📱 MENSAJES RECIBIDOS');
+    var bm=topBtn('📱<span class="acm-cnt" id="acmMCnt"></span>',function(){pintarM();om.classList.add('on')});
+    var pintarM=function(){om.querySelector('.acm-body').innerHTML=rec.length?rec.map(function(id){var m=D.mensajes.filter(function(x){return x.id===id})[0];return m?'<div class="acm-lvl"><b>'+esc(m.de)+'</b>'+esc(m.t)+'</div>':''}).join(''):'<div class="acm-sub">Todavía no llegó ningún mensaje.</div>'};
+    var mc=function(){var c=$('acmMCnt');if(c)c.textContent=rec.length;if(bm)bm.style.display=rec.length?'':'none'};
+    var timbre=null;
+    var sonar=function(llamada){
+      try{if(typeof mute!=='undefined'&&mute)return}catch(e){}
+      try{var A=window.__acmAC||(window.__acmAC=new(window.AudioContext||window.webkitAudioContext)());if(A.state==='suspended')A.resume();
+        var t0=A.currentTime,g=A.createGain();g.gain.value=0;g.connect(A.destination);var os=[];
+        (llamada?[440,480]:[880]).forEach(function(f){var o=A.createOscillator();o.frequency.value=f;o.connect(g);o.start(t0);os.push(o)});
+        for(var k=0;k<(llamada?4:3);k++){var a=t0+k*(llamada?2:.5);g.gain.setValueAtTime(.06,a);g.gain.setValueAtTime(0,a+(llamada?1:.18))}
+        var fin=t0+(llamada?8:1.5);os.forEach(function(o){o.stop(fin)});timbre={g:g,os:os,A:A};
+      }catch(e){}
+    };
+    var callar=function(){try{if(timbre){timbre.g.gain.cancelScheduledValues(0);timbre.g.gain.value=0;timbre.os.forEach(function(o){try{o.stop()}catch(e){}})}}catch(e){}timbre=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}};
+    var mostrar=function(m){
+      rec.push(m.id);lss('_msg',rec);mc();ev('mensaje_recibido',{mensaje:m.id});
+      var llamada=m.tipo==='llamada';
+      var o=document.createElement('div');o.className='acm-ring';o.setAttribute('role','alertdialog');o.setAttribute('aria-label',(llamada?'Llamada entrante de ':'Mensaje de ')+m.de);
+      o.innerHTML='<div class="acm-tel"><div class="acm-tel-k">'+(llamada?'LLAMADA ENTRANTE':'MENSAJE NUEVO')+'</div><div class="acm-tel-ic">'+(llamada?'📞':'📱')+'</div><div class="acm-tel-de">'+esc(m.de)+'</div>'+
+        '<div class="acm-tel-t" hidden>'+(llamada?'<small>Transcripción</small>':'')+esc(m.t)+'</div><div class="acm-tel-b"><button type="button" class="si">'+(llamada?'Atender':'Leer')+'</button><button type="button" class="no">Ahora no</button></div></div>';
+      document.body.appendChild(o);sonar(llamada);try{navigator.vibrate&&navigator.vibrate(llamada?[600,300,600,300,600]:[200,100,200])}catch(e){}
+      var cerrar=function(){callar();o.classList.add('fuera');setTimeout(function(){o.remove()},250)};
+      o.querySelector('.no').onclick=function(){ev('mensaje_postergado',{mensaje:m.id});cerrar()};
+      o.querySelector('.si').onclick=function(){callar();ev('mensaje_leido',{mensaje:m.id});var t=o.querySelector('.acm-tel-t');t.hidden=false;o.querySelector('.acm-tel').classList.add('abierto');
+        var bb=o.querySelector('.acm-tel-b');bb.innerHTML='<button type="button" class="si">Cerrar</button>';bb.querySelector('button').onclick=cerrar;bb.querySelector('button').focus()};
+      setTimeout(function(){var b=o.querySelector('.si');if(b)b.focus()},50);
+    };
+    var desde={};
+    setInterval(function(){
+      if(resuelto()||document.hidden||document.querySelector('.acm-ring'))return;
+      if(typeof timerStarted!=='undefined'&&!timerStarted)return;
+      var t=(typeof timerSeconds==='number')?timerSeconds:0,n=nivel();
+      for(var q=1;q<=n;q++)if(desde[q]===undefined)desde[q]=t;
+      for(var i=0;i<D.mensajes.length;i++){var m=D.mensajes[i];if(rec.indexOf(m.id)>-1)continue;
+        if(n>=m.c&&t>=m.min*60&&(t-desde[m.c])>=(m.tras||0)){mostrar(m);break}}
+    },4000);
+    mc();
+  }
+
+  /* ═══ 7. RECONSTRUCCIÓN ANTES DE CERRAR ═══ */
+  if(D.reconstruir&&$('submitWrap')){
+    var sw=$('submitWrap'),okR=!!lsg('_rec',false),orden=null;
+    var pv=$('page-validacion');
+    var rb=document.createElement('div');rb.className='acm-rec';rb.id='acmRec';rb.style.display='none';
+    pv.insertBefore(rb,sw);
+    var mezclar=function(){var a=D.reconstruir.map(function(x,i){return i});do{for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}}while(a.every(function(x,i){return x===i}));return a};
+    var pintarR=function(msg){
+      rb.innerHTML='<h4>// RECONSTRUÍ LA NOCHE</h4><div class="acm-sub" style="margin:0">Último paso: ordená lo que pasó, del primer hecho al último. Usá las flechas'+(window.matchMedia&&matchMedia('(pointer:fine)').matches?' o arrastrá cada tarjeta':'')+'.</div>'+
+        '<ol>'+orden.map(function(k,i){return '<li draggable="true" data-k="'+k+'"><span>'+esc(D.reconstruir[k])+'</span><button type="button" data-up="'+i+'" aria-label="Subir">▲</button><button type="button" data-dn="'+i+'" aria-label="Bajar">▼</button></li>'}).join('')+'</ol>'+
+        '<button type="button" class="acm-go" id="acmRGo">VERIFICAR EL ORDEN</button><div class="acm-res" id="acmRRes" aria-live="polite">'+(msg||'')+'</div>';
+    };
+    var mover=function(i,j){if(j<0||j>=orden.length)return;var t=orden[i];orden[i]=orden[j];orden[j]=t;pintarR();son('tick')};
+    var dragI=null;
+    rb.addEventListener('dragstart',function(e){var li=e.target.closest('li');if(li)dragI=[].indexOf.call(li.parentNode.children,li)});
+    rb.addEventListener('dragover',function(e){e.preventDefault()});
+    rb.addEventListener('drop',function(e){e.preventDefault();var li=e.target.closest('li');if(li===null||dragI===null)return;var j=[].indexOf.call(li.parentNode.children,li);var x=orden.splice(dragI,1)[0];orden.splice(j,0,x);dragI=null;pintarR();son('tick')});
+    rb.addEventListener('click',function(e){
+      var t=e.target;
+      if(t.dataset.up!==undefined){mover(+t.dataset.up,+t.dataset.up-1);return}
+      if(t.dataset.dn!==undefined){mover(+t.dataset.dn,+t.dataset.dn+1);return}
+      if(t.id==='acmRGo'){
+        var bien=orden.filter(function(k,i){return k===i}).length;
+        if(bien===orden.length){okR=true;lss('_rec',true);son('ok');ev('reconstruccion_ok');
+          rb.innerHTML='<h4>// NOCHE RECONSTRUIDA</h4><div class="acm-sub" style="margin:0;color:var(--green)">✓ Así pasó. Ya podés cerrar el caso.</div>';sw.classList.add('show');sw.style.display=''}
+        else{son('err');ev('reconstruccion_intento',{bien:bien});pintarR('<span style="color:var(--red,#e55)">'+bien+' de '+orden.length+' están en su lugar. Revisá la cronología, el Wi-Fi y los mensajes.</span>');
+          [].slice.call(rb.querySelectorAll('li')).forEach(function(li,i){if(+li.dataset.k===i)li.classList.add('ok')})}
+      }
+    });
+    var revisar=function(){
+      if(resuelto()||okR){rb.style.display=okR&&!resuelto()?'block':'none';if(okR&&!resuelto()&&!rb.innerHTML)rb.innerHTML='<h4>// NOCHE RECONSTRUIDA</h4><div class="acm-sub" style="margin:0;color:var(--green)">✓ Así pasó. Ya podés cerrar el caso.</div>';return}
+      var todo=(typeof correct!=='undefined')&&correct[1]&&correct[2]&&correct[3];
+      if(todo){sw.classList.remove('show');if(!orden){orden=mezclar();pintarR()}rb.style.display='block'}
+    };
+    if(typeof checkV==='function'){var _cv=checkV;checkV=function(){var r=_cv.apply(this,arguments);revisar();return r}}
+    setTimeout(revisar,800);
+  }
+
+  /* Reiniciar el caso borra también esto */
+  if(typeof doReset==='function'){var _dr=doReset;doReset=function(){try{['_contra','_hn','_tab','_msg','_rec','_est','_an'].forEach(function(k){localStorage.removeItem(KP+k)})}catch(e){}return _dr.apply(this,arguments)}}
+})();
+
+/* Mecánica estrella — La Donante Anónima: «¿Original o copia?» */
+(function(){
+  var H=window.ACMH;if(!H)return;
+  var pg=document.getElementById('page-informe-museo');if(!pg)return;
+  var st=H.lsg('_est',{f:[],m:0,ok:false});
+  var DIF=[
+    {k:'firma',x:188,y:282,r:30,t:'La firma',d:'En la foto de tasación la firma es rojiza y en cursiva. En la obra recibida está en negro y con otro trazo.'},
+    {k:'barniz',x:62,y:62,r:48,t:'El barniz',d:'La obra recibida tiene un brillo parejo y nuevo en la esquina superior. El barniz original estaba apagado por los años.'},
+    {k:'arco',x:204,y:40,r:32,t:'El semicírculo',d:'Arriba a la derecha, la foto muestra un semicírculo azul. En la copia no está.'},
+    {k:'color',ring:[38,58],t:'El anillo rojo',d:'Uno de los anillos es rojo en la foto y naranja en la obra recibida: otro pigmento.'},
+    {k:'grietas',x:36,y:262,r:36,t:'El craquelado',d:'La pintura original tiene grietas finas de sesenta años en la esquina inferior. La copia está lisa.'}
+  ];
+  var cx=120,cy=135;
+  function cuadro(copia){
+    var g='<svg viewBox="0 0 240 300" class="acmE-svg" data-copia="'+(copia?1:0)+'" role="img" aria-label="'+(copia?'Obra recibida por el museo':'Foto de tasación del 8 de septiembre')+'">';
+    g+='<rect width="240" height="300" fill="#e8dec6"/>';
+    g+='<rect x="0" y="0" width="240" height="300" fill="none" stroke="#3a2e1c" stroke-width="6"/>';
+    for(var i=0;i<9;i++)g+='<rect x="'+(14+i*24)+'" y="228" width="10" height="44" fill="'+(i%2?'#1d2a4a':'#c8b48a')+'"/>';
+    var R=[[92,'#1d2a4a'],[76,'#e8dec6'],[58,'#c8402a'],[38,'#e8dec6'],[26,'#1d2a4a'],[12,'#e8dec6']];
+    R.forEach(function(r){var c=r[1];if(copia&&r[0]===58)c='#d6602e';g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r[0]+'" fill="'+c+'"/>'});
+    g+='<line x1="'+cx+'" y1="30" x2="'+cx+'" y2="240" stroke="#1d2a4a" stroke-width="3"/>';
+    if(!copia)g+='<path d="M180 40 A24 24 0 0 1 228 40 Z" fill="#1d2a4a"/>';
+    if(!copia)g+='<g stroke="#7d6f55" stroke-width=".7" fill="none" opacity=".8"><path d="M6 248 l10 6 l4 10 l9 3"/><path d="M14 280 l8 -6 l12 2 l6 -8"/><path d="M26 252 l-4 12 l7 9"/><path d="M40 292 l6 -10 l12 -3"/></g>';
+    if(copia)g+='<defs><linearGradient id="acmEg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="0" y="0" width="130" height="130" fill="url(#acmEg)"/>';
+    g+=copia?'<text x="200" y="290" font-family="Arial,sans-serif" font-size="11" fill="#111" text-anchor="middle">E. M. 62</text>':'<text x="200" y="290" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#7a2a1a" text-anchor="middle">E.M. 62</text>';
+    g+='<g class="acmE-marks"></g></svg>';return g;
+  }
+  var css='.acmE{margin-top:18px;border:1px solid var(--amber-dim,#7a5a1a);background:var(--bg2,#0d1410);padding:16px}'+
+  '.acmE h3{margin:0 0 6px;font-family:var(--font-display,monospace);font-size:.9rem;letter-spacing:.14em;color:var(--amber,#f5a623);font-weight:normal}'+
+  '.acmE p{font-size:.82rem;line-height:1.6;color:var(--text-mid,#9ab);margin:0 0 12px}'+
+  '.acmE-par{display:grid;grid-template-columns:1fr 1fr;gap:12px}.acmE-par figure{margin:0}.acmE-par figcaption{font-size:.7rem;letter-spacing:.08em;color:var(--text-dim,#789);margin-bottom:6px;text-transform:uppercase}'+
+  '.acmE-svg{width:100%;height:auto;display:block;cursor:crosshair;touch-action:manipulation}'+
+  '.acmE-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:.78rem;color:var(--text-mid,#9ab)}.acmE-bar b{color:var(--amber,#f5a623);font-weight:normal}'+
+  '.acmE-bar button{background:transparent;border:1px solid var(--border2,#345);color:var(--text-mid,#9ab);font-family:inherit;font-size:.74rem;padding:7px 10px;cursor:pointer}'+
+  '.acmE-lst{margin:12px 0 0;padding:0;list-style:none}.acmE-lst li{font-size:.8rem;line-height:1.55;color:var(--text,#cde);padding:6px 0;border-top:1px dashed var(--border,#234)}.acmE-lst li b{color:var(--green,#3dff7a);font-weight:normal}'+
+  '.acmE-ok{margin-top:12px;border:2px solid var(--red,#e05050);color:var(--red,#e05050);padding:10px 12px;font-family:var(--font-display,monospace);letter-spacing:.12em;font-size:.85rem;transform:rotate(-1deg);display:inline-block}'+
+  '.acmE-msg{min-height:1.2em;font-size:.78rem;color:var(--text-dim,#789);margin-top:8px}'+
+  '@media(max-width:520px){.acmE-par{grid-template-columns:1fr}}';
+  var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+  var w=document.createElement('section');w.className='acmE';w.id='acmEst';
+  w.innerHTML='<h3>🔍 ¿ORIGINAL O COPIA? · MAC ENTYRE, SIN TÍTULO (1962)</h3>'+
+    '<p>A la izquierda, la foto que Drault sacó en la tasación del 8 de septiembre. A la derecha, la obra que llegó al museo. Encontrá las 5 diferencias: tocalas en cualquiera de las dos imágenes.</p>'+
+    '<div class="acmE-par"><figure><figcaption>Foto de tasación · 8 sep</figcaption>'+cuadro(false)+'</figure><figure><figcaption>Obra recibida · 12 oct</figcaption>'+cuadro(true)+'</figure></div>'+
+    '<div class="acmE-bar"><span>Diferencias: <b id="acmECnt">0/5</b></span><button type="button" id="acmEAy">Necesito una ayuda</button></div>'+
+    '<div class="acmE-msg" id="acmEMsg" aria-live="polite"></div><ul class="acmE-lst" id="acmELst"></ul><div id="acmEFin"></div>';
+  var body=pg.querySelector('.doc-body,.doc-card,.inf-body');(pg).appendChild(w);
+  function pinta(){
+    [].slice.call(w.querySelectorAll('.acmE-marks')).forEach(function(m){m.innerHTML=st.f.map(function(k){var d=DIF.filter(function(x){return x.k===k})[0];
+      if(d.ring)return '<circle cx="'+cx+'" cy="'+cy+'" r="'+((d.ring[0]+d.ring[1])/2)+'" fill="none" stroke="#3dff7a" stroke-width="3" stroke-dasharray="6 4"/>';
+      return '<circle cx="'+d.x+'" cy="'+d.y+'" r="'+d.r+'" fill="none" stroke="#3dff7a" stroke-width="3"/>'}).join('')});
+    document.getElementById('acmECnt').textContent=st.f.length+'/5';
+    document.getElementById('acmELst').innerHTML=st.f.map(function(k){var d=DIF.filter(function(x){return x.k===k})[0];return '<li><b>✓ '+H.esc(d.t)+'.</b> '+H.esc(d.d)+'</li>'}).join('');
+    var fin=document.getElementById('acmEFin');
+    if(st.f.length>=5){fin.innerHTML='<div class="acmE-ok">COPIA CONFIRMADA</div><p style="margin-top:10px">La obra que recibió el museo no es la que Drault fotografió el 8 de septiembre. El cambio fue después de esa visita.</p>';document.getElementById('acmEAy').style.display='none'}
+  }
+  function toque(e){
+    var svg=e.currentTarget,pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var p=pt.matrixTransform(svg.getScreenCTM().inverse());
+    var hit=null;DIF.forEach(function(d){if(hit)return;var dist=Math.hypot(p.x-(d.ring?cx:d.x),p.y-(d.ring?cy:d.y));if(d.ring?(dist>=d.ring[0]&&dist<=d.ring[1]):dist<=d.r)hit=d});
+    var msg=document.getElementById('acmEMsg');
+    if(hit&&st.f.indexOf(hit.k)<0){st.f.push(hit.k);H.son('tick');msg.textContent='Bien visto: '+hit.t.toLowerCase()+'.';
+      if(st.f.length>=5&&!st.ok){st.ok=true;H.son('ok');H.ev('estrella_resuelta',{mecanica:'original_copia',fallos:st.m})}}
+    else if(hit){msg.textContent='Esa ya la encontraste.'}
+    else{st.m++;H.son('err');msg.textContent='Ahí no hay diferencia. Seguí mirando.'}
+    H.lss('_est',st);pinta();
+  }
+  [].slice.call(w.querySelectorAll('.acmE-svg')).forEach(function(s){s.addEventListener('click',toque)});
+  document.getElementById('acmEAy').onclick=function(){var d=DIF.filter(function(x){return st.f.indexOf(x.k)<0})[0];if(!d)return;
+    var zonas={firma:'Mirá abajo a la derecha.',barniz:'Mirá cómo refleja la luz la esquina de arriba a la izquierda.',arco:'Mirá la esquina de arriba a la derecha.',color:'Compará los colores de los anillos.',grietas:'Mirá de cerca la esquina de abajo a la izquierda.'};
+    document.getElementById('acmEMsg').textContent='Ayuda: '+zonas[d.k];H.ev('estrella_ayuda',{mecanica:'original_copia'})};
+  pinta();
+})();
+
+</script>
 </body>
 </html>
