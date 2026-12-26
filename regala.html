@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gift card Archivo Cero — Regalá un caso de misterio</title>
-<meta name="description" content="Armá una gift card de Archivo Cero: elegí un caso o un pack, personalizala con nombre y mensaje, y descargala para regalar en Navidad.">
+<meta name="description" content="Armá una gift card de Archivo Cero: elegí un caso o un pack, personalizala con nombre y mensaje, y descargala para regalar cuando quieras.">
 <link rel="canonical" href="https://archivo0.com.ar/regala">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a0806">
@@ -328,7 +328,7 @@ body>*:not(.rg-print){display:none!important}
               <label><input type="radio" name="diseno" value="expediente" checked><canvas width="240" height="150" data-t="expediente" aria-hidden="true"></canvas>Expediente</label>
               <label><input type="radio" name="diseno" value="oscuro"><canvas width="240" height="150" data-t="oscuro" aria-hidden="true"></canvas>Oscuro</label>
               <label><input type="radio" name="diseno" value="claro"><canvas width="240" height="150" data-t="claro" aria-hidden="true"></canvas>Claro</label>
-              <label><input type="radio" name="diseno" value="navidad"><canvas width="240" height="150" data-t="navidad" aria-hidden="true"></canvas>Navidad</label>
+              <label><input type="radio" name="diseno" value="navidad"><canvas width="240" height="150" data-t="navidad" aria-hidden="true"></canvas>Regalo</label>
             </div>
         </div>
         <div class="rg-ctrl">
@@ -341,10 +341,10 @@ body>*:not(.rg-print){display:none!important}
           <p class="rg-sug-t">¿Sin ideas? Tocá una frase y editala a tu gusto</p>
           <div class="rg-sug" aria-label="Ideas de mensaje">
             <button type="button" aria-pressed="false">Te asigno este caso. Confío en tu instinto.</button>
-            <button type="button" aria-pressed="false">Hay un misterio con tu nombre. Feliz Navidad.</button>
+            <button type="button" aria-pressed="false">Hay un misterio con tu nombre. Es todo tuyo.</button>
             <button type="button" aria-pressed="false">Nadie resuelve un caso como vos. Este es tuyo.</button>
             <button type="button" aria-pressed="false">Te dejo las pistas. La verdad la encontrás vos.</button>
-            <button type="button" aria-pressed="false">No se explica, se experimenta. Feliz Navidad.</button>
+            <button type="button" aria-pressed="false">No se explica, se experimenta. Disfrutalo.</button>
             <button type="button" aria-pressed="false">Para resolverlo juntos, con mate o con vino.</button>
             <button type="button" aria-pressed="false">Una noche, una copa de vino y un caso por resolver. Te espero.</button>
           </div>
@@ -489,9 +489,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(!t.navidad){ctx.save();ctx.translate(S.x+S.w-34,S.y+70);ctx.rotate(Math.PI/2);ctx.font='16px "Courier Prime"';ctx.fillStyle=t.suave;espaciado('ARCHIVO CERO · REGALO AUTORIZADO',0,0,6);ctx.restore()}
     }
     if(t.navidad){
-      [[1010,190,12],[1290,180,9],[1040,520,14],[1150,560,8],[1300,500,11],[1420,600,7],[1220,640,10],[1080,660,6],[900,170,7],[1400,470,8]].forEach(function(p,i){estrella(S.x+p[0]-40,S.y+p[1]-40,p[2],'rgba(212,160,23,'+(0.45+(i%3)*0.18)+')')});
-      var r2=rand(9);for(var e2=0;e2<60;e2++){ctx.fillStyle='rgba(240,236,224,'+(0.05+r2()*0.18)+')';ctx.beginPath();ctx.arc(S.x+r2()*S.w,S.y+r2()*S.h,1+r2()*1.8,0,7);ctx.fill()}
-      luces(S.x+560,S.x+560+680,S.y+2);
       var rx=S.x+S.w-110;ctx.fillStyle='#a8261c';ctx.fillRect(rx-17,S.y,34,S.h);ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(rx-17,S.y,4,S.h);ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(rx+13,S.y,4,S.h);
     }
     /* encabezado */
