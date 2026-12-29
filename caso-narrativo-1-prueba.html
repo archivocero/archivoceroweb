@@ -668,7 +668,7 @@ body #decOv i{background:#e8a830}
 .ring-m{cursor:pointer}.ring-m circle{fill:var(--bg4);stroke:var(--amber);stroke-width:1.5;transition:fill .2s}
 .ring-m:hover circle,.ring-m:focus circle{fill:#4a3a18}.ring-m:focus{outline:none}
 .ring-r{font-family:var(--font-display);font-size:14px;fill:var(--amber);text-anchor:middle;pointer-events:none}
-.ring-n{font-family:var(--font-sans);font-size:11px;fill:var(--text-mid);text-anchor:middle;pointer-events:none}
+.ring-n{font-family:var(--font-sans);font-size:11px;fill:var(--text-mid);text-anchor:middle}
 .ring-m.tried circle{stroke:var(--red);fill:var(--bg3)}.ring-m.tried .ring-r{fill:var(--red)}
 .ring-m.dis{cursor:default;opacity:.55}
 .ring-tip{text-align:center;font-size:.8rem;color:var(--text-dim);margin:2px 0 0}
@@ -2976,7 +2976,7 @@ const LOG=[
 ];
 const PEOPLE=[
   {n:'Tobías Ferrán',v:'Dice que el 14 estaba de recorrida por la Lechuza y el Chucao.',r:()=>visited.has('radio')?'El libro de radio lo ubica en la base a las 23:50 y a las 00:30.':''},
-  {n:'Paula Lerner',v:'Dice que nunca entra al bosque de noche.',r:()=>has('fotoL')?'La cámara trampa la tomó a las 02:10 detrás de La Horqueta.':(fl().pl4?'Su propia planilla tiene lecturas diarias a las 02:10.':'')},
+  {n:'Paula Lerner',v:'Dice que nunca entra al bosque de noche.',r:()=>has('fotoL')?'La cámara trampa la tomó a las 02:10 detrás de La Horqueta.':((S.fx||{}).pl4?'Su propia planilla tiene lecturas diarias a las 02:10.':'')},
   {n:'Martín Quiroga',v:'Dice que el 14 estaba en Bariloche.',r:()=>visited.has('chat-telefono')?'Los mensajes de esa noche lo ubican allá.':''},
   {n:'Ramiro «el Vasco» Echeverri',v:'Dice que el 14 estaba en su casa.',r:()=>visited.has('vasco')?'Una foto lo ubica en La Lechuza a las 02:15, con turistas.':''},
   {n:'Elvira Sosa',v:'Enciende velas en una ermita junto al alambrado.',r:()=>askedQ('elvira',4)?'Sus velas duran una hora y están fuera del bosque.':''}
@@ -3304,7 +3304,7 @@ const fd0=ITEMS.fosforos.d;Object.defineProperty(ITEMS.fosforos,'d',{get(){retur
 const u1=unlockE1;W.unlockE1=function(){u1();if(S.mat===undefined){S.mat=10;saveState()}};
 
 // Elvira se va antes de la nevada
-function elviraGone(){return S.phase>=4&&!hasItem('farol')&&!S.farolL}
+function elviraGone(){return S.phase>=4&&(!hasItem('farol')||!!S.farolL)}W.elviraGone=elviraGone;
 const rd0=renderDialogs;
 W.renderDialogs=function(){rd0();
   if(elviraGone())document.querySelectorAll('.dlg[data-dlg="elvira"]').forEach(b=>{b.querySelector('.dlg-opts').innerHTML='<div class="dlg-done">El puesto está cerrado. En la puerta, un papel sujeto con una piedra: «Me fui a lo de mi hermana antes de la nevada. — E.»</div>'});
@@ -3434,23 +3434,24 @@ W.renderFinal=function(){
     btn.style.display='none';
     const last=S.tried.length?S.tried[S.tried.length-1]:null;
     if(last!==null){sc.dataset.scene='mojon';sc.dataset.num=MOJ[last].r;sc.dataset.cap='Detrás de '+MOJ[last].n;
-      narr.innerHTML='<p>Detrás de '+MOJ[last].n+' hay caña, escarcha y nada más. '+(fl().vela?'Levantás la vela para mirar bien':'Raspás un fósforo para mirar bien')+': ni hueco, ni árbol, ni luz. <strong>El claro no está acá.</strong></p><p>Volvés al centro del anillo. Cada mojón equivocado es una hora menos antes de que nieve.</p>'}
+      narr.innerHTML='<p>Detrás de '+MOJ[last].n+' hay caña, escarcha y nada más. '+(['Ya no te quedan fósforos: buscás a tientas','Raspás un fósforo para mirar bien','Levantás la vela para mirar bien'][S.tv===undefined?1:S.tv])+': ni hueco, ni árbol, ni luz. <strong>El claro no está acá.</strong></p><p>Volvés al centro del anillo. Cada mojón equivocado es una hora menos antes de que nieve.</p>'}
     else{sc.dataset.scene='caminata';delete sc.dataset.num;sc.dataset.cap='La última noche';
       narr.innerHTML='<p>Llegás al mallín cuando ya no se distingue el sendero. Los seis mojones están en ronda, quietos, como siempre. No hay humo en ningún lado. Detrás de uno de ellos, esta noche, está el séptimo claro.</p><p>Tenés una sola cuenta para hacer y una caja de fósforos para equivocarte.</p>'}
     const xy=(i,r)=>{const a=(-90+i*60)*Math.PI/180;return[160+r*Math.cos(a),130+r*Math.sin(a)]};
     let s='<svg viewBox="0 0 320 260" class="ring-svg"><circle cx="160" cy="130" r="92" class="ring-c"/><text x="160" y="134" class="ring-mid">MALLÍN</text>';
-    MOJ.forEach((mo,i)=>{const p=xy(i,92),t=S.tried.includes(i),dis=m.length||t;s+='<g class="ring-m'+(t?' tried':'')+(dis?' dis':'')+'" '+(dis?'':'onclick="pickFinal('+i+')" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\')pickFinal('+i+')"')+'><circle cx="'+p[0]+'" cy="'+p[1]+'" r="20"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" class="ring-r">'+mo.r+'</text><text x="'+p[0]+'" y="'+(p[1]+(i===3?36:-27))+'" class="ring-n">'+mo.n+(t?' · vacío':'')+'</text></g>'});
+    MOJ.forEach((mo,i)=>{const p=xy(i,92),t=S.tried.includes(i),dis=m.length||t;s+='<g class="ring-m'+(t?' tried':'')+(dis?' dis':'')+'" '+(dis?'':'onclick="pickFinal('+i+')" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();pickFinal('+i+')}"')+'><circle cx="'+p[0]+'" cy="'+p[1]+'" r="20"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" class="ring-r">'+mo.r+'</text><text x="'+p[0]+'" y="'+(p[1]+(i===3?36:-27))+'" class="ring-n">'+mo.n+(t?' · vacío':'')+'</text></g>'});
     s+='</svg>';
     ring.innerHTML='<div class="ring-q">¿Detrás de qué mojón está el séptimo claro esta noche?</div>'+s+(m.length?'<p class="fin-warn" style="text-align:center">Primero conseguí lo que te falta.</p>':'<p class="ring-tip">Tocá un mojón para caminar hasta él.</p>');
   }
   renderScenes();
   if(S.done){$id('caseStamp').style.display='block';sc.dataset.lit='1';renderScenes()}
 };
+let andando=0;
 W.pickFinal=function(i){
-  if(S.found||S.done||finalMissing().length||S.tried.includes(i))return;
+  if(S.found||S.done||finalMissing().length||S.tried.includes(i)||Date.now()-andando<1500)return;andando=Date.now();
   walkOv('Mojón '+MOJ[i].r+' · '+MOJ[i].n,'a oscuras',()=>{
-    if(i===0){S.found=1;correct[3]=true}
-    else{S.tried.push(i);S.debt+=1;if(S.mat>0)S.mat-=1;toast('☾ Una hora más a oscuras. Te quedan '+S.mat+' fósforos.')}
+    andando=0;if(i===0){S.found=1;correct[3]=true}
+    else if(S.tried.includes(i))return;else{S.tried.push(i);S.debt+=1;S.tv=(S.fx||{}).vela?2:S.mat>0?1:0;if(S.tv===1)S.mat-=1;toast('☾ Una hora más a oscuras. '+(S.tv===2?'Con la vela miraste sin gastar fósforos.':S.mat>1?'Te quedan '+S.mat+' fósforos.':S.mat===1?'Te queda un fósforo.':'Ya no te quedan fósforos.'))}
     saveState();updateHud();renderFinal();$id('docsPanel').scrollTop=0;setTimeout(()=>W.fitRes&&W.fitRes(),60);
   });
 };
@@ -3836,7 +3837,7 @@ W.renderFinal=function(){rf0();const b=$id('finalNeeds');if(!b)return;
   const ring=$id('ringPick');
   if(ring&&!S.found&&hasItem('vela'))ring.insertAdjacentHTML('beforeend',fl().vela?'<p class="ring-tip">🕯 La vela está encendida: si te equivocás de mojón, no gastás un fósforo para mirar.</p>':'<div style="text-align:center;margin-top:6px">'+actBtn('🕯 ENCENDER LA VELA (1 fósforo)',"selInvCombo('fosforos','vela')")+'</div>');
 };
-W.selInvCombo=function(a,b){invSel=a;W.invCombine();W.selInv(b);renderFinal()};
+W.selInvCombo=function(a,b){comb=null;invSel=a;W.invCombine();W.selInv(b);renderFinal()};
 const pf0=pickFinal;
 W.pickFinal=function(i){const m=S.mat;pf0(i);if(fl().vela&&i!==0){const iv=setInterval(()=>{if(S.tried.includes(i)){clearInterval(iv);if(S.mat<m){S.mat=m;saveState();updateHud();renderFinal();toast('🕯 Con la vela miraste sin gastar fósforos.')}}},150);setTimeout(()=>clearInterval(iv),5000)}};
 // kerosene: no ofrecer otro bidón si ya cargaste el farol
