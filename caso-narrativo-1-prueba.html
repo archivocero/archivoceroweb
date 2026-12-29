@@ -7444,7 +7444,74 @@ W.C1D=Object.assign(W.C1D||{},{gente,manga});
 const cs0=W.camSVG;W.camSVG=t=>t==='turistas'?turistas():cs0(t);
 D.querySelectorAll('[data-cam="turistas"]').forEach(e=>{e.innerHTML=turistas()});
 })();
-</script><!--/C1MAS--><style id="acleg">.splash-casenum,.splash-meta-label,.t-badge,.t-status,.sb-free-label,.sb-head,.fb,.sb-lock,.sb-prog-label,.sb-prog-pct,.piz-title,.piz-btn,.piz-tool,.cork-card-head,.footer,.ch-ref,.ch-badge,.cm-l,.dc-title,.dc-ref,.inf-org,.sosp-coartada,.cipher-label,.enigma-label,.val-q,.hint-title,.sz-btn,.nota-ms-pre,.wifi-hdr,.tour-num,.mobile-menu-btn,.hud,.narr .when,.dlg-role,.place .cost,.cuad h4,.cam-bar,#duskOv .d4,#bitBadge,.bit-day,.bit-new,.bit-nh,.wh-head,.acc-who,.ring-n,.ch-t,.dlg-pat,.sb-sub,.set-row small,.set-tg,.set-note,#saveInd,.hud-hard,.coach small,#hintMore span,.sum-s h4,#nowBar .nb-l,.sb-help-h,.hub-h,.hub-q span,.oc-t small,.oc-s,html.relato .mobile-menu-btn,.rv-next,#prologOv .pr-h,#prologOv .pr-skip,#chOv .ch-k,.pc-kick,.pc-count,.pc-dots,.pc-close,.pc-lbl,.pc-trayh,.pc-swipe,.gd-chip,.gd-mh,.gd-opt small,.t-right .tbtn.amber,#hud,#seenC,.t-right .tbtn.amber[onclick^="openHints"],#acNav button,#rlBox .rl-tap,.wa-rt span,.wa-badge{font-size:12.5px}.sb-icon,.breadcrumb,.cork-del,.inf-sub,.wa-last,.wa-time,.wa-date,.sosp-role,.sosp-dato,.val-check,.val-fb,.btn-spotify-toggle,.hint-menu-btn,.tour-next,.tour-skip,.dlg-done,#duskOv .d1,.page.stage .scene-when,.bit-tag,.scene .torch-hint,.set-sec h4,.dlg-conf-l .ce,.sum-chip,#boot.forest .bl:first-child .bw,#boot.forest .bw,#nowBar,html.relato .t-logo,.pc-act,.inf-k,.pc-go b{font-size:13px}#chOv .ch-rc li,#chOv .ch-rc p{font-size:15px!important}#chOv .ch-q li{font-size:16px!important}#chOv .ch-rh{font-size:12.5px!important;letter-spacing:.16em}#chOv .ch-s{font-size:12.5px!important}#chOv .ch-go{font-size:13px!important;padding:11px 24px}</style><script id="ac-web">
+</script><!--/C1MAS--><style id="acleg">.splash-casenum,.splash-meta-label,.t-badge,.t-status,.sb-free-label,.sb-head,.fb,.sb-lock,.sb-prog-label,.sb-prog-pct,.piz-title,.piz-btn,.piz-tool,.cork-card-head,.footer,.ch-ref,.ch-badge,.cm-l,.dc-title,.dc-ref,.inf-org,.sosp-coartada,.cipher-label,.enigma-label,.val-q,.hint-title,.sz-btn,.nota-ms-pre,.wifi-hdr,.tour-num,.mobile-menu-btn,.hud,.narr .when,.dlg-role,.place .cost,.cuad h4,.cam-bar,#duskOv .d4,#bitBadge,.bit-day,.bit-new,.bit-nh,.wh-head,.acc-who,.ring-n,.ch-t,.dlg-pat,.sb-sub,.set-row small,.set-tg,.set-note,#saveInd,.hud-hard,.coach small,#hintMore span,.sum-s h4,#nowBar .nb-l,.sb-help-h,.hub-h,.hub-q span,.oc-t small,.oc-s,html.relato .mobile-menu-btn,.rv-next,#prologOv .pr-h,#prologOv .pr-skip,#chOv .ch-k,.pc-kick,.pc-count,.pc-dots,.pc-close,.pc-lbl,.pc-trayh,.pc-swipe,.gd-chip,.gd-mh,.gd-opt small,.t-right .tbtn.amber,#hud,#seenC,.t-right .tbtn.amber[onclick^="openHints"],#acNav button,#rlBox .rl-tap,.wa-rt span,.wa-badge{font-size:12.5px}.sb-icon,.breadcrumb,.cork-del,.inf-sub,.wa-last,.wa-time,.wa-date,.sosp-role,.sosp-dato,.val-check,.val-fb,.btn-spotify-toggle,.hint-menu-btn,.tour-next,.tour-skip,.dlg-done,#duskOv .d1,.page.stage .scene-when,.bit-tag,.scene .torch-hint,.set-sec h4,.dlg-conf-l .ce,.sum-chip,#boot.forest .bl:first-child .bw,#boot.forest .bw,#nowBar,html.relato .t-logo,.pc-act,.inf-k,.pc-go b{font-size:13px}#chOv .ch-rc li,#chOv .ch-rc p{font-size:15px!important}#chOv .ch-q li{font-size:16px!important}#chOv .ch-rh{font-size:12.5px!important;letter-spacing:.16em}#chOv .ch-s{font-size:12.5px!important}#chOv .ch-go{font-size:13px!important;padding:11px 24px}</style><!--ULTIMO--><style id="acult">@media(max-width:680px){#acNav button.on{background:rgba(232,168,48,.17);box-shadow:inset 0 3px 0 var(--amber)}}.ac-tapado .sc-back{display:none!important}</style><script>
+/* ═══ Lo último que se toca es lo que se ve (los siete casos) · Lu 29/12 ═══
+   · caso 1: Bitácora, Pizarra, Menú, Mapa y Mochila no se tapan entre sí: abrir uno cierra el otro (en la compu la Bitácora queda al costado)
+   · casos 2 a 7: con el Menú abierto la página queda detrás de un velo; tocar el velo lo cierra sin activar lo de atrás
+   · Ajustes, Pistas y Resumen se cierran al tocar afuera; si ahí abajo hay un botón de la barra, se abre ese
+   · en un enigma, lo que estaba a medio escribir vuelve a aparecer
+   Se escucha en window para llegar antes que los botones que escuchan en document. */
+(function(){'use strict';
+const W=window,D=document,$=i=>D.getElementById(i),uno=!!$('sidebarEl')&&typeof W.toggleBit==='function';
+const fijo=e=>!!e&&getComputedStyle(e).position==='fixed',clic=i=>()=>{const b=$(i);if(b)b.click()},abierto=e=>!!e&&/(^| )(open|on|mobile-open)( |$)/.test(e.className);
+const BARRA=uno?'.topbar,#acNav,#nowBar':'#top,#now',s=$('side');
+const menuOn=()=>abierto(s)&&fijo(s),cerrarMenu=()=>s.classList.remove('on','open');
+// ventana → [qué botón la abre, cómo se cierra, si tocar afuera la cierra]
+const V=uno?{hintsModal:['[onclick="openHints()"]',()=>W.closeHints(),1],setModal:['#btnSet',()=>W.closeSet(),1],sumModal:['',()=>W.closeSum(),1],enigmaModal:['',()=>W.closeEnigmaModal(),0]}
+ :{mH:['#bHint',clic('hX'),1],mS:['#bSet',clic($('oX')?'oX':'sX'),1],mSum:['',clic($('sumX')?'sumX':'smX'),1],mE:['',clic('eX'),0],mN:['',clic('nX'),0],mNot:['',clic('ntX'),0],acVelo:['#burger',cerrarMenu,1]};
+// el panel que abre cada botón: si ya está abierto debajo de la ventana, no hay que volver a tocarlo (lo cerraría)
+const panel=b=>b.matches('.mobile-menu-btn')?$('sidebarEl'):b.matches('#btnBit,#acNav button:nth-child(3)')?$('bitPanel'):b.matches('#btnPiz')?$('pizPanel'):b.matches('#burger')?s:null;
+function atras(e,m){const o=D.elementsFromPoint(e.clientX,e.clientY).find(x=>!m.contains(x)),b=o&&o.closest('button,[onclick],[data-go]');return b&&b.closest(BARRA)?b:null}
+let baja=null;W.addEventListener('pointerdown',e=>{baja=e.target},true);
+W.addEventListener('click',e=>{const m=e.target;if(!e.isTrusted||!m||!m.id||!Object.prototype.hasOwnProperty.call(V,m.id))return;
+ if(baja&&baja!==m){e.stopImmediatePropagation();return} // el dedo empezó adentro (elegir texto, por ejemplo): no se cierra
+ const [abre,cierra,afuera]=V[m.id],b=atras(e,m);if(!b&&!afuera)return;
+ e.stopImmediatePropagation();e.preventDefault();cierra();if(b&&!(abre&&b.matches(abre))&&!abierto(panel(b)))b.click()},true);
+// con el teclado también: Enter sobre la barra cierra la ventana que esté abierta, y Esc cierra lo de más arriba
+const encima=m=>{if(!m||getComputedStyle(m).display==='none')return false;const r=m.getBoundingClientRect(),o=D.elementFromPoint(Math.min(innerWidth-2,Math.max(2,r.left+r.width/2)),Math.min(innerHeight-2,Math.max(2,r.top+r.height/2)));return !!o&&m.contains(o)};
+const ventana=()=>Object.keys(V).find(i=>i!=='acVelo'&&encima($(i)));
+W.addEventListener('click',e=>{const t=e.target,b=e.isTrusted&&t.closest&&t.closest(BARRA)&&t.closest('button,[onclick],[data-go]'),i=b&&ventana();if(!i)return;
+ const [abre,cierra]=V[i];cierra();if((abre&&b.matches(abre))||abierto(panel(b))){e.stopImmediatePropagation();e.preventDefault()}},true);
+W.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const i=ventana();if(i)V[i][1]();else if(!uno&&menuOn()&&encima(s))cerrarMenu();else if(uno&&encima($('sidebarEl'))&&abierto($('sidebarEl')))W.closeMobileSidebar();else if(uno&&encima($('pizPanel'))&&fijo($('pizPanel')))W.togglePiz();else return;
+ e.stopImmediatePropagation();e.preventDefault()},true);
+// el iPhone solo avisa el toque en lo que tiene quien lo escuche
+const oye=()=>Object.keys(V).forEach(i=>{const m=$(i);if(m)m.addEventListener('click',()=>{})});
+// enigmas: lo escrito a medias se guarda por enigma y vuelve al reabrirlo; al responder se olvida
+(function(){const m=$(uno?'enigmaModal':'mE'),i=$(uno?'enigmaModalInput':'eI'),t=$(uno?'enigmaModalTitle':'eT');if(!m||!i||!t)return;const medio={},ve=()=>getComputedStyle(m).display!=='none';let v=ve();
+ i.addEventListener('input',()=>{medio[t.textContent]=i.value});i.addEventListener('keydown',e=>{if(e.key==='Enter')delete medio[t.textContent]},true);
+ m.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!/cerrar|cancelar|volver|✕/i.test(b.textContent))delete medio[t.textContent]},true);
+ new MutationObserver(()=>{const a=ve();if(a&&!v&&!i.value&&medio[t.textContent])i.value=medio[t.textContent];v=a}).observe(m,{attributes:true,attributeFilter:['class','style']})})();
+if(uno){
+ // el aviso de la pantalla anterior se va cuando se toca otra cosa de la barra
+ W.addEventListener('click',e=>{const t=$('toastN');if(e.isTrusted&&t&&e.target.closest&&e.target.closest(BARRA))t.style.display='none'},true);
+ const bp=$('bitPanel'),pp=$('pizPanel'),tapa=e=>abierto(e)&&fijo(e),llena=()=>!!pp&&pp.classList.contains('fullscreen'),pizTapa=()=>llena()||tapa(pp);
+ const tb=W.toggleBit,tp=W.togglePiz,tm=W.toggleMobileSidebar,g=W.go,po=W.pcOpen,fs=W.toggleFs;
+ const libre=q=>{if(q!=='bit'&&tapa(bp))tb(false);if(q!=='piz'){if(llena())fs();if(tapa(pp))tp()}if(q!=='menu')W.closeMobileSidebar()};
+ const pinta=()=>{D.documentElement.classList.toggle('ac-tapado',abierto($('sidebarEl'))||tapa(bp)||pizTapa());const n=$('acNav');if(!n)return;const b=n.querySelectorAll('button'),bi=!pizTapa()&&tapa(bp),pi=pizTapa(),p=(D.querySelector('.page.active')||{}).id;
+  [!bi&&!pi&&p==='page-mapa',!bi&&!pi&&p==='page-mochila',bi].forEach((v,i)=>{if(b[i]){b[i].classList.toggle('on',v);b[i].setAttribute('aria-pressed',v)}})};
+ const clicando=()=>!!W.event&&W.event.type==='click'; // la Bitácora que se abre sola en la computadora no cierra el menú
+ W.toggleBit=function(f){if(f===undefined&&abierto(bp)&&pizTapa()){libre('bit');pinta();return} // estaba tapada por la Pizarra: se muestra
+  const r=tb.apply(this,arguments);if(abierto(bp)&&(clicando()||tapa(bp)))libre('bit');pinta();return r};
+ W.togglePiz=function(){const l=llena();if(l)fs();const r=l&&!abierto(pp)?undefined:tp.apply(this,arguments);if(abierto(pp))libre('piz');pinta();return r};
+ W.toggleFs=function(){const r=fs.apply(this,arguments);pinta();return r};
+ W.toggleMobileSidebar=function(){const r=tm.apply(this,arguments);if(abierto($('sidebarEl')))libre('menu');pinta();return r};
+ W.go=function(){const r=g.apply(this,arguments);libre();pinta();return r};
+ if(po)W.pcOpen=function(){const r=po.apply(this,arguments);libre();pinta();return r};
+ [$('sidebarEl'),bp,pp].forEach(x=>x&&new MutationObserver(pinta).observe(x,{attributes:true,attributeFilter:['class']}));addEventListener('resize',pinta);pinta();
+}else if(s){
+ const v=D.createElement('div');v.id='acVelo';s.parentNode.insertBefore(v,s);
+ const velar=()=>{const a=menuOn();if(a){v.style.top=Math.max(0,Math.round(s.getBoundingClientRect().top))+'px';v.style.zIndex=getComputedStyle(s).zIndex}v.style.display=a?'block':'none';D.documentElement.classList.toggle('ac-tapado',a)};
+ // caso 2: el menú empieza debajo de la barra, así el botón que lo abre también lo cierra
+ const bu=$('burger'),top=$('top'),dos=!!$('spStart');
+ const sitio=()=>{if(!dos)return;if(fijo(s)){s.style.top=Math.max(0,Math.round(top.getBoundingClientRect().bottom))+'px';s.style.paddingTop='10px'}else{s.style.top='';s.style.paddingTop=''}};
+ if(bu){bu.addEventListener('click',sitio,true);bu.addEventListener('click',()=>{velar();requestAnimationFrame(velar)})} // el juego acomoda el menú después de abrirlo: se vuelve a medir
+ new MutationObserver(velar).observe(s,{attributes:true,attributeFilter:['class','style']});addEventListener('resize',()=>{if(menuOn())sitio();velar()});velar();
+ W.addEventListener('click',e=>{const t=e.target;if(e.isTrusted&&menuOn()&&t.closest&&t.closest(BARRA+',#foot')&&!t.closest('#burger,#side'))cerrarMenu()},true);
+}
+oye();
+})();
+</script><!--/ULTIMO-->
+<script id="ac-web">
 /* Archivo Cero · medición del caso en la web. Mismos eventos que los otros casos online (caso_inicio, enigma_resuelto,
    pista_pedida, caso_resuelto) más caso_tramo. Solo en archivo0.com.ar; no cuenta ?interno=1, el modo prueba ni las páginas -prueba. */
 (function(){
