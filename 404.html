@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página no encontrada | Archivo Cero</title>
+<script>
+/* Corrige links mal escritos: mayúsculas, espacios, guion bajo, barra o .html al final */
+(function(){try{
+  var p=decodeURIComponent(location.pathname);
+  var n=p.toLowerCase().replace(/\s+/g,'').replace(/_/g,'-').replace(/\/index\.html$/,'/').replace(/\.html\/?$/,'').replace(/\/+$/,'');
+  if(n==='')n='/';
+  if(n!==p&&n!==p.replace(/\/+$/,'')){location.replace(n+location.search+location.hash);}
+}catch(e){}})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;min-height:100%;background:#0b0907;color:#f0ece0;font-family:Georgia,serif}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem;box-sizing:border-box}
+.k{font-family:"Courier Prime",monospace;letter-spacing:.24em;font-size:.8rem;color:#e2604f;text-transform:uppercase}
+h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(2.6rem,9vw,4.5rem);line-height:.95;margin:.6rem 0;color:#d4a017}
+p{font-style:italic;color:rgba(240,236,224,.8);max-width:30rem;line-height:1.5}
+.b{display:inline-block;margin:.5rem;font-family:"Courier Prime",monospace;font-weight:700;letter-spacing:.16em;font-size:.85rem;text-transform:uppercase;text-decoration:none;padding:.9rem 1.2rem}
+.b1{background:#c0392b;color:#f0ece0}.b2{border:1px solid rgba(240,236,224,.3);color:#f0ece0}
+</style>
+</head>
+<body>
+<main>
+  <div class="k">// Error 404 · Expediente no encontrado</div>
+  <h1>Esta pista no lleva a ningún lado</h1>
+  <p>La página que buscás no existe o cambió de lugar. Probá desde el inicio o empezá con un caso gratis.</p>
+  <div><a class="b b1" href="/caso-gratis">Probá gratis</a><a class="b b2" href="/">Ir al inicio</a></div>
+</main>
+</body>
+</html>
