@@ -77,7 +77,7 @@ h1.cg-titulo{font-size:clamp(2.6rem,12.5vw,3.4rem);margin:0 0 .7rem}
 .cg-ok h2{color:#d4a017}
 .cg-ok .cg-links{display:flex;flex-direction:column;gap:.7rem;margin:1.2rem 0}
 .cg-fin{max-width:760px;margin:3.4rem 0 0;font-family:Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1.7;color:rgba(240,236,224,.8)}
-</style>
+.cg-audio{display:block;margin:-.2rem 0 .6rem;font-family:"Courier Prime",monospace;font-size:.82rem;letter-spacing:.06em;color:#d4a017;text-decoration:underline;text-underline-offset:3px}.cg-play{margin-top:.9rem;background:transparent;border:1px solid #d4a017;color:#d4a017;font-family:"Courier Prime",monospace;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.7rem 1rem;cursor:pointer}.cg-play:hover,.cg-play[aria-expanded=true]{background:#d4a017;color:#0b0907}.cg-player iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;margin-top:.8rem}</style>
 <style>@media (max-width:420px){.nav-logo{letter-spacing:.04em!important;font-size:1.05rem!important}.nav-right{gap:.3rem!important}.nav-ig{width:30px!important;height:30px!important}}@media (max-width:360px){.nav-ig[aria-label="Spotify"]{display:none!important}}</style>
 </head>
 <body>
@@ -139,12 +139,14 @@ h1.cg-titulo{font-size:clamp(2.6rem,12.5vw,3.4rem);margin:0 0 .7rem}
         <h2>El Manuscrito</h2>
         <p>A un escritor le llega por correo un manuscrito con su firma y su dedicatoria. Él no lo escribió.</p>
         <small>⏱ 30–45 min · Solo o en grupo · <a href="/el-manuscrito" style="color:inherit">Ver ficha</a></small>
+        <button type="button" class="cg-play" data-ep="7uSwJecLcnVscD1gW6PtnZ" data-cg="manuscrito-teaser" aria-expanded="false">▶ Escuchá el teaser</button><div class="cg-player"></div>
       </article>
       <article class="cg-caso t-interactivo">
         <span class="caso-tag tag-interactivo">Caso X-X — Interactivo online</span>
         <h2>La Cena de los Viernes</h2>
         <p>Tomás cenaba todos los viernes con los mismos cuatro amigos. Esa noche su pareja lo encontró muerto en la cocina. Los cuatro dicen que no vieron nada.</p>
         <small>100% online · Desde el celular o la compu · <a href="/la-cena-de-los-viernes" style="color:inherit">Ver ficha</a></small>
+        <button type="button" class="cg-play" data-ep="1GDXPhLhlPEuzAPGCfHFrp" data-cg="cena-teaser" aria-expanded="false">▶ Escuchá el teaser</button><div class="cg-player"></div>
       </article>
     </div>
 
@@ -169,7 +171,9 @@ h1.cg-titulo{font-size:clamp(2.6rem,12.5vw,3.4rem);margin:0 0 .7rem}
         <p class="cg-sub">Ya podés empezar. También te mandamos los links por mail (si no llega, mirá spam o promociones).</p>
         <div class="cg-links">
           <a class="btn-comprar-clasico" href="https://drive.google.com/file/d/1cGJcOUUt6kFo16WraXR279FCVShLiFtY/view?usp=sharing" target="_blank" rel="noopener" data-cg="manuscrito"><span>Caso #00 · El Manuscrito (PDF)</span><span>→</span></a>
+          <a class="cg-audio" href="https://open.spotify.com/episode/7uSwJecLcnVscD1gW6PtnZ" target="_blank" rel="noopener" data-cg="manuscrito-teaser-ok">🎧 Teaser de El Manuscrito en Spotify →</a>
           <a class="btn-comprar-interactivo" href="/casox-la-cena-de-los-viernes" data-cg="cena"><span>Caso X-X · La Cena de los Viernes</span><span>→</span></a>
+          <a class="cg-audio" href="https://open.spotify.com/episode/1GDXPhLhlPEuzAPGCfHFrp" target="_blank" rel="noopener" data-cg="cena-teaser-ok">🎧 Teaser de La Cena de los Viernes en Spotify →</a>
         </div>
         <p class="cg-nota">¡Mucha suerte! La vas a necesitar. 🗂️</p>
       </div>
@@ -214,5 +218,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()}
   document.addEventListener('click',function(e){var a=e.target.closest('a[data-cg]');if(a)ev('acceso_caso_gratis',{caso:a.getAttribute('data-cg')})});
 })();
 </script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('.cg-play');if(!b)return;var w=b.nextElementSibling;if(w.firstChild){w.innerHTML='';b.setAttribute('aria-expanded','false');b.textContent='▶ Escuchá el teaser';return}w.innerHTML='<iframe src="https://open.spotify.com/embed/episode/'+b.getAttribute('data-ep')+'?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Teaser en Spotify"></iframe>';b.setAttribute('aria-expanded','true');b.textContent='✕ Cerrar el teaser';try{if(typeof gtag==='function')gtag('event','teaser_caso_gratis',{caso:b.getAttribute('data-cg')})}catch(x){}});</script>
 </body>
 </html>
