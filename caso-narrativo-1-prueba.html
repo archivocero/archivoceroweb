@@ -2405,6 +2405,7 @@ function setFlag(f){S.flags[f]=1}
 let toastT=null;
 function toast(t){const e=$id('toastN');if(!e)return;e.textContent=t;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>{e.style.display='none'},3600)}
 function isNight(){return S.phase%2===1}
+function hLuz(c){const l=Math.max(0,S.light);return c<=l?c+' h de luz':l?c+' h, '+(c-l)+' a oscuras':c+' h a oscuras'} // lo que de verdad cuesta algo ahora
 function saveState(){try{localStorage.setItem('ac_n1_st',JSON.stringify({unlocked,visited:[...visited],S,correct}))}catch(e){}}
 function loadState(){try{const s=JSON.parse(localStorage.getItem('ac_n1_st')||'{}');if(s.S){S=Object.assign(S,s.S)}if(s.unlocked)Object.keys(s.unlocked).forEach(k=>{unlocked[k]=!!s.unlocked[k]});if(s.correct)Object.keys(s.correct).forEach(k=>{correct[k]=!!s.correct[k]});if(s.visited)s.visited.forEach(v=>visited.add(v))}catch(e){}[1,2,3].forEach(n=>{if(unlocked[n])setFlag('e'+n)});if(unlocked[1]){give('cuaderno',1);give('fosforos',1);give('telefono',1)}if(unlocked[4])setFlag('e4');refreshAll()}
 
@@ -2494,7 +2495,7 @@ function CASI(n,v){const h=x=>x.test(' '+v+' ');
     if(h(/ (INES|DORMIR|ALGUIEN|GENTE|PERSONAS?|ACAMPAR|COMPANIA) /))return '💭 Las tres noches durmió ahí. Una de las tres, el claro avanzó igual.'}
   if(n===2&&h(/ (AGUA|ARRAYAN|ALERCE|HONGOS|VIENTO|CLARO) /)&&!h(/ (MOJON|PUMA|HORQUETA|TABANO|CHUCAO|LECHUZA) /))return '💭 Eso es un claro, y los claros se mueven. Necesito el mojón, que se queda quieto.';
   return '✗ No es. Algo de lo que ya leí me falta mirarlo mejor.'}
-function enigOk(n,val){if(ENIG_ALT[n].includes(val)||(n===1&&/^[\d ]+$/.test(val)&&val.replace(/ /g,'')==='4162'))return true;
+function enigOk(n,val){if(ENIG_ALT[n].includes(val)||(n===1&&val.split(' ').map(x=>({I:1,II:2,III:3,IV:4,V:5,VI:6})[x]||x).join('')==='4162')||(n===1&&/^[\d ]+$/.test(val)&&val.replace(/ /g,'')==='4162'))return true;
   // la misma respuesta escrita de otra manera: se sacan las palabras de relleno y tiene que quedar solo la respuesta
   const fin=o=>o.replace(/\s+/g,' ').trim();
   if(n===2){const o=fin(val.replace(/\b(ESTA NOCHE|HOY|MIERCOLES( 20)?)\b/g,' ').replace(/^ *(EL )?(CLARO )?(DEL AGUA )?(ESTA|VA A ESTAR|ESTARA|VA|QUEDA)\b/,' ').replace(/\b(DETRAS|ATRAS|MOJON|NUMERO|NRO|N|EL|LA|DE|DEL|EN|ES)\b/g,' '));
@@ -2618,7 +2619,7 @@ function canAdvance(){
   if(S.phase===1)return S.n1?'':'Decidí dónde pasás la noche.';
   if(S.phase===2){if(!unlocked[2])return 'Antes de que oscurezca, resolvé el rumbo al Claro del Agua (Enigma 2).';if(!has('v_agua'))return 'Tenés que ir al Claro del Agua con la última luz.';if(S.cam===null)return 'Elegí dónde dejar la cámara trampa.';return ''}
   if(S.phase===3)return '';
-  if(S.phase===4)return 'Hoy es el último día. Completá la Regla 3 y resolvé el caso.';
+  if(S.phase===4)return !unlocked[3]?'Hoy es el último día. Completá la Regla 3 y resolvé el caso.':S.acc>=3?'Ya está todo dicho. Queda salir al bosque antes de que nieve.':'Hoy es el último día. Con la Regla 3 completa, falta resolver el caso.';
   return 'Ya es la última noche.';
 }
 function nextPhase(){
@@ -2655,11 +2656,11 @@ function renderN1(){
 // ═══ VIAJES ═══
 const PLACES={
   seccional:{n:'Seccional de guardaparques',c:0,page:'seccional',ph:0,t:'Base. Ferrán, los libros y el escritorio de Inés.'},
-  elvira:{n:'Puesto de Elvira',c:2,page:'elvira',ph:0,t:'La puestera del borde del bosque.'},
+  elvira:{n:'Puesto de Elvira',c:2,page:'elvira',ph:0,get t(){return S.phase>=4?'La puestera del borde del bosque. Hoy no sale humo de la chimenea.':'La puestera del borde del bosque.'}},
   campamento:{n:'Campamento de la bióloga',c:2,page:'campamento',ph:0,t:'A 400 m del mojón II.'},
   obrador:{n:'Obrador «Aldea Coihue»',c:2,page:'obrador',ph:0,t:'El proyecto de cabañas.'},
-  radio:{n:'Leer el libro de radio en la seccional',c:2,page:'radio',ph:2,t:'Lo que no viste anoche.',flag:'radio',only:()=>S.n1==='caminata'},
-  vasco:{get n(){return S.n1==='caminata'?'El Vasco, en la tranquera':'Buscar al Vasco en el pueblo'},c:2,page:'vasco',ph:2,get t(){return S.n1==='caminata'?'Ensilla y mira para el monte. Queda de paso.':'El baqueano que anoche te hizo señas.'},flag:'vasco',only:()=>!!S.n1},
+  radio:{n:'Leer el libro de radio en la seccional',c:2,page:'radio',ph:2,t:'Ocho noches de anotaciones, a mano. Leerlas lleva su tiempo.',flag:'radio',only:()=>S.n1==='caminata'},
+  vasco:{get n(){return S.n1==='caminata'?'El Vasco, en la tranquera':'Buscar al Vasco en el pueblo'},c:2,page:'vasco',ph:2,get t(){return S.n1==='caminata'?'Ensilla y mira para el monte. Queda de paso.':S.phase>=4?'El baqueano que te hizo señas el martes a la noche.':'El baqueano que anoche te hizo señas.'},flag:'vasco',only:()=>!!S.n1},
   agua:{n:'Claro del Agua',c:2,page:'agua',ph:2,t:'Donde Inés dejaba la cámara trampa.',only:()=>unlocked[2]}
 };
 function placeCost(k){const p=PLACES[k];if(S.loc[k]||(k==='vasco'&&S.n1==='caminata'))return 0;return p.c+((S.phase>=2&&p.ph===0&&p.c)?1:0)}
@@ -2681,7 +2682,7 @@ function visitMojon(i){
   try{window.pcBack&&window.pcBack(null)}catch(e){}
   if(!window.mjv(i)){spend(1,'Mojón '+MOJ[i].r+' · '+MOJ[i].n)}
   S.mj[i]=S.phase;S.curM=i;setFlag('v_mojon');
-  if(MOJ[i].item)give(MOJ[i].item);
+  if(MOJ[i].item&&!(MOJ[i].item==='brote'&&hasItem('pruebaB')))give(MOJ[i].item);
   refreshAll();go('mojon');saveState();
 }
 function claroAt(i,n){return CLAROS[(((i-3-n)%6)+6)%6]}
@@ -2691,18 +2692,18 @@ function renderMojon(){
   $id('mojonBody').innerHTML='<div class="narr"><figure class="mj-fig">'+(window.__mojArt?window.__mojArt(i):'')+'</figure><div class="when">MOJÓN '+m.r+' — '+m.n.toUpperCase()+'</div><p>'+m.d+'</p><p>Detrás del mojón, hoy, el sendero lleva al <strong>Claro '+claroAt(i,n)+'</strong>.</p><p>'+m.f+'</p>'+(m.f3&&S.phase>=4?'<p>'+m.f3+'</p>':'')+'</div>'
    +(m.item&&hasItem(m.item)?'<div class="nota mj-lleva"><span>🎒</span><span>Te llevaste <strong>'+(m.item==='cinta'?'la cinta':'uno de los brotes')+'</strong>. Está en la mochila.</span></div>':'')
    +'<div class="nota"><span>▸</span><span>Lo que hay detrás de cada mojón cambia cada noche. Lo que anotes hoy vale para hoy.</span></div>'
-   +'<div style="font-size:.82rem;color:var(--text-dim);letter-spacing:.15em;margin-bottom:6px">// OTROS MOJONES</div><div class="places">'+MOJ.map((x,j)=>'<button class="place'+(mjv(j)?' seen':'')+'" onclick="visitMojon('+j+')"><b>'+x.r+' · '+x.n+'</b><span class="cost">'+(mjv(j)?'ya visitado':'1 h de luz')+'</span></button>').join('')+'</div>'
+   +'<div style="font-size:.82rem;color:var(--text-dim);letter-spacing:.15em;margin-bottom:6px">// OTROS MOJONES</div><div class="places">'+MOJ.map((x,j)=>'<button class="place'+(mjv(j)?' seen':'')+'" onclick="visitMojon('+j+')"><b>'+x.r+' · '+x.n+'</b><span class="cost">'+(mjv(j)?'ya visitado':S.phase===5&&!S.done?'esta noche':hLuz(1))+'</span></button>').join('')+'</div>'
    +'<div class="act"><button class="act-btn" onclick="go(\'mapa\')">🗺 VOLVER AL MAPA</button></div>';
 }
 function renderCamPick(){
   const b=$id('camPick');if(!b)return;
   b.innerHTML=MOJ.map((x,j)=>'<button class="'+(S.cam===j?'on':'')+'" onclick="pickCam('+j+')">'+x.r+' · '+x.n+'</button>').join('');
-  $id('camMsg').textContent=S.cam!==null?'Cámara lista para dejar junto a '+MOJ[S.cam].n+'. Podés cambiarla hasta que oscurezca.':'';
+  $id('camMsg').textContent=S.cam===null?'':S.phase===2?'Cámara lista para dejar junto a '+MOJ[S.cam].n+'. Podés cambiarla hasta que oscurezca.':'La cámara pasó la noche junto a '+MOJ[S.cam].n+'.';
 }
 function pickCam(j){if(S.phase!==2){toast('La cámara ya quedó colocada.');return}S.cam=j;renderCamPick();saveState();if($id('page-mapa').classList.contains('active'))drawMap()}
 function renderCampAct(){
   const b=$id('campAct');if(!b)return;
-  b.innerHTML=(S.phase>=4&&!hasItem('kerosene'))?'<button class="act-btn" onclick="takeKero()">🛢 LLEVARTE UN BIDÓN DE KEROSENE</button>':'';
+  b.innerHTML=(S.phase>=4&&!hasItem('kerosene')&&!S.loaded)?'<button class="act-btn" onclick="takeKero()">🛢 LLEVARTE UN BIDÓN DE KEROSENE</button>':'';
 }
 function takeKero(){give('kerosene');renderCampAct();if($id('page-ultima-noche').classList.contains('active'))renderFinal();saveState()}
 function renderFotoNoche(){
@@ -2790,11 +2791,11 @@ function drawMap(off){
   // lista de lugares
   let pl='';
   Object.keys(PLACES).forEach(k=>{const p=PLACES[k];if(S.phase<p.ph)return;if(p.only&&!p.only())return;if(p.flag&&has(p.flag)&&!S.loc[k]&&!(k==='vasco'&&S.n1==='caminata'))return;
-    const c=placeCost(k);pl+='<button class="place'+(S.loc[k]||k==='seccional'?' seen':'')+'" onclick="travel(\''+k+'\')"><b>'+p.n+'</b>'+p.t+(p.r&&!S.loc[k]?'<i class="rumor">'+p.r+'</i>':'')+'<br><span class="cost">'+(k==='seccional'?'sin costo':S.loc[k]?'ya visitado · sin costo':!c?'sin costo':k==='agua'&&S.phase===2?(c<2?'1 h de luz, en la camioneta':'2 h de luz')+' · se llega con la última':c+' h de luz')+'</span></button>'});
-  if(S.phase>=2)MOJ.forEach((x,j)=>{pl+='<button class="place'+(mjv(j)?' seen':'')+'" onclick="visitMojon('+j+')"><b>Mojón '+x.r+' · '+x.n+'</b>'+(S.mj[j]===undefined&&x.rum?'<i class="rumor">'+x.rum+'</i>':!mjv(j)?'<i class="rumor">Pasó otra noche desde que fuiste.</i>':'')+'<span class="cost">'+(mjv(j)?'ya visitado · sin costo':'1 h de luz')+'</span></button>'});
+    const c=placeCost(k);pl+='<button class="place'+(S.loc[k]||k==='seccional'?' seen':'')+'" onclick="travel(\''+k+'\')"><b>'+p.n+'</b>'+p.t+(p.r&&!S.loc[k]?'<i class="rumor">'+p.r+'</i>':'')+'<br><span class="cost">'+(k==='seccional'?'sin costo':S.loc[k]?'ya visitado · sin costo':!c?'sin costo':k==='agua'&&S.phase===2?(c<2?'1 h de luz, en la camioneta':'2 h de luz')+' · se llega con la última':hLuz(c))+'</span></button>'});
+  if(S.phase>=2)MOJ.forEach((x,j)=>{pl+='<button class="place'+(mjv(j)?' seen':'')+'" onclick="visitMojon('+j+')"><b>Mojón '+x.r+' · '+x.n+'</b>'+(S.mj[j]===undefined&&x.rum?'<i class="rumor">'+x.rum+'</i>':!mjv(j)?'<i class="rumor">Pasó otra noche desde que fuiste.</i>':'')+'<span class="cost">'+(mjv(j)?'ya visitado · sin costo':S.phase===5?'esta noche, desde el mallín':hLuz(1))+'</span></button>'});
   $id('placeList').innerHTML=pl;
   const why=canAdvance(),lab=S.phase%2===0?'☾ ESPERAR EL ANOCHECER →':'☀ ESPERAR EL AMANECER →';
-  $id('phaseAct').innerHTML=S.phase>=4?(unlocked[3]?'<button class="act-btn go" onclick="go(\'validacion\')">✓ RESOLVER EL CASO →</button>':'<div class="nota" style="width:100%"><span>▸</span><span>'+why+'</span></div>')
+  $id('phaseAct').innerHTML=S.phase===5?'<button class="act-btn go" onclick="go(\'ultima-noche\')">☾ VOLVER AL MALLÍN →</button>':S.phase>=4?(unlocked[3]?'<button class="act-btn go" onclick="go(\'validacion\')">✓ RESOLVER EL CASO →</button>':'<div class="nota" style="width:100%"><span>▸</span><span>'+why+'</span></div>')
     :'<button class="act-btn go" onclick="nextPhase()"'+(why?' disabled':'')+'>'+lab+'</button>'+(why?'<div class="nota" style="width:100%;margin:0"><span>▸</span><span>'+why+'</span></div>':'');
 }
 
@@ -3296,7 +3297,7 @@ W.walkOv=walkOv;W.ask2=(...a)=>ask2(...a);
 function ask2(msg,yes,onYes,noL){msg=String(msg).replace(/(\d) h\b/g,'$1\u00a0h');
   let m=$id('askN');if(!m){m=document.createElement('div');m.id='askN';document.body.appendChild(m)}
   m.innerHTML='<div class="askN-box"><p>'+msg+'</p><div class="askN-b"><button class="act-btn" id="askNo">'+(noL||'Mejor no')+'</button><button class="act-btn go" id="askYes">'+yes+'</button></div></div>';
-  m.style.display='flex';$id('askNo').onclick=()=>{m.style.display='none'};$id('askYes').onclick=()=>{m.style.display='none';onYes()};
+  m.style.display='flex';const an=document.activeElement;m.onclick=()=>{};try{$id('askNo').focus({preventScroll:true})}catch(e){}$id('askNo').onclick=()=>{m.style.display='none';try{an&&an.focus&&an.focus({preventScroll:true})}catch(e){}};$id('askYes').onclick=()=>{m.style.display='none';onYes()};
 }
 
 // ── 1. LUZ QUE CAMBIA EL CIELO + costo antes de viajar ──
@@ -3311,7 +3312,7 @@ const FOS=c=>{const u=c-Math.max(0,S.light),mt=S.mat===undefined?10:S.mat;return
 // antes de salir: qué cuesta, qué queda y, el miércoles, si después no alcanza para el Claro del Agua
 function viaje(tit,c,go2,cam){
   const osc=c>S.light,qa=S.ride&&!cam?1:2,falta=S.phase===2&&!S.loc.agua&&S.light-c<qa;
-  ask2(tit+'Ir lleva <b>'+c+' h</b> y '+QL()+' de luz.'+(osc?' Vas a caminar <b>'+OSC(c)+'</b>'+FOS(c):'')+(cam?' La camioneta de Quiroga ya está descontada.':'')+(falta?'<br><br>💭 <i>Hoy todavía me falta el Claro del Agua, y llegar hasta ahí '+(qa>1?'son 2 h':'es 1 h con la camioneta')+'.</i>':''),osc?'Ir igual':'Ir',go2,osc?'Mejor no':'Todavía no');
+  ask2(tit+(/libro de radio/.test(tit)?'Leerlo entero':'Ir')+' lleva <b>'+c+' h</b> y '+QL()+' de luz.'+(osc?' Vas a caminar <b>'+OSC(c)+'</b>'+FOS(c):'')+(cam?' La camioneta de Quiroga ya está descontada.':'')+(/Puesto de Elvira/.test(tit)&&S.phase>=4?'<br><br>💭 <i>Desde acá no se ve humo en el puesto.</i>':'')+(falta?'<br><br>💭 <i>Hoy todavía me falta el Claro del Agua, y llegar hasta ahí '+(qa>1?'son 2 h':'es 1 h con la camioneta')+'.</i>':''),osc?'Ir igual':'Ir',go2,osc?'Mejor no':'Todavía no');
 }
 // el jueves pasó otra noche: un mojón ya visto se puede volver a mirar, y vuelve a costar una hora
 W.mjv=i=>S.mj[i]!==undefined&&!(S.phase===4&&S.mj[i]<4);
@@ -3319,7 +3320,7 @@ W.travel=function(k){
   const p=PLACES[k];if(!p)return t0(k);
   if(S.phase%2===1&&S.phase<5)return t0(k);
   const c=placeCost(k);if(S.loc[k]||!c)return t0(k);
-  const go2=()=>walkOv(p.n,'−'+c+' h de luz',()=>t0(k));
+  const go2=()=>(k==='radio'?(a,b,f)=>f():walkOv)(p.n,'−'+hLuz(c),()=>t0(k));
   if(W.__fast)return go2();
   const ag=k==='agua'&&S.phase===2,tit='<b class="via">'+p.n+'</b>';
   const r0=S.ride;S.ride=0;const cam=placeCost(k)>c;S.ride=r0;
@@ -3328,7 +3329,8 @@ W.travel=function(k){
 };
 W.visitMojon=function(i){
   if(S.phase<2||(S.phase%2===1&&S.phase<5)||W.mjv(i))return v0(i);
-  const go2=()=>walkOv('Mojón '+MOJ[i].r+' · '+MOJ[i].n,'−1 h de luz',()=>v0(i));
+  if(S.phase===5){go('ultima-noche');toast('💭 De noche, los seis se recorren desde el mallín, con el farol en la mano.');return}
+  const go2=()=>walkOv('Mojón '+MOJ[i].r+' · '+MOJ[i].n,'−'+hLuz(1),()=>v0(i));
   if(W.__fast)return go2();
   viaje('<b class="via">Mojón '+MOJ[i].r+' · '+MOJ[i].n+'</b>',1,go2);
 };
@@ -3345,7 +3347,7 @@ const fd0=ITEMS.fosforos.d;Object.defineProperty(ITEMS.fosforos,'d',{get(){retur
 const u1=unlockE1;W.unlockE1=function(){u1();if(S.mat===undefined){S.mat=10;saveState()}};
 
 // Elvira se va antes de la nevada
-function elviraGone(){return S.phase>=4&&(!hasItem('farol')||!!S.farolL)}W.elviraGone=elviraGone;
+function elviraGone(){return S.phase>=4}W.elviraGone=elviraGone;
 const rd0=renderDialogs;
 W.renderDialogs=function(){rd0();
   if(elviraGone())document.querySelectorAll('.dlg[data-dlg="elvira"]').forEach(b=>{b.querySelector('.dlg-opts').innerHTML='<div class="dlg-done">El puesto está cerrado. En la puerta, un papel sujeto con una piedra: «Me fui a lo de mi hermana antes de la nevada. — E.»</div>'});
@@ -3390,7 +3392,7 @@ const REF={
   ferran:'«Esa noche no salí de la base. Está en el libro de radio: 23:50 y 00:30. Mentí por la rodilla, no por Inés. Busque a quien entra de noche.»',
   quiroga:'«La estaca la clavé yo, el 13, al otro día de que Inés me dijera dónde era. Quería medirlo antes que nadie, sí. Pero el 14 estaba en Bariloche, con cuarenta testigos. Y a mí me servía que Inés encontrara ese lugar, no que desapareciera.»',
   vasco:'«Esa noche llevé alemanes a La Lechuza, sin permiso. Ahí está la foto, 02:15. Me van a multar, sí. Lo otro no lo hice.»',
-  elvira:'«Mis velas duran una hora y no cruzan el alambrado. Usted ya sabe quién compra kerosene en este pueblo.»'
+  elvira:'💭 Las velas de Elvira duran una hora y no cruzan el alambrado. Ella no fue.'
 };
 const OBJ=[['farol','🏮','Un farol'],['kerosene','🛢','Los bidones de kerosene'],['fogata','🔥','Una fogata'],['linterna','🔦','Una linterna'],['tijera','✂','La tijera de podar']];
 const OBJ_NO={kerosene:'«El kerosene no ilumina nada solo», dice Lerner, y sonríe. Tiene razón: el kerosene alimentaba algo.',fogata:'«¿Una fogata veintitrés noches seguidas? Alguien habría visto el humo.» Los únicos humos que se vieron fueron los del 16 y el 19.',linterna:'«Las pilas no duran toda la noche, y una linterna no es fuego.» La Regla 3 habla de fuego.',tijera:'«Con la tijera corto brotes. Eso no detiene nada.»'};
@@ -3401,7 +3403,7 @@ function renderAcc(){
   h+='<div class="acc-step'+(S.acc>=1?' done':'')+'"><div class="acc-n">1</div><div class="acc-body"><div class="acc-q">¿A quién vas a enfrentar?</div>';
   if(S.acc<1){h+='<div class="acc-grid">'+SUS.map(p=>{const w=S.wrongAcc.includes(p[0]);return '<button class="acc-p'+(w?' no':'')+'" onclick="accuse(\''+p[0]+'\')"'+(w?' disabled':'')+'>'+W.portrait(p[0])+'<b>'+p[1]+'</b><span>'+p[2]+'</span></button>'}).join('')+'</div>';
     S.wrongAcc.forEach(id=>{h+=bub(SUS.find(p=>p[0]===id)[1],REF[id],'no')});
-    h+='<p class="acc-hint">Cada acusación equivocada te cuesta una hora de luz, y con más de '+(S.hard?'1 error':'2 errores')+' ya no llegás con luz al final.'+(S.wrongAcc.length?' Errores hasta ahora: <b>'+S.wrongAcc.length+'</b>.':'')+'</p>';
+    h+='<p class="acc-hint">Cada acusación equivocada te cuesta una hora '+(S.light>0?'de luz':'a oscuras')+', y con más de '+(S.hard?'1 error':'2 errores')+' ya no llegás con luz al final.'+(S.wrongAcc.length?' Errores hasta ahora: <b>'+S.wrongAcc.length+'</b>.':'')+'</p>';
   }else h+=bub('','Enfrentás a <b>Paula Lerner</b>, en su campamento.','ok');
   h+='</div></div>';
   if(S.acc>=1){
@@ -3455,7 +3457,7 @@ W.toFinalNight=function(){
 // Última noche: elegir el mojón
 W.finalMissing=function(){
   const m=[];ensure();
-  if(!hasItem('farol'))m.push(['farol','Un farol que no se apague con el viento.',elviraGone()?'💭 Elvira se fue antes de la nevada, y su farol con ella. ¿Quién más tenía uno?':(has('v_elvira')?'💭 Elvira tiene uno… ¿qué le podría mostrar para que me lo preste?':'💭 ¿Quién en este bosque tiene un farol que aguante toda la noche?')]);
+  if(!hasItem('farol'))m.push(['farol','Un farol que no se apague con el viento.',elviraGone()?'💭 Elvira se fue antes de la nevada, y su farol con ella. ¿Quién más tiene uno?':(has('v_elvira')?'💭 Elvira tiene uno… ¿qué le podría mostrar para que me lo preste?':'💭 ¿Quién en este bosque tiene un farol que aguante toda la noche?')]);
   if(!hasItem('kerosene'))m.push(['kerosene','Kerosene para toda la noche.','💭 Un farol vacío no me sirve de nada. ¿Dónde vi bidones?']);
   if(!hasItem('fosforos'))m.push(['fosforos','Fósforos.','💭 ¿Dónde guardaba Inés sus fósforos?']);
   return m;
@@ -3464,7 +3466,7 @@ const P_FOUND=['El Puma mira al lago. Detrás del mojón la pared de caña colih
 W.renderFinal=function(){
   ensure();const m=finalMissing(),b=$id('finalNeeds'),sc=$id('finalScene');if(!b||!sc)return;
   const row=(ok,t,s)=>'<div class="fin-row"><span style="color:'+(ok?'var(--green)':'var(--red)')+'">'+(ok?'✓':'✗')+'</span><span>'+t+(s?'<br><span class="fin-s">'+s+'</span>':'')+'</span></div>';
-  b.innerHTML=row(hasItem('farol'),'Farol',(m.find(x=>x[0]==='farol')||[])[2])+row(hasItem('kerosene')||!!S.loaded,'Kerosene'+(S.loaded?' · ya está en el farol':''),(m.find(x=>x[0]==='kerosene')||[])[2])+row(hasItem('fosforos')&&S.mat>0,'Fósforos'+(S.mat!==undefined?' · te quedan '+S.mat:''),S.mat===0?'Se te terminaron caminando a oscuras.':(m.find(x=>x[0]==='fosforos')||[])[2])
+  b.innerHTML=row(hasItem('farol'),'Farol',(m.find(x=>x[0]==='farol')||[])[2])+row(hasItem('kerosene')||!!S.loaded,'Kerosene'+(S.loaded?' · ya está en el farol':''),(m.find(x=>x[0]==='kerosene')||[])[2])+row(hasItem('fosforos')&&S.mat>0,'Fósforos'+(S.mat!==undefined?' · te quedan '+S.mat:''),S.mat===0?'No te queda ninguno.':(m.find(x=>x[0]==='fosforos')||[])[2])
     +(m.length?'<p class="fin-warn">Te falta algo. Podés ir a buscarlo desde el Mapa, pero ya es de noche: cada viaje se camina a oscuras.</p>':'');
   const narr=$id('finalNarr'),ring=$id('ringPick'),btn=$id('finalBtn');
   if(S.found){
@@ -3477,7 +3479,7 @@ W.renderFinal=function(){
     if(last!==null){sc.dataset.scene='mojon';sc.dataset.num=MOJ[last].r;sc.dataset.cap='Detrás de '+MOJ[last].n;
       narr.innerHTML='<p>Detrás de '+MOJ[last].n+' hay caña, escarcha y nada más. '+(['Ya no te quedan fósforos: buscás a tientas','Raspás un fósforo para mirar bien','Levantás la vela para mirar bien'][S.tv===undefined?1:S.tv])+': ni hueco, ni árbol, ni luz. <strong>El claro no está acá.</strong></p><p>Volvés al centro del anillo. Cada mojón equivocado es una hora menos antes de que nieve.</p>'}
     else{sc.dataset.scene='caminata';delete sc.dataset.num;sc.dataset.cap='La última noche';
-      narr.innerHTML='<p>Llegás al mallín cuando ya no se distingue el sendero. Los seis mojones están en ronda, quietos, como siempre. No hay humo en ningún lado. Detrás de uno de ellos, esta noche, está el séptimo claro.</p><p>Tenés una sola cuenta para hacer y una caja de fósforos para equivocarte.</p>'}
+      narr.innerHTML='<p>Llegás al mallín cuando ya no se distingue el sendero. Los seis mojones están en ronda, quietos, como siempre. No hay humo en ningún lado. Detrás de uno de ellos, esta noche, está el séptimo claro.</p><p>Tenés una sola cuenta para hacer y '+(S.mat>0?'una caja de fósforos':(S.fx||{}).vela?'una vela':'ni un fósforo')+' para equivocarte.</p>'}
     const xy=(i,r)=>{const a=(-90+i*60)*Math.PI/180;return[160+r*Math.cos(a),130+r*Math.sin(a)]};
     let s='<svg viewBox="0 0 320 260" class="ring-svg"><circle cx="160" cy="130" r="92" class="ring-c"/><text x="160" y="134" class="ring-mid">MALLÍN</text>';
     MOJ.forEach((mo,i)=>{const p=xy(i,92),t=S.tried.includes(i),dis=m.length||t;s+='<g class="ring-m'+(t?' tried':'')+(dis?' dis':'')+'" '+(dis?'':'onclick="pickFinal('+i+')" tabindex="0" role="button" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();pickFinal('+i+')}"')+'><circle cx="'+p[0]+'" cy="'+p[1]+'" r="20"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" class="ring-r">'+mo.r+'</text><text x="'+p[0]+'" y="'+(p[1]+(i===3?36:-27))+'" class="ring-n">'+mo.n+(t?' · vacío':'')+'</text></g>'});
@@ -3539,7 +3541,7 @@ function renderChoices(){
   if(m){
     if(c.mate==='si')m.innerHTML=done('Te quedaste a tomar mate. «Hace un mes, desde el alambrado, vi una luz quieta detrás de La Horqueta», dijo Elvira. «Todas las noches, a la misma altura, como si la hubieran colgado.»');
     else if(c.mate==='no')m.innerHTML=done('Le agradeciste el mate y seguiste camino.');
-    else if(S.loc.elvira&&!(typeof elviraGone==='function'&&0)&&S.phase%2===0&&S.phase<4)m.innerHTML=card('Elvira pone la pava','«¿Se queda a tomar unos mates? Hablo poco, pero cuando hablo, hablo de lo que vi.»',[['☕ Quedarme un rato (−1 h de luz)',"pickCh('mate','si')",1],['Seguir camino',"pickCh('mate','no')"]]);
+    else if(S.loc.elvira&&!(typeof elviraGone==='function'&&0)&&S.phase%2===0&&S.phase<4)m.innerHTML=card('Elvira pone la pava','«¿Se queda a tomar unos mates? Hablo poco, pero cuando hablo, hablo de lo que vi.»',[['☕ Quedarme un rato (−'+hLuz(1)+')',"pickCh('mate','si')",1],['Seguir camino',"pickCh('mate','no')"]]);
     else m.innerHTML='';
   }
   const r=$id('chRide');
@@ -3552,7 +3554,7 @@ function renderChoices(){
   const n=$id('chN2');
   if(n){
     const v=c.n2;$id('n2luz').style.display=v==='velar'?'':'none';$id('n2sleep').style.display=v==='dormir'?'':'none';
-    $id('n2act').style.display=v?'':'none';
+    $id('n2act').style.display=v&&S.phase===3?'':'none';
     n.innerHTML=v?'':card('¿Qué hacés esta noche?','Ferrán dice que el mangrullo es tuyo hasta el amanecer. Mañana es el último día y va a hacer falta toda la luz posible.',[['☾ No dormir: quedarme mirando',"pickCh('n2','velar')",1],['☁ Dormir temprano (+1 h de luz mañana)',"pickCh('n2','dormir')"]]);
   }
 }
@@ -3570,7 +3572,7 @@ const pc0=placeCost;W.placeCost=function(k){let c=pc0(k);if(S.ride&&c>0&&!S.loc[
 // noche 2 exige decidir
 const ca0=canAdvance;W.canAdvance=function(){const m=ca0();if(m)return m;if(S.phase===3&&!ch().n2)return 'Decidí qué hacés esta noche.';return ''};
 // aviso antes de avanzar
-const OWN={ferran:()=>visited.has('seccional'),elvira:()=>!!S.loc.elvira,lerner:()=>!!S.loc.campamento,quiroga:()=>!!S.loc.obrador,vasco:()=>visited.has('vasco')};
+const OWN={ferran:()=>visited.has('seccional'),elvira:()=>!!S.loc.elvira&&S.phase<4,lerner:()=>!has('f_lerner2')&&!!S.loc.campamento,quiroga:()=>!!S.loc.obrador,vasco:()=>visited.has('vasco')};
 function pending(){
   const out=[],fol=S.phase+1;
   Object.keys(folderMap).forEach(id=>{if(folderMap[id]!==fol||visited.has(id))return;const el=$id('item-'+id)||[...document.querySelectorAll('.sb-item')].find(i=>i.getAttribute('onclick')==="go('"+id+"')");if(!el||el.classList.contains('locked')||el.offsetParent===null&&getComputedStyle(el).display==='none')return;if(PLACES[id])return;out.push('📄 '+(pageNames[id]||id))});
@@ -3661,7 +3663,7 @@ function explainDark(){
   ask2('<b style="color:var(--amber)">☾ Caminar a oscuras</b><br><br>Te quedaste sin luz, pero podés seguir. Cada hora que caminás a oscuras:<br>'+(hasItem('fosforos')?'· gasta <b>un fósforo</b> para ver el sendero (cuidalos, más adelante te pueden hacer falta);':'· cuando tengas fósforos, gasta <b>uno</b> para ver el sendero (cuidalos, más adelante te pueden hacer falta);')+'<br>· deja que la nevada te <b>gane terreno</b>.<br><br>Las horas a oscuras se suman en la barra de arriba. Cuantas menos sean, mejor llegás al final. No te va a alcanzar para ir a todos lados: elegí.','Entendido',()=>{},'Cerrar');
 }
 W.explainDark=explainDark;
-const sp=spend;W.spend=function(n,why){const d0=S.debt;sp(n,why);if(S.debt>d0&&!S.darkSeen){S.darkSeen=1;saveState();setTimeout(explainDark,900)}};
+const sp=spend;W.spend=function(n,why){const d0=S.debt;sp(n,why);if(S.debt>d0&&!S.darkSeen){S.darkSeen=1;saveState();const dk=()=>{const m=document.getElementById('askN');if(m&&m.style.display==='flex')setTimeout(dk,400);else explainDark()};setTimeout(dk,900)}};
 const uh=updateHud;W.updateHud=function(){uh();const d=$id('hudDebt');if(!d)return;
   if(S.debt){d.innerHTML='<span class="hd-l">· </span>☾ <span class="hd-l">a oscuras: </span>'+S.debt+' h'+(S.debt>=3?' ⚠':'');d.title='Horas caminadas a oscuras. Cada una gastó un fósforo. Cuantas menos, mejor. Tocá para ver más.';d.style.cursor='pointer';d.onclick=explainDark;d.classList.toggle('warn',S.debt>=6)}};
 })();
@@ -3691,9 +3693,9 @@ W.cerrarCaso=function(){cc();
    3:null};
   if(tier<3){const strong=e.innerHTML.indexOf('<p');const extra=strong>=0?e.innerHTML.slice(strong):'';e.innerHTML=T[tier]+extra}
   const name={1:'RESCATE',2:'RESCATE CON LA NIEVE',3:'RESCATE BAJO LA NIEVE'}[tier];S.endTier=tier;S.endName=name;
-  $id('epiLuz').textContent='Horas caminadas a oscuras: '+d+' · fósforos que te quedaron: '+(S.mat||0)+' · acusaciones erradas: '+nw+' — final: '+name+' ('+tier+' de 3)';
+  $id('epiLuz').textContent='Horas caminadas a oscuras: '+d+' · fósforos que te quedaron: '+(S.mat||0)+' · acusaciones erradas: '+nw+' — final: '+name;
   try{localStorage.setItem('ac_frag_1','LO QUE')}catch(x){}let nfr=0;['ac_frag_1','ac_frag_2','ac_frag_3'].forEach(k=>{try{if(localStorage.getItem(k))nfr++}catch(x){}});
-  if(!e.querySelector('.ac-frag'))e.insertAdjacentHTML('beforeend','<div class="ac-frag" style="margin-top:14px;padding:12px;border:1px solid var(--amber-dim);border-radius:6px"><div style="font-size:.82rem;color:var(--amber);letter-spacing:.2em;margin-bottom:6px">ARCHIVO CERO · UN FRAGMENTO</div>En el bolsillo de la campera de Inés hay una tarjeta que no es de ella, firmada <b>R. A.</b>: «Para el agente que la encontró». Atrás, dos palabras: <b>LO QUE</b>. Es la <b>primera parte</b> de una clave. Llevás <b>'+nfr+' de 3</b> partes.'+(nfr==3?' <b>Clave completa: LO QUE SE CORTA VUELVE.</b> Ingresala en <a href="https://archivo0.com.ar/cero" target="_blank" rel="noopener">archivo0.com.ar/cero</a>.':'')+'</div>');
+  if(!e.querySelector('.ac-frag'))e.insertAdjacentHTML('beforeend','<div class="ac-frag" style="margin-top:14px;padding:12px;border:1px solid var(--amber-dim);border-radius:6px"><div style="font-size:.82rem;color:var(--amber);letter-spacing:.2em;margin-bottom:6px">ARCHIVO CERO · UN FRAGMENTO</div>En el bolsillo de la campera de Inés hay una tarjeta que no es de ella, firmada <b>R. A.</b>: «Para quien la encontró». Atrás, dos palabras: <b>LO QUE</b>. Es la <b>primera parte</b> de una clave. Llevás <b>'+nfr+' de 3</b> partes.'+(nfr==3?' <b>Clave completa: LO QUE SE CORTA VUELVE.</b> Ingresala en <a href="https://archivo0.com.ar/cero" target="_blank" rel="noopener">archivo0.com.ar/cero</a>.':'')+'</div>');
 };
 })();
 </script>
@@ -3806,7 +3808,7 @@ const COMBO={
   'etiqueta+guia':()=>{if(!hasItem('etiqueta')||!hasItem('guia'))return 'Falta algo.';S.inv=S.inv.filter(x=>x!=='etiqueta');give('muestraQ',1);fl().qq=1;return '🧪 Buscás «Q» en la guía: no figura ninguna parcela Q en el permiso de la reserva. '+(S.phase>=2?'La etiqueta dice Q-1 · Horq. · 02:10. Alguien muestrea detrás de La Horqueta, de madrugada.':'La etiqueta dice Q-1 y «Horq.»; el resto es barro. Alguien numera muestras de un lugar que no declara.')},
   'cinta+plano':()=>{fl().marca=1;return '🎗 Atás la cinta a la estaca 12 del plano. Al mirarlo así se ve claro: esa estaca cambia de sendero cada noche y vuelve al mismo a las seis. El plano también es un mapa del bosque que camina.'},
   'brote+etiqueta':()=>{return '🌱 El brote y la etiqueta aparecieron a menos de cuatrocientos metros uno del otro. Puede ser casualidad. Ya no te parece.'},
-  'fosforos+vela':()=>{if(!(S.mat>0))return '¡No te quedan fósforos!';S.mat-=1;fl().vela=1;return '🕯 Encendés la vela. Dura una hora: guardala para cuando la necesites.'}
+  'fosforos+vela':()=>{if(fl().vela)return '🕯 La vela ya está encendida.';if(!(S.mat>0))return '¡No te quedan fósforos!';S.mat-=1;fl().vela=1;return '🕯 Encendés la vela. Dura una hora: guardala para cuando la necesites.'}
 };
 const NOPE={'brujula+plano':'El plano dice dónde estaban las cosas. La brújula, adónde van. No se explican entre sí.','linterna+fosforos':'Una linterna no se enciende con fósforos.','farol+linterna':'Una luz no alimenta a la otra.','farol+fosforos':'El farol está vacío: primero hay que cargarlo.','cuaderno+guia':'La guía no explica nada de lo que anota Inés.','camara+telefono':'Son de marcas distintas. No hay cómo pasar las fotos.'};
 let comb=null;
@@ -4021,7 +4023,7 @@ D.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.gd-o
 setInterval(()=>{if(cb&&mode()==='pens'&&k0!==null&&Date.now()-t0>=STUCK&&Date.now()-t0<STUCK+31000)try{cb()}catch(e){}},15000);
 /* botón en la barra: abre un menú con las 3 opciones ahí mismo */
 const IC={pens:'💭',dir:'➜',off:'○'},NM={pens:'Pensamientos',dir:'Directa',off:'Apagada'};
-const OPTS=[['pens','💭 Pensamientos','Preguntas del agente. Se aclaran si te trabás unos minutos.'],['dir','➜ Directa','Te dice qué hacer.'],['off','○ Apagada','Solo datos, sin ayuda.']];
+const OPTS=[['pens','💭 Pensamientos','Tus preguntas. Se aclaran si te trabás unos minutos.'],['dir','➜ Directa','Te dice qué hacer.'],['off','○ Apagada','Solo datos, sin ayuda.']];
 function chipHTML(){return IC[mode()]+'<span class="gd-cn"> '+NM[mode()]+'</span> ▾'}
 function chip(){return '<span class="gd-wrap"><button type="button" class="gd-chip" aria-haspopup="true" aria-expanded="false" aria-controls="gdMenu" title="Cómo te guía esta barra">'+chipHTML()+'</button></span>'}
 function mountChip(host){if(!host||host.querySelector('.gd-wrap'))return;host.insertAdjacentHTML('beforeend',chip())}
@@ -4307,7 +4309,7 @@ const wo2=new MutationObserver(()=>{const o=$g('walkOv');if(o&&o.style.display==
 // ═════════ 2. PISTAS EN TRES NIVELES ═════════
 const HL={
   1:['Inés anotó cómo acordarse de la combinación. No es un número cualquiera: son lugares. Empezá por lo que dejó en su escritorio.',HINTS[1],'La combinación son cuatro mojones. Cada uno tiene un número romano (I a VI): pasalos a cifras y escribilos en el orden en que Inés los caminó su primer día de campo. La fecha de ese día está en el legajo; el orden, en el libro de recorridas.'],
-  2:['El bosque no se mueve al azar: sigue una regla. La segunda regla del cuaderno de Inés lo dice.',HINTS[2],'Tomá una noche de la tabla del cuaderno en la que se sepa dónde estaba el Agua. Avanzá un mojón por cada noche hasta la del miércoles 20, en el sentido que dice el Vasco. Si te pasás del VI, seguís desde el I. Comprobalo después visitando un mojón de día: el sendero de atrás tiene que llevar al Claro del Agua.'],
+  2:['El bosque no se mueve al azar: sigue una regla. La segunda regla del cuaderno de Inés lo dice.',HINTS[2],'Tomá una noche de la tabla del cuaderno en la que se sepa dónde estaba el Agua. Avanzá un mojón por cada noche hasta la del miércoles 20, siempre en orden: del I al II, del II al III. Si te pasás del VI, seguís desde el I. Ojo si salís a mirar de día: el paso de esta noche todavía no pasó, y el Agua está un mojón antes.'],
   3:['La respuesta es una sola palabra, y la dijeron tres personas distintas con otras palabras.','Mirá tres cosas: las pruebas fechadas de la hoja arrancada, el dicho de Elvira y lo que Lerner compró en la ferretería. Todo apunta a lo mismo.',HINTS[3]]
 };
 const LV=['EMPUJÓN','DIRECCIÓN','CASI LA RESPUESTA'];
@@ -4335,7 +4337,7 @@ W.requestHint=function(a){
   $g('hintContent').textContent=HL[n][L-1];$g('hintPanel').classList.add('active');
   let m=$g('hintMore');if(!m){m=D.createElement('div');m.id='hintMore';$g('hintPanel').appendChild(m)}
   const free=!(PH_LIGHT[S.phase]>0);
-  m.innerHTML=L<3?'<button onclick="requestHint(\''+n+'.'+(L+1)+'\')">Necesito más ayuda → nivel '+(L+1)+'</button><span>'+(free?'De noche no gasta luz.':'Cuesta '+hintCost()+' h de luz.')+' Cada nivel cuenta para tu rango.</span>':'<span>Ya viste todos los niveles de este día.</span>';
+  m.innerHTML=L<3?'<button onclick="requestHint(\''+n+'.'+(L+1)+'\')">Necesito más ayuda → nivel '+(L+1)+'</button><span>'+(S.done?'El caso ya está cerrado: no cuesta nada.':free?'De noche no gasta luz.':'Cuesta '+hLuz(hintCost())+'.')+' Cada nivel cuenta para tu rango.</span>':'<span>Ya viste todos los niveles de este día.</span>';
   menuPaint();
 };
 const hm=D.querySelector('#hintsModal p');if(hm)hm.innerHTML='Usá las pistas solo si te trabás. Cada día tiene <b>tres niveles</b>: primero un empujón, después una dirección y por último casi la respuesta. De día, cada nivel nuevo cuesta luz.';
@@ -4432,7 +4434,7 @@ function drawCard(cv,st){
   const cells=[['TIEMPO',st.time],['A OSCURAS',st.dark+' h'],['FÓSFOROS',st.mat],['CONTRADICCIONES',st.contra+'/'+st.total],['PISTAS',st.hints],['OBJETOS',st.items]];
   cells.forEach((q,i)=>{const col=i%3,row=Math.floor(i/3),cx=110+(w-220)/6+col*((w-220)/3),cy=py+70+row*130;
     c.fillStyle='#8aab90';c.font='22px "Share Tech Mono",monospace';c.fillText(q[0],cx,cy);c.fillStyle='#f4ecd8';c.font='bold 54px "Share Tech Mono",monospace';c.fillText(String(q[1]),cx,cy+58)});
-  c.fillStyle='#c8d9cc';c.font='italic 30px Georgia,serif';c.fillText('Expediente cerrado por un agente de Archivo Cero',w/2,py+ph+70);
+  c.fillStyle='#c8d9cc';c.font='italic 30px Georgia,serif';c.fillText('Expediente cerrado · Archivo Cero',w/2,py+ph+70);
   c.fillStyle='#e8a830';c.font='36px "Share Tech Mono",monospace';c.fillText('¿PODÉS RESOLVERLO MÁS RÁPIDO?',w/2,h-190);
   c.fillStyle='#f4ecd8';c.font='32px "Share Tech Mono",monospace';c.fillText('archivo0.com.ar  ·  @archivocero0',w/2,h-120);
 }
@@ -5887,7 +5889,7 @@ const _sm=window.submitEnigmaModal;if(_sm)window.submitEnigmaModal=function(){co
 const _cV=window.checkV;window.checkV=function(n){_cV(n);sfx(correct[n]?'ok':'err')};
 let hintsN=0;const hs=new Set(),hf=window.requestHint?'requestHint':'openHints',_hf=window[hf];window[hf]=function(a){hs.add(a===undefined?Math.random():a);hintsN=hs.size;_hf.apply(null,arguments)};
 const RK=['Aprendiz','Detective','Inspector'];
-const _cc=window.cerrarCaso;window.cerrarCaso=function(){_cc();sfx('stamp');hintsN=Math.max(hintsN,window.hintCount?window.hintCount():0);const sc=timerSeconds/60+5*hintsN,r=sc<=C.rank[0]?2:sc<=C.rank[1]?1:0;const best=Math.max(r,RK.indexOf(ls.g('ac_rank')||'Aprendiz'));ls.s('ac_rank',RK[best]);ls.s('ac_rank_n',(+ls.g('ac_rank_n')||0)+1);const t=$('finalTime'),mm=Math.floor(timerSeconds/60),ss=timerSeconds%60;if(!$('rankLine')){const rl='<div id="rankLine" style="margin:10px 0;text-align:center;color:var(--amber);font-family:var(--font-display);letter-spacing:.1em">RANGO · '+RK[r].toUpperCase()+(t?'':' · '+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss)+' · '+hintsN+' pista(s)</div>';if(t)t.parentElement.insertAdjacentHTML('afterend',rl);else $('casoModal').firstElementChild.insertAdjacentHTML('afterbegin',rl)};const el=$('epiLuz');if(el&&!$('acInforme')&&S.endTier){const nw=(S.wrongAcc||[]).length,cap=S.hard?1:2;el.insertAdjacentHTML('afterend','<div id="acInforme" style="margin:0 0 16px;padding:12px;border:1px solid var(--amber-dim);border-radius:6px;font-size:.85rem;line-height:1.7;color:var(--text-mid)"><div style="font-size:.82rem;color:var(--amber);letter-spacing:.2em;margin-bottom:6px">INFORME DEL AGENTE · EXPEDIENTE 1</div>Final: <b>'+S.endName+' ('+S.endTier+' de 3)</b> · Tiempo: <b>'+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss+'</b> · Horas a oscuras: <b>'+S.debt+'</b> · Fósforos: <b>'+(S.mat||0)+'</b> · Acusaciones erradas: <b>'+nw+'</b> · Pistas: <b>'+hintsN+'</b> · Rango: <b>'+RK[r]+'</b>'+(S.hard?' · modo Cerrado':'')+'<div style="margin-top:6px">'+(S.endTier===1?'Llegaste al mejor final.':'Para el mejor final: llegá con menos de 3 horas a oscuras, con algún fósforo y sin más de '+cap+' acusaci'+(cap==1?'ón errada':'ones erradas')+'.')+'</div><div style="margin-top:6px;font-style:italic">Expediente remitido a R. A. · Archivo Cero</div></div>');el.style.display='none';const rl2=$('rankLine');if(rl2)rl2.style.display='none'}try{saveState()}catch(e){}window.dispatchEvent(new Event('ac:fin'))};
+const _cc=window.cerrarCaso;window.cerrarCaso=function(){_cc();sfx('stamp');hintsN=Math.max(hintsN,window.hintCount?window.hintCount():0);const sc=timerSeconds/60+5*hintsN,r=sc<=C.rank[0]?2:sc<=C.rank[1]?1:0;const best=Math.max(r,RK.indexOf(ls.g('ac_rank')||'Aprendiz'));ls.s('ac_rank',RK[best]);ls.s('ac_rank_n',(+ls.g('ac_rank_n')||0)+1);const t=$('finalTime'),mm=Math.floor(timerSeconds/60),ss=timerSeconds%60;if(!$('rankLine')){const rl='<div id="rankLine" style="margin:10px 0;text-align:center;color:var(--amber);font-family:var(--font-display);letter-spacing:.1em">RANGO · '+RK[r].toUpperCase()+(t?'':' · '+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss)+' · '+hintsN+' pista(s)</div>';if(t)t.parentElement.insertAdjacentHTML('afterend',rl);else $('casoModal').firstElementChild.insertAdjacentHTML('afterbegin',rl)};const el=$('epiLuz');if(el&&!$('acInforme')&&S.endTier){const nw=(S.wrongAcc||[]).length,cap=S.hard?1:2;el.insertAdjacentHTML('afterend','<div id="acInforme" style="margin:0 0 16px;padding:12px;border:1px solid var(--amber-dim);border-radius:6px;font-size:.85rem;line-height:1.7;color:var(--text-mid)"><div style="font-size:.82rem;color:var(--amber);letter-spacing:.2em;margin-bottom:6px">TU INFORME · EXPEDIENTE 1</div>Final: <b>'+S.endName+'</b> · Tiempo: <b>'+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss+'</b> · Horas a oscuras: <b>'+S.debt+'</b> · Fósforos: <b>'+(S.mat||0)+'</b> · Acusaciones erradas: <b>'+nw+'</b> · Pistas: <b>'+hintsN+'</b> · Rango: <b>'+RK[r]+'</b>'+(S.hard?' · modo Cerrado':'')+'<div style="margin-top:6px">'+(S.endTier===1?'Llegaste al mejor final.':'Para el mejor final: llegá con menos de 3 horas a oscuras, con algún fósforo y sin más de '+cap+' acusaci'+(cap==1?'ón errada':'ones erradas')+'.')+'</div><div style="margin-top:6px;font-style:italic">Expediente remitido a R. A. · Archivo Cero</div></div>');el.style.display='none';const rl2=$('rankLine');if(rl2)rl2.style.display='none'}try{saveState()}catch(e){}window.dispatchEvent(new Event('ac:fin'))};
 const rk=ls.g('ac_rank'),sm=document.querySelector('.splash-meta-item');if(rk&&sm)sm.parentElement.insertAdjacentHTML('beforeend','<div class="splash-meta-item"><div class="splash-meta-label">TU RANGO</div><div class="splash-meta-val">'+rk+'</div></div>');
 const _dr=window.doReset;if(_dr)window.doReset=function(){ls.s(SK,'[]');_dr()};
 C.stamps.forEach(a=>{const e=document.querySelector('#page-'+a[0]+' .informe,#page-'+a[0]+' .doc-card');if(e){e.style.position='relative';e.insertAdjacentHTML('beforeend','<div class="stampx" style="color:'+a[2]+'">'+a[1]+'</div>')}});
@@ -6722,7 +6724,7 @@ function cuando(){const p=S.phase,u=Math.max(0,(PH_LIGHT[p]||0)-Math.max(0,S.lig
 const VUE={
  seccional:{1:['La estufa es lo único que se oye. Afuera, el bosque es una sola mancha contra el vidrio.','Ferrán dejó la radio prendida, por si alguien llama. No llama nadie.'],
   2:['Hay escarcha en los vidrios y la estufa recién prendida. El libro de recorridas sigue abierto en la misma página.','Ferrán mira tus botas antes que tu cara y empuja el mate hacia tu lado de la mesa.'],
-  3:['Afuera cruje el frío. Ferrán duerme sentado, con la pierna arriba de la silla y la radio en el regazo.'],
+  3:['Afuera cruje el frío. Ferrán cabecea en la silla, con la pierna en alto y la radio en el regazo. Cuando entrás, abre un ojo.'],
   4:['El cielo está blanco y bajo. Ferrán escucha el pronóstico con el volumen al mínimo, como si así fuera a nevar menos.','La taza de Inés sigue colgada de su gancho. Nadie la movió.']},
  elvira:{2:['Sale humo de la chimenea del puesto. Elvira ya estaba en la puerta antes de que llegaras.','«Volvió», te dice. No es una pregunta.'],
   4:['La puerta está cerrada y no sale humo de la chimenea. El perro tampoco está.','En la puerta, un papel sujeto con una piedra: «Me fui a lo de mi hermana antes de la nevada. E.»']},
@@ -6780,7 +6782,7 @@ try{
   Q[4].si=()=>S.mj[1]!==undefined;
 }catch(e){console.error('c1mas preguntas',e)}
 const EV=W.__EV,R=W.__R;
-W.__evNo=(id,k)=>(id==='elvira'&&(k==='humoE'||k==='cuaderno'))||(id==='ferran'&&k==='radio')||(id==='lerner'&&k==='planilla'&&!!fl().pl4);
+W.__evNo=(id,k)=>(id==='elvira'&&(k==='humoE'||k==='cuaderno'))||(id==='ferran'&&k==='radio')||(id==='lerner'&&(k==='planilla'&&!!fl().pl4||k==='fotoL'||S.flags.f_lerner2))||(id==='vasco'&&k==='fotoT')||(id==='elvira'&&S.phase>=4); // lo que tiene su propio botón no se repite en la lista; a quien se fue o ya no contesta no se le muestra nada
 if(R){
   const mas={
    ferran:{planilla:{t:'Números de árboles. Yo cuento gente, y me falta una.',e:'triste'},remitos:{t:'Los fui a buscar yo, apenas abrió el corralón. No me pida que opine: me pidió papeles, y son papeles.',e:'calmo'},brujula:{t:'Acá adentro todas terminan mintiendo. Por eso yo no firmo rumbos.',e:'evasivo'}},
@@ -7256,8 +7258,8 @@ function viva(t,fs){
   return h;
 }
 function rotulos(svg){svg.querySelectorAll('g.map-node').forEach(g=>{const oc=g.getAttribute('onclick')||'';let l='',m=oc.match(/travel\('(\w+)'\)/);
-  if(m){const k=m[1],c=placeCost(k);l=k==='agua'?'Claro del Agua'+(S.loc.agua?' · ya visitado':S.phase===2?(c<2?' · 1 h de luz':' · 2 h de luz')+', con la última':' · '+c+' h de luz'):LARGO[k]+(k==='seccional'?' · sin costo':S.loc[k]?' · ya visitado':' · '+c+' h de luz')}
-  m=oc.match(/visitMojon\((\d)\)/);if(m){const i=+m[1];l='Mojón '+MOJ[i].r+' · '+MOJ[i].n+(S.phase<2?' · se abre mañana':mjv(i)?' · ya visitado':' · 1 h de luz')+(MOJ[i].rum&&S.mj[i]===undefined?'\n'+MOJ[i].rum:'')}
+  if(m){const k=m[1],c=placeCost(k);l=k==='agua'?'Claro del Agua'+(S.loc.agua?' · ya visitado':S.phase===2?(c<2?' · 1 h de luz':' · 2 h de luz')+', con la última':' · '+hLuz(c)):LARGO[k]+(k==='seccional'?' · sin costo':S.loc[k]?' · ya visitado':' · '+hLuz(c))}
+  m=oc.match(/visitMojon\((\d)\)/);if(m){const i=+m[1];l='Mojón '+MOJ[i].r+' · '+MOJ[i].n+(S.phase<2?' · se abre mañana':mjv(i)?' · ya visitado':S.phase===5?'':' · '+hLuz(1))+(MOJ[i].rum&&S.mj[i]===undefined?'\n'+MOJ[i].rum:'')}
   if(!l)return;g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',l.replace('\n',' · '));g.insertAdjacentHTML('afterbegin','<title>'+l+'</title>');
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})})}
 
@@ -7607,6 +7609,36 @@ W.__mojArt=i=>{dia4=S.phase>=4;P=dia4?P4:P0;U='mj'+i+(dia4?'b':'a');
   if(i===4&&!dia4)o+='<g fill="none" stroke="#e9ece4" stroke-width="7" stroke-linecap="round" opacity=".2"><path d="M560 190 q-16 -26 4 -52 q18 -26 0 -58"/><path d="M596 176 q-12 -24 4 -46 q14 -22 2 -50"/></g>';
   return o+'<rect width="640" height="300" fill="url(#'+U+'v)"/></svg>'};
 })();
+</script><script id="c1finJs">/* Caso 1, 30/12: segunda revisión de otro agente. Lo último que se carga del caso 1.
+   · con el caso cerrado nada gasta horas, luz ni fósforos: el final que tocó es el que queda
+   · salir hacia el bosque pregunta antes, porque termina el día
+   · objetos de las escenas que hablaban de otro momento */
+(function(){'use strict';
+const W=window,$=i=>document.getElementById(i),fl=()=>S.fx=S.fx||{},noche=()=>S.phase%2===1;
+// ── caso cerrado ──
+const sp=W.spend;W.spend=function(){if(S.done)return;return sp.apply(this,arguments)};
+const pc=W.placeCost;W.placeCost=function(){return S.done?0:pc.apply(this,arguments)};
+const mv=W.mjv;W.mjv=i=>S.done||mv(i);
+const cc=W.cerrarCaso;W.cerrarCaso=function(){if(S.done&&S.fin){S.debt=S.fin.d;S.mat=S.fin.m}else if(!S.done)S.fin={d:S.debt,m:S.mat};return cc.apply(this,arguments)};
+const rh=W.requestHint;W.requestHint=function(){if(!S.done)return rh.apply(this,arguments);const h=JSON.stringify(S.hl||{}),r=rh.apply(this,arguments);S.hl=JSON.parse(h);saveState();return r};
+// ── salir hacia el bosque ──
+const tf=W.toFinalNight;W.toFinalNight=function(){
+  if((W.__fast&&!W.__preg)||S.acc<3||S.phase!==4)return tf.apply(this,arguments);
+  const P=[];if(!S.loaded&&!hasItem('kerosene'))P.push('El farol está vacío, y no tengo con qué llenarlo.');if(!hasItem('fosforos')||S.mat===0)P.push('Y no me queda ni un fósforo.');
+  ask2('<b class="via">La última noche</b>Si salís ahora, se termina el día'+(S.light>0?', y todavía te queda'+(S.light===1?' <b>1 h</b>':'n <b>'+S.light+' h</b>')+' de luz':'')+'. Lo que falte buscar, después se camina a oscuras.'+(P.length?'<br><br>💭 <i>'+P.join(' ')+'</i>':''),'Salir',()=>tf(),'Todavía no')};
+// ── escenas ──
+try{const E=W.PC1.SCN,p=(k,id)=>E[k].spots.find(x=>x.id===id),nuevo=(o,k,f)=>{const v=o[k];o[k]=function(){const r=f();return r===undefined?v.apply(this,arguments):r}},SIN='La linterna no tiene pilas.';
+  p('seccional','ventana').use.linterna=()=>SIN+(noche()?' Del otro lado del vidrio no se ve nada.':' Y es de día.');
+  p('seccional','casillero').use.linterna=()=>SIN;
+  nuevo(p('puesto','ermita').use,'farol',()=>S.farolL?'El farol de Lerner no pega con la ermita. Lo volvés a guardar.':S.loaded?'El farol de Elvira, al lado de la ermita, parece de ahí. «No se apaga con el viento», te dijo.':undefined);
+  const v=p('puesto','ventana'),g=v.got;Object.defineProperty(v,'got',{get:()=>W.elviraGone()?'Un frasco con dos pilas grandes junto a la ventana, casi nuevas. No hay a quién pedírselas: dejás una nota debajo de la piedra.':g});
+  const b=p('campamento','bidones');nuevo(b,'look',()=>S.loaded&&!hasItem('kerosene')?'Quedan dos bidones rojos. Con el tercero cargaste el farol.':undefined);nuevo(b,'act',()=>S.loaded?null:undefined);
+  b.use.fosforos=()=>'¿Un fósforo al lado del kerosene? Mejor no.';
+}catch(e){console.error('c1fin escenas',e)}
+// ── Esc también cierra el informe ──
+W.addEventListener('keydown',e=>{const m=$('casoModal');if(e.key==='Escape'&&m&&getComputedStyle(m).display!=='none'&&!document.querySelector('html.rl-open')&&W.closeCasoModal){W.closeCasoModal();e.preventDefault()}});
+try{refreshAll()}catch(e){}
+})();
 </script><!--/C1MAS--><style id="acleg">.splash-casenum,.splash-meta-label,.t-badge,.t-status,.sb-free-label,.sb-head,.fb,.sb-lock,.sb-prog-label,.sb-prog-pct,.piz-title,.piz-btn,.piz-tool,.cork-card-head,.footer,.ch-ref,.ch-badge,.cm-l,.dc-title,.dc-ref,.inf-org,.sosp-coartada,.cipher-label,.enigma-label,.val-q,.hint-title,.sz-btn,.nota-ms-pre,.wifi-hdr,.tour-num,.mobile-menu-btn,.hud,.narr .when,.dlg-role,.place .cost,.cuad h4,.cam-bar,#duskOv .d4,#bitBadge,.bit-day,.bit-new,.bit-nh,.wh-head,.acc-who,.ring-n,.ch-t,.dlg-pat,.sb-sub,.set-row small,.set-tg,.set-note,#saveInd,.hud-hard,.coach small,#hintMore span,.sum-s h4,#nowBar .nb-l,.sb-help-h,.hub-h,.hub-q span,.oc-t small,.oc-s,html.relato .mobile-menu-btn,.rv-next,#prologOv .pr-h,#prologOv .pr-skip,#chOv .ch-k,.pc-kick,.pc-count,.pc-dots,.pc-close,.pc-lbl,.pc-trayh,.pc-swipe,.gd-chip,.gd-mh,.gd-opt small,.t-right .tbtn.amber,#hud,#seenC,.t-right .tbtn.amber[onclick^="openHints"],#acNav button,#rlBox .rl-tap,.wa-rt span,.wa-badge{font-size:12.5px}.sb-icon,.breadcrumb,.cork-del,.inf-sub,.wa-last,.wa-time,.wa-date,.sosp-role,.sosp-dato,.val-check,.val-fb,.btn-spotify-toggle,.hint-menu-btn,.tour-next,.tour-skip,.dlg-done,#duskOv .d1,.page.stage .scene-when,.bit-tag,.scene .torch-hint,.set-sec h4,.dlg-conf-l .ce,.sum-chip,#boot.forest .bl:first-child .bw,#boot.forest .bw,#nowBar,html.relato .t-logo,.pc-act,.inf-k,.pc-go b{font-size:13px}#chOv .ch-rc li,#chOv .ch-rc p{font-size:15px!important}#chOv .ch-q li{font-size:16px!important}#chOv .ch-rh{font-size:12.5px!important;letter-spacing:.16em}#chOv .ch-s{font-size:12.5px!important}#chOv .ch-go{font-size:13px!important;padding:11px 24px}</style><!--ULTIMO--><style id="acult">@media(max-width:680px){#acNav button.on{background:rgba(232,168,48,.17);box-shadow:inset 0 3px 0 var(--amber)}}.ac-tapado .sc-back{display:none!important}</style><script>
 /* ═══ Lo último que se toca es lo que se ve (los siete casos) · Lu 29/12 ═══
    · caso 1: Bitácora, Pizarra, Menú, Mapa y Mochila no se tapan entre sí: abrir uno cierra el otro (en la compu la Bitácora queda al costado)
@@ -7620,11 +7652,15 @@ const fijo=e=>!!e&&getComputedStyle(e).position==='fixed',clic=i=>()=>{const b=$
 const BARRA=uno?'.topbar,#acNav,#nowBar':'#top,#now',s=$('side');
 const menuOn=()=>abierto(s)&&fijo(s),cerrarMenu=()=>s.classList.remove('on','open');
 // ventana → [qué botón la abre, cómo se cierra, si tocar afuera la cierra]
-const V=uno?{hintsModal:['[onclick="openHints()"]',()=>W.closeHints(),1],setModal:['#btnSet',()=>W.closeSet(),1],sumModal:['',()=>W.closeSum(),1],enigmaModal:['',()=>W.closeEnigmaModal(),0]}
+const V=uno?{hintsModal:['[onclick="openHints()"]',()=>W.closeHints(),1],setModal:['#btnSet',()=>W.closeSet(),1],sumModal:['',()=>W.closeSum(),1],enigmaModal:['',()=>W.closeEnigmaModal(),0],askN:['',clic('askNo'),0],resetModal:['',()=>W.closeResetModal(),1]}
  :{mH:['#bHint',clic('hX'),1],mS:['#bSet',clic($('oX')?'oX':'sX'),1],mSum:['',clic($('sumX')?'sumX':'smX'),1],mE:['',clic('eX'),0],mN:['',clic('nX'),0],mNot:['',clic('ntX'),0],acVelo:['#burger',cerrarMenu,1]};
 // el panel que abre cada botón: si ya está abierto debajo de la ventana, no hay que volver a tocarlo (lo cerraría)
 const panel=b=>b.matches('.mobile-menu-btn')?$('sidebarEl'):b.matches('#btnBit,#acNav button:nth-child(3)')?$('bitPanel'):b.matches('#btnPiz')?$('pizPanel'):b.matches('#burger')?s:null;
 function atras(e,m){const o=D.elementsFromPoint(e.clientX,e.clientY).find(x=>!m.contains(x)),b=o&&o.closest('button,[onclick],[data-go]');return b&&b.closest(BARRA)?b:null}
+// dos toques seguidos en el mismo punto: el primero cambió la pantalla y el segundo cae en otro botón que la persona no eligió
+let ut=null;W.addEventListener('click',e=>{if(!e.isTrusted||!e.detail)return;const b=e.target.closest&&e.target.closest('button,[role=button],[onclick],[data-go],a[href]'),t=performance.now(),tx=b?b.textContent:'';
+ if(ut&&t-ut.t<350&&Math.abs(e.clientX-ut.x)<14&&Math.abs(e.clientY-ut.y)<14&&b&&ut.b&&b!==ut.b&&!ut.b.isConnected&&tx!==ut.tx){e.stopImmediatePropagation();e.preventDefault();return}
+ ut={t,x:e.clientX,y:e.clientY,b,tx}},true);
 let baja=null;W.addEventListener('pointerdown',e=>{baja=e.target},true);
 W.addEventListener('click',e=>{const m=e.target;if(!e.isTrusted||!m||!m.id||!Object.prototype.hasOwnProperty.call(V,m.id))return;
  if(baja&&baja!==m){e.stopImmediatePropagation();return} // el dedo empezó adentro (elegir texto, por ejemplo): no se cierra
