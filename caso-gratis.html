@@ -130,20 +130,20 @@ h1.cg-titulo{font-size:clamp(2.6rem,12.5vw,3.4rem);margin:0 0 .7rem}
 <header class="cg-hero"><div class="section">
   <p class="section-label">Expedientes gratuitos</p>
   <h1 class="cg-titulo">Probá Archivo Cero, gratis</h1>
-  <p class="cg-lead"><strong>El Manuscrito</strong> (PDF) + <strong>La Cena de los Viernes</strong> (online). Dos casos, dos formas de jugar. Dejá tu email y accedés al instante a los dos.</p>
+  <p class="cg-lead">Son juegos para resolver en casa: te damos las pruebas y vos descubrís qué pasó. Uno se juega online, el otro es un PDF.</p>
 
   <div class="cg-grid">
     <div class="cg-casos">
       <article class="cg-caso t-clasico">
         <span class="caso-tag tag-rojo">Caso #00 — PDF</span>
         <h2>El Manuscrito</h2>
-        <p>Un escritor recibe un manuscrito firmado con su nombre... pero él no lo escribió. Documentos, registros y pistas para reconstruir lo ocurrido.</p>
+        <p>A un escritor le llega por correo un manuscrito con su firma y su dedicatoria. Él no lo escribió.</p>
         <small>⏱ 30–45 min · Solo o en grupo · <a href="/el-manuscrito" style="color:inherit">Ver ficha</a></small>
       </article>
       <article class="cg-caso t-interactivo">
         <span class="caso-tag tag-interactivo">Caso X-X — Interactivo online</span>
         <h2>La Cena de los Viernes</h2>
-        <p>Recorrés la escena, analizás evidencias y reconstruís qué pasó durante una noche que terminó en asesinato.</p>
+        <p>Tomás cenaba todos los viernes con los mismos cuatro amigos. Esa noche su pareja lo encontró muerto en la cocina. Los cuatro dicen que no vieron nada.</p>
         <small>100% online · Desde el celular o la compu · <a href="/la-cena-de-los-viernes" style="color:inherit">Ver ficha</a></small>
       </article>
     </div>
@@ -214,6 +214,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()}
   document.addEventListener('click',function(e){var a=e.target.closest('a[data-cg]');if(a)ev('acceso_caso_gratis',{caso:a.getAttribute('data-cg')})});
 })();
 </script>
-<script src="/newsletter.js" defer></script>
 </body>
 </html>
