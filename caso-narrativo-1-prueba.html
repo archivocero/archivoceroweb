@@ -1715,7 +1715,7 @@ html.rl-open,html.rl-open body{overflow:hidden}
   <div class="enigma-block">
     <div class="enigma-label">// ENIGMA 1 — ABRIR EL CASILLERO 7</div>
     <div class="enigma-row">
-      <input class="enigma-input" id="e1page" placeholder="_ _ _ _" maxlength="20" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')checkE(1)">
+      <input class="enigma-input" id="e1page" placeholder="_ _ _ _" maxlength="80" onkeydown="if(event.key==='Enter')checkE(1)">
       <button class="enigma-submit" onclick="checkE(1)">VERIFICAR</button>
     </div>
     <div class="enigma-msg" id="e1pagemsg"></div>
@@ -1771,7 +1771,7 @@ html.rl-open,html.rl-open body{overflow:hidden}
   <div class="enigma-block" id="e2block" style="display:none">
     <div class="enigma-label">// ENIGMA 2 — ¿DETRÁS DE QUÉ MOJÓN VA A ESTAR EL CLARO DEL AGUA ESTA NOCHE (MIÉ 20)?</div>
     <div class="enigma-row">
-      <input class="enigma-input" id="e2page" placeholder="MOJÓN" maxlength="24" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')checkE(2)">
+      <input class="enigma-input" id="e2page" placeholder="MOJÓN" maxlength="80" onkeydown="if(event.key==='Enter')checkE(2)">
       <button class="enigma-submit" onclick="checkE(2)">VERIFICAR</button>
     </div>
     <div class="enigma-msg" id="e2pagemsg"></div>
@@ -1779,7 +1779,7 @@ html.rl-open,html.rl-open body{overflow:hidden}
   <div class="enigma-block" id="e3block" style="display:none">
     <div class="enigma-label">// ENIGMA 3 — COMPLETAR LA REGLA 3: ¿QUÉ HACE QUE UN CLARO NO SE MUEVA?</div>
     <div class="enigma-row">
-      <input class="enigma-input" id="e3page" placeholder="UNA PALABRA" maxlength="24" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')checkE(3)">
+      <input class="enigma-input" id="e3page" placeholder="UNA PALABRA" maxlength="80" onkeydown="if(event.key==='Enter')checkE(3)">
       <button class="enigma-submit" onclick="checkE(3)">VERIFICAR</button>
     </div>
     <div class="enigma-msg" id="e3pagemsg"></div>
@@ -2497,10 +2497,10 @@ function CASI(n,v){const h=x=>x.test(' '+v+' ');
     if(h(/ (INES|DORMIR|ALGUIEN|GENTE|PERSONAS?|ACAMPAR|COMPANIA) /))return '💭 Las tres noches durmió ahí. Una de las tres, el claro avanzó igual.'}
   if(n===2&&h(/ (AGUA|ARRAYAN|ALERCE|HONGOS|VIENTO|CLARO) /)&&!h(/ (MOJON|PUMA|HORQUETA|TABANO|CHUCAO|LECHUZA) /))return '💭 Eso es un claro, y los claros se mueven. Necesito el mojón, que se queda quieto.';
   return (n===1&&!visited.has('legajo')?'✗ No cede. Inés tiene que haberla anotado en algún lado.':'✗ No es. Algo de lo que ya leí me falta mirarlo mejor.')}
-function enigOk(n,val){if(ENIG_ALT[n].includes(val)||(n===1&&val.split(' ').map(x=>({I:1,II:2,III:3,IV:4,V:5,VI:6})[x]||x).join('')==='4162')||(n===1&&/^[\d ]+$/.test(val)&&val.replace(/ /g,'')==='4162'))return true;
+const soloNum=v=>{v=String(v).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!«»"']/g,'').trim().replace(/^(\d{1,2}:\d{2}):00$/,'$1').replace(/^(?:CREO QUE |ABRE CON |CON )?(?:(?:LA |EL )?(?:CLAVE|CODIGO|COMBINACION|NUMERO|PIN|HORA)(?: (?:DEL CANDADO|REAL))?(?: (?:ES|ERA|FUE))?[ :]+)?(?:ES |SON |FUE |ERA |ERAN |SERIAN )?(?:A ESO DE |CERCA DE |ALREDEDOR DE )?(?:A LAS |EL |LA |LOS |LAS )?/,'').replace(/ ?(?:HS?|HORAS|AM|MINUTOS|MIN)?\.?(?: DE LA (?:NOCHE|MADRUGADA))?$/,'');return /^\d[\d\s.,:\-\/]*(?:(?:Y |H ?)\d[\d\s.,:\-\/]*)*$/.test(v)?v.replace(/\D/g,''):''};function enigOk(n,val){if(ENIG_ALT[n].includes(val)||(n===1&&soloNum(val)==='4162')||(n===1&&val.split(' ').map(x=>({I:1,II:2,III:3,IV:4,V:5,VI:6})[x]||x).join('')==='4162')||(n===1&&/^[\d ]+$/.test(val)&&val.replace(/ /g,'')==='4162'))return true;
   // la misma respuesta escrita de otra manera: se sacan las palabras de relleno y tiene que quedar solo la respuesta
   const fin=o=>o.replace(/\s+/g,' ').trim();
-  if(n===2){const o=fin(val.replace(/\b(ESTA NOCHE|HOY|MIERCOLES( 20)?)\b/g,' ').replace(/^ *(EL )?(CLARO )?(DEL AGUA )?(ESTA|VA A ESTAR|ESTARA|VA|QUEDA)\b/,' ').replace(/\b(DETRAS|ATRAS|MOJON|NUMERO|NRO|N|EL|LA|DE|DEL|EN|ES)\b/g,' '));
+  if(n===2){const o=fin(val.replace(/\b(ESTA NOCHE|HOY|MIERCOLES( 20)?)\b/g,' ').replace(/^ *(EL )?(CLARO )?(DEL AGUA )?(ESTA|VA A ESTAR|ESTARA|VA|QUEDA)\b/,' ').replace(/\b(DETRAS|ATRAS|MOJON|NUMERO|NRO|N|EL|LA|AL|A|DE|DEL|EN|ES)\b/g,' '));
     return /^((VI|6|6TO|SEIS|SEXTO|SEXTA)( PIEDRA PARTIDA)?|(PIEDRA )?PARTIDA( (VI|6|SEIS))?)$/.test(o)}
   if(n===3){const o=fin(val.replace(/\b(QUE )?(EL CLARO |EL )?NO (SE |LO |LA )?(DEJA |DEJE )?(MUEV[AE]|MOVIO|MOVER(SE)?|CORR[AE]|CAMIN[AEO]|AVANZ[AOE]|AVANCE|APAGU?[AE])\b/g,' ').replace(/\bSIN APAGAR(SE|LO|LA)?\b/g,' ').replace(/\b(EL|LA|LOS|LAS|UN|UNA|UNOS|UNAS|DEL?|CON|Y|O|SI|HAY|HAYA|HABIA|QUE|TENER|HACER|PRENDER|ENCENDER|DEJAR|PRENDID[AO]S?|ENCENDID[AO]S?|VIV[AO]S?|CHIC[AO]S?|ALGUN|ALGUNA|SIEMPRE|ES)\b/g,' '));
     return /^(FUEGOS?|FUEGUITO|LUMBRES?|BRASAS?|FOGATAS?|FOGON|FOGONES|LLAMAS?|FLAMAS?|HOGUERAS?|RESCOLDOS?)( (FUEGOS?|LUMBRES?|BRASAS?|FOGATAS?|LLAMAS?))*$/.test(o)}
@@ -2513,7 +2513,7 @@ function checkE(n){
   val=norm(val);
   const ok=enigAllowed(n)&&enigOk(n,val);
   const m=$id('e'+n+'pagemsg');
-  if(m){m.className='enigma-msg '+(ok?'ok':'err');m.textContent=ok?ENIG_OK[n]:(enigAllowed(n)?CASI(n,val):'✗ Todavía no llegaste a este punto de la historia.');m.style.display='block'}
+  if(m){m.className='enigma-msg '+(ok?'ok':'err');m.textContent=ok?ENIG_OK[n]:(enigAllowed(n)?CASI(n,val):'✗ Todavía no llegaste a este punto de la historia.');m.style.display='block';setTimeout(()=>m.scrollIntoView({block:'nearest'}),30)}
   if(ok&&!unlocked[n]){unlocked[n]=true;unlockBy(n);saveState()}
 }
 function unlockE1(){setFlag('e1');give('cuaderno',1);give('fosforos',1);give('telefono',1);refreshAll();toast('🎒 Cuaderno, fósforos y teléfono de Inés: a la mochila');saveState()}
@@ -2603,7 +2603,7 @@ function closeCasoModal(){
 
 // ═══ TIMER ═══
 let timerSeconds=0,timerInterval=null,timerStarted=false;
-function startTimer(){if(timerStarted)return;timerStarted=true;timerInterval=setInterval(()=>{timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;const d=$id('timerDisp');d.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;if(timerSeconds>5400)d.classList.add('urgent')},1000)}
+function startTimer(){if(timerStarted)return;timerStarted=true;timerInterval=setInterval(()=>{if(document.hidden)return;timerSeconds++;const m=Math.floor(timerSeconds/60),s=timerSeconds%60;const d=$id('timerDisp');d.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;if(timerSeconds>7800)d.classList.add('urgent')},1000)}
 function startCase(){$id('splash').classList.add('hidden');startTimer();loadState();go('resumen');bitQuiet=false;S.logSeen=Math.max(S.logSeen||0,0);setTimeout(()=>{if(!(window.__sinTour&&window.__sinTour()))startTour()},600)}
 
 // ═══ FASES ═══
@@ -4108,12 +4108,13 @@ if(tr&&!$g('saveInd'))tr.insertAdjacentHTML('afterend','<span id="saveInd" role=
 let siT=null;
 const sv0=saveState;
 W.saveState=function(){if(hard&&S.mat===10&&!S.hm){S.hm=1;S.mat=6}sv0();lset('ac_n1_last',String(Date.now()));const e=$g('saveInd');if(e){e.classList.add('on');clearTimeout(siT);siT=setTimeout(()=>e.classList.remove('on'),1600)}};
-function lastSaved(){const t=+lg('ac_n1_last');if(!t)return 'todavía no guardaste nada';const d=new Date(t);return 'hoy a las '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function lastSaved(){const t=+lg('ac_n1_last');if(!t)return 'todavía no guardaste nada';const d=new Date(t);return (d.toDateString()===new Date().toDateString()?'hoy':'el '+d.getDate()+'/'+(d.getMonth()+1))+' a las '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 
 // ── exportar / importar ──
 function exportGame(){
   const data={};
-  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('ac_')===0)data[k]=localStorage.getItem(k)}}catch(e){}
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^ac_(n1_(?!pest$)|hard$)/.test(k))data[k]=localStorage.getItem(k)}}catch(e){}
+  if(!data.ac_n1_piz)data.ac_n1_piz='';
   const blob=new Blob([JSON.stringify({game:'antes-de-que-oscurezca',v:1,saved:new Date().toISOString(),data},null,1)],{type:'application/json'});
   const a=D.createElement('a');a.href=URL.createObjectURL(blob);a.download='antes-de-que-oscurezca-partida.json';D.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
   toast('💾 Partida exportada. Guardá el archivo: sirve para seguir en otra compu.');
@@ -4124,7 +4125,7 @@ function importGame(file){
     try{
       const o=JSON.parse(r.result);if(!o||o.game!=='antes-de-que-oscurezca'||!o.data||!o.data.ac_n1_st)throw 0;
       JSON.parse(o.data.ac_n1_st);
-      ask2('Importar esta partida va a <b>reemplazar</b> la que tenés ahora en este navegador.','Importar',()=>{Object.keys(o.data).forEach(k=>{if(k.indexOf('ac_')===0)lset(k,String(o.data[k]))});location.reload()},'Cancelar');
+      ask2('Importar esta partida va a <b>reemplazar</b> la que tenés ahora en este navegador.','Importar',()=>{timerStarted=false;W.__sinPiz=1;['ac_n1_piz','ac_n1_t','ac_n1_rx','ac_hard'].forEach(k=>{if(!(k in o.data))try{localStorage.removeItem(k)}catch(e){}});Object.keys(o.data).forEach(k=>{if(/^ac_(n1_(?!pest$)|hard$)/.test(k))lset(k,String(o.data[k]))});location.reload()},'Cancelar');
     }catch(e){toast('✗ Ese archivo no parece una partida de este caso.')}
   };
   r.readAsText(file);
@@ -5868,7 +5869,7 @@ W.PC1={SCN:SCN,art:k=>ART[k]?ART[k]()+night():'',art:k=>ART[k]?ART[k]()+night():
 
 </script>
 
-<script>window.KIT_CFG={id:"n1",code:"NARRATIVO-01",name:"ANTES DE QUE OSCUREZCA",rank:[65,100],chats:[],unlocks:[["unlockE1","CASILLERO 7"],["unlockE2","EL RUMBO"],["unlockE3","REGLA 3"]],stamps:[["parte-busqueda","SUSPENDIDA","#c82020"],["radio","EVIDENCIA","#e8a830"],["planilla","COPIA","#e8a830"],["pronostico","ALERTA","#c82020"],["plano","SIN FIRMA","#c82020"]],redact:/^(Denunciante)/};
+<script>window.KIT_CFG={id:"n1",code:"NARRATIVO-01",name:"ANTES DE QUE OSCUREZCA",rank:[130,180],chats:[],unlocks:[["unlockE1","CASILLERO 7"],["unlockE2","EL RUMBO"],["unlockE3","REGLA 3"]],stamps:[["parte-busqueda","SUSPENDIDA","#c82020"],["radio","EVIDENCIA","#e8a830"],["planilla","COPIA","#e8a830"],["pronostico","ALERTA","#c82020"],["plano","SIN FIRMA","#c82020"]],redact:/^(Denunciante)/};
 /* ARCHIVO CERO · KIT BASE — requiere window.KIT_CFG={id,code,name,rank:[a,b],start:'nombre de la función de inicio (def. startCase)',chats:[prefijos de páginas de chat],unlocks:[[fn,label]],stamps:[[page,text,color]],redact:RegExp} */
 (function(){
 const C=window.KIT_CFG,$=i=>document.getElementById(i);
@@ -6184,7 +6185,7 @@ function play(frames,opt){opt=opt||{};frames=(frames||[]).filter(Boolean);
   const corta=l=>{AN[l].forEach(a=>{try{a.cancel()}catch(e){}});AN[l]=[]};
   function stop(silent){if(ended)return;ended=true;clearTimeout(tmr);drone(false);cap.querySelectorAll('.rl-ln').forEach(l=>l.classList.add('out'));b.classList.remove('on');D.documentElement.classList.remove('rl-fin');D.removeEventListener('keydown',key,true);
    setTimeout(()=>{if(run&&run!==me)return;/* ya empezó otra película: no taparla */b.style.display='none';corta(0);corta(1);L.forEach(l=>{l.innerHTML='';l.classList.remove('on')});cap.innerHTML='';D.documentElement.classList.remove('rl-open')},silent?0:1300);run=null;res()}
-  function next(){if(sw||ended)return;clearTimeout(tmr);const ls=cap.querySelectorAll('.rl-ln');if(fi<0||!ls.length||still()){swap();return}sw=true;ls.forEach(l=>l.classList.add('out'));setTimeout(()=>{sw=false;if(!ended)swap()},750)}
+  let esp=false;function next(){if(sw||ended||esp)return;clearTimeout(tmr);if(D.hidden){esp=true;D.addEventListener('visibilitychange',()=>{esp=false;if(!ended)tmr=setTimeout(next,900)},{once:true});return}const ls=cap.querySelectorAll('.rl-ln');if(fi<0||!ls.length||still()){swap();return}sw=true;ls.forEach(l=>l.classList.add('out'));setTimeout(()=>{sw=false;if(!ended)swap()},750)}
   function swap(){clearTimeout(tmr);fi++;if(fi>=frames.length)return stop();const f=typeof frames[fi]==='function'?frames[fi]():frames[fi];li=0;
    dots.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i<=fi));
    const nl=L[lay=1-lay],ol=L[1-lay],pt=vert();
@@ -7903,5 +7904,71 @@ try{
 }catch(e){console.error('c1r30 atrás',e)}
 try{poner();renderDialogs()}catch(e){}
 })();
-</script><!--/C1R30--></body>
+</script><!--/C1R30--><!--RESG--><script>
+/* RESGUARDO · los siete casos (31/12). La partida no se pisa entre dos pestañas, se avisa si no se puede guardar y el sonido para cuando la pestaña no se ve. */
+(function(){
+const N=1,D=document,W=window,K='ac_n'+N+'_st',MIO=new RegExp('^ac_(n'+N+'_|esc_caso'+N+'$)'),$=i=>D.getElementById(i);
+let LS=null;try{LS=W.localStorage}catch(e){}
+const P=W.Storage&&Storage.prototype,set0=P&&P.setItem,get0=P&&P.getItem,rem0=P&&P.removeItem;
+const TID=Math.random().toString(36).slice(2)+Date.now().toString(36),DU='ac_n'+N+'_pest';let parado=false,falla=false,mia=false,habia=null;
+const lee=k=>{try{return get0.call(LS,k)}catch(e){return null}},pon=(k,v)=>{try{set0.call(LS,k,v)}catch(e){try{rem0.call(LS,k);set0.call(LS,k,v)}catch(x){}}};
+const enJuego=()=>{const s=$('splash');return !!s&&(s.classList.contains('hidden')||getComputedStyle(s).display==='none')};
+D.head.insertAdjacentHTML('beforeend','<style>#rgT{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,5,7,.975);color:#eee6d4;font:16px/1.55 Georgia,serif}#rgT>div{max-width:430px;text-align:center}#rgT b{display:block;font-size:1.25rem;font-weight:400;font-style:italic;margin-bottom:10px;color:#fff6e2}#rgT p{margin:0 0 18px}#rgT button,#rgG button{font:600 14px/1.2 system-ui,sans-serif;min-height:46px;padding:12px 20px;border:1px solid #d4a017;background:#d4a017;color:#14110e;cursor:pointer}#rgT button:focus-visible,#rgG button:focus-visible{outline:3px solid #fff;outline-offset:2px}#rgG{position:fixed;left:0;right:0;bottom:0;z-index:2147482000;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#2a1408;color:#ffe9cf;border-top:1px solid #d4a017;font:15px/1.45 system-ui,sans-serif}#rgG span{max-width:560px}#rgG button{min-height:44px;padding:9px 16px}#rgG.arr{top:0;bottom:auto;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;border-top:0;border-bottom:1px solid #d4a017}@media(max-width:560px),(max-height:480px){#rgG{flex-wrap:nowrap;gap:10px;padding-top:8px;padding-left:12px;padding-right:12px;font-size:13.5px;line-height:1.35}#rgG button{padding:8px 10px;font-size:12.5px;flex:none}}</style>');
+// ── sonido: en segundo plano o con el teléfono bloqueado, silencio ──
+const cx=[],pend=new Set();
+// lo que el juego pide tocar mientras no se ve no se amontona: lo corto se descarta, lo que queda sonando arranca al volver
+const guardada=o=>{if(!(D.hidden||parado))return o;let corto=false;const r={o,sale:()=>{delete o.start;delete o.stop;if(corto){if(typeof o.onended==='function')try{o.onended()}catch(e){}}else try{o.start()}catch(e){}}};o.start=()=>{pend.add(r)};o.stop=()=>{corto=true};return o};
+['AudioContext','webkitAudioContext'].forEach(k=>{const A=W[k];if(!A||A.__rg)return;try{const B=class extends A{constructor(...a){super(...a);this.__va=true;cx.push(this);if(D.hidden||parado)super.suspend().catch(()=>{})}resume(){this.__va=true;return D.hidden||parado?Promise.resolve():super.resume()}suspend(){this.__va=false;return super.suspend()}createOscillator(){return guardada(super.createOscillator())}createBufferSource(){return guardada(super.createBufferSource())}__duerme(){if(this.state!=='closed')super.suspend().catch(()=>{})}__sigue(){if(this.__va&&this.state!=='closed')super.resume().catch(()=>{})}};B.__rg=1;W[k]=B}catch(e){}});
+const calla=()=>cx.forEach(a=>a.__duerme()),vuelve=()=>{if(parado)return;const L=[...pend];pend.clear();L.forEach(r=>r.sale());cx.forEach(a=>a.__sigue())};
+D.addEventListener('visibilitychange',()=>D.hidden?calla():vuelve());
+// ── otra pestaña ──
+function otra(){if(parado)return;parado=true;calla();const cinta=D.querySelector('.tp.play [data-a=p]');if(cinta)cinta.click();try{speechSynthesis.cancel()}catch(e){}
+  D.body.insertAdjacentHTML('beforeend','<div id="rgT" role="alertdialog" aria-modal="true" aria-labelledby="rgB"><div><b id="rgB">Seguiste jugando en otra pestaña.</b><p>Esta quedó en un momento anterior. Podés cerrarla, o traer acá lo último.</p><button type="button" id="rgR">SEGUIR ACÁ</button></div></div>');
+  const t=$('rgT');[...D.body.children].forEach(e=>{if(e!==t&&!/^(SCRIPT|STYLE)$/.test(e.tagName))e.inert=true});$('rgR').onclick=()=>location.reload();setTimeout(()=>$('rgR').focus(),60)}
+// la partida es de la última pestaña que entró a jugar; las demás dejan de guardar
+const ajena=()=>{const d=lee(DU);return mia&&d!==null&&d!==TID},mira=()=>{if(parado)return;if(ajena()){otra();return}if(!enJuego()&&!!lee(K)!==habia)location.reload()};
+const entra=()=>{if(!enJuego())return;if(!mia&&!parado){mia=true;pon(DU,TID)}};
+addEventListener('storage',e=>{if(e.storageArea&&e.storageArea!==LS)return;if(e.key===DU&&ajena())otra()});
+D.addEventListener('visibilitychange',()=>{if(!D.hidden)mira()});addEventListener('focus',mira);addEventListener('pageshow',e=>{if(!e.persisted)return;if(parado||ajena())location.reload();else mira()});
+// al seguir desde la portada, se lee lo último que quedó guardado
+const portada=e=>{const t=e.target.closest&&e.target.closest('.splash-btn,#spCont');if(!t||enJuego())return;if(!!lee(K)!==habia&&lee(K)){e.stopImmediatePropagation();e.preventDefault();location.reload();return}try{if(N===1){const x=+lee('ac_n1_t')||0;if(habia&&x>timerSeconds)timerSeconds=x;if(W.__piz)W.__piz()}else if(N>2&&W['N'+N].lee)W['N'+N].lee()}catch(x){}};
+D.addEventListener('click',portada,true);
+// ── no se puede guardar ──
+function noGuarda(){const s=$('saveInd');if(s)s.textContent='✗ sin guardar';if(falla)return;falla=true;
+  const pon=()=>{if($('rgG'))return;D.body.insertAdjacentHTML('beforeend','<div id="rgG" role="alert"'+(enJuego()?'':' class="arr"')+'><span>Este navegador no está guardando la partida. Podés jugar igual, pero no cierres la pestaña: si la cerrás, se pierde.</span><button type="button">ENTENDIDO</button></div>');const g=$('rgG'),v=setInterval(()=>{if(!g.isConnected){clearInterval(v);return}const j=enJuego();g.classList.toggle('arr',!j);g.style.display=W.ACRelato&&ACRelato.open()?'none':''},250);g.querySelector('button').onclick=()=>g.remove()};
+  D.body?pon():addEventListener('DOMContentLoaded',pon)}
+function sana(){if(!falla)return;falla=false;const s=$('saveInd'),g=$('rgG');if(s)s.textContent='✓ guardado';if(g)g.remove()}
+if(LS&&P){
+  habia=!!lee(K);const sp=$('splash');if(sp)new MutationObserver(entra).observe(sp,{attributes:true,attributeFilter:['class','style']});entra();
+  P.setItem=function(k,v){if(this!==LS)return set0.apply(this,arguments);k=String(k);if(!MIO.test(k))return set0.apply(this,arguments);if(k===DU)return;
+    if(parado)return;if(ajena()){otra();return}
+    try{set0.apply(this,arguments);if(k===K)sana()}catch(e){noGuarda();throw e}};
+  P.removeItem=function(k){if(this!==LS||!MIO.test(String(k)))return rem0.apply(this,arguments);if(parado)return;rem0.apply(this,arguments)};
+  try{set0.call(LS,'ac__g','1');rem0.call(LS,'ac__g')}catch(e){noGuarda()}
+}else noGuarda();
+W.ACResg={parado:()=>parado,falla:()=>falla};
+// ── las respuestas se escriben sin que el teléfono las corrija ──
+D.querySelectorAll('.enigma-input,#enigmaModalInput,#eI,.val-input,input[id^="v"]:not([type=range]):not([type=file])').forEach(e=>{[['autocomplete','off'],['autocorrect','off'],['autocapitalize','off'],['spellcheck','false'],['enterkeyhint','done']].forEach(a=>{if(!e.hasAttribute(a[0]))e.setAttribute(a[0],a[1])})});
+})();
+/* RESGUARDO · solo caso 1: la pizarra se guarda, el teclado no entra en paneles cerrados, la barra de arriba entra en pantallas medianas */
+(function(){
+const D=document,W=window,PZ='ac_n1_piz',c=D.getElementById('pizCanvas');
+D.head.insertAdjacentHTML('beforeend','<style>.enigma-msg{scroll-margin:90px}@supports not (color:color-mix(in srgb,red 50%,blue)){.page.stage>.narr,.page.stage>.case-hdr,.stage>.doc-card,.page.stage>.dlg,.page.stage>.nota,.page.stage>#mojonBody .nota,.page.stage>#mojonBody .narr,#page-resumen.stage>.act,.wheel,.acc-step,#ringPick,.ch-card,.page.stage>.hub16,.page.stage>.exit16{background:var(--bg)}}@media(forced-colors:active){#hudLuz,#hudLuz *{forced-color-adjust:none}}@media(min-width:681px){.topbar .t-left{flex-shrink:0}.topbar .t-right{min-width:0;flex:1 1 auto;justify-content:flex-end}.topbar .t-right>*{flex-shrink:0}.topbar .t-right>.hud{flex:0 1 auto;min-width:0;overflow:hidden}.topbar #hudWhen{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topbar #hudLuz{flex-shrink:0}}@media(min-width:681px) and (max-width:1060px){.topbar .t-left .t-logo,.topbar .timer-wrap{display:none!important}}@media(min-width:681px) and (max-width:780px){.topbar .t-right{gap:5px}.topbar .t-right .tbtn{padding-left:6px;padding-right:6px;letter-spacing:0;font-size:.74rem}.topbar .hud{letter-spacing:.02em;padding-left:6px;padding-right:6px}}</style>');
+if(c){
+  let t=null;const plano=b=>{const e=D.createElement('div');e.innerHTML=b.innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<(div|p)[^>]*>/gi,'\n');return e.textContent.replace(/^\n/,'')},esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const guarda=()=>{clearTimeout(t);t=null;if(W.__sinPiz)return;try{const L=[...c.querySelectorAll('.cork-card')].map(e=>({i:e.id,t:(e.className.match(/card-(\w+)/)||[])[1]||'nota',x:parseInt(e.style.left)||0,y:parseInt(e.style.top)||0,h:plano(e.querySelector('.cork-card-body')).slice(0,2000)}));
+    if(L.length)localStorage.setItem(PZ,JSON.stringify({L,H:lines}));else localStorage.removeItem(PZ)}catch(e){}};
+  const carga=()=>{try{c.querySelectorAll('.cork-card').forEach(e=>e.remove());cards=[];lines=[];const g=JSON.parse(localStorage.getItem(PZ)||'null');if(g&&Array.isArray(g.L)){const m={};g.L.forEach(k=>{m[k.i]=addCard(k.t,+k.x||0,+k.y||0,esc(String(k.h||''))).id});lines=(g.H||[]).filter(l=>m[l.a]&&m[l.b]).map(l=>({a:m[l.a],b:m[l.b]}))}drawLines()}catch(e){}};carga();
+  W.__piz=()=>{carga();setTimeout(()=>{clearTimeout(t);t=null},0)};
+  new MutationObserver(()=>{clearTimeout(t);t=setTimeout(guarda,350)}).observe(c,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style']});
+  addEventListener('pagehide',()=>{if(t)guarda()});D.addEventListener('visibilitychange',()=>{if(D.hidden&&t)guarda()});
+  const r0=W.doReset;W.doReset=function(){W.__sinPiz=1;try{localStorage.removeItem(PZ)}catch(e){}return r0.apply(this,arguments)};
+}
+// Tab no entra en los paneles que están cerrados
+const PAN=['#sidebarEl','#pizPanel','#bitPanel','#bitacora','#bitDock'].map(q=>D.querySelector(q)).filter(Boolean),mios=new Set();
+const suelta=()=>{mios.forEach(e=>e.inert=false);mios.clear()};
+D.addEventListener('keydown',e=>{if(e.key!=='Tab'){suelta();return}PAN.forEach(x=>{const r=x.getBoundingClientRect(),f=!r.width||r.right<=1||r.left>=innerWidth-1||r.top>=innerHeight-1||r.bottom<=1;if(f&&!x.inert){x.inert=true;mios.add(x)}else if(!f&&mios.has(x)){x.inert=false;mios.delete(x)}})},true);
+D.addEventListener('pointerdown',suelta,true);
+})();
+</script><!--/RESG--></body>
 </html>
