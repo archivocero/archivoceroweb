@@ -7878,19 +7878,28 @@ try{const EV=W.__EV,R=W.__R;
 // ── 5. en el teléfono, «Atrás» cierra lo que está abierto o vuelve un paso; no saca del juego ──
 try{
   const viendo=()=>{const c=[['#askNo',0],['#pcBox .pc-close',0],['.sum-box .sum-h button',0],['#enigmaModal button[onclick*="closeEnigmaModal"]',0],['#hintsModal button[onclick*="closeHints"]',0],['#setModal button[onclick*="closeSet"]',0],['#resetModal button[onclick*="closeResetModal"]',0]];for(const [q] of c){const e=[...D.querySelectorAll(q)].find(x=>x.offsetParent!==null||x.getClientRects().length);if(e&&getComputedStyle(e).visibility!=='hidden')return e}return null};
-  const enJuego=()=>{const sp=$('splash');return sp&&sp.classList.contains('hidden')&&!S.done};
-  let puesta=false;const poneH=()=>{if(puesta||!enJuego())return;try{history.pushState({ac:1},'');puesta=true}catch(e){}};
-  D.addEventListener('click',()=>{poneH();if(!puesta)setTimeout(poneH,2500)},true); // también al tocar «seguir» en la portada
-  W.addEventListener('popstate',()=>{puesta=false;if(!enJuego())return;const e=viendo();
-    if(e){e.click();poneH();return}
-    if(D.querySelector('#sidebarEl.mobile-open')){closeMobileSidebar();poneH();return}
-    if(D.querySelector('.bitacora.open,#bitPanel.open,#bitacora.on')&&W.toggleBit){W.toggleBit(false);poneH();return}
+  const peli=()=>!!(W.ACRelato&&W.ACRelato.open()),enJuego=()=>{const sp=$('splash');return peli()||!!sp&&sp.classList.contains('hidden')},ve=q=>{const e=D.querySelector(q);return e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'?e:null};
+  // Chrome saltea las entradas agregadas sin un toque: se ponen dos juntas en cada toque y nunca al volver. d = cuántas quedan
+  const st=e=>(e&&e.ac===1&&e.d)||0;let d=st(history.state),mudo=false,volv=false,nv=0;
+  const poneH=ya=>{if(!ya&&!enJuego())return;try{while(d<2){history.pushState({ac:1,d:d+1},'');d++}}catch(e){}};
+  D.addEventListener('click',e=>{if(volv||!e.isTrusted&&!W.__fast)return;poneH(!!(e.target.closest&&e.target.closest('.splash-btn')));if(d<2){const k=nv;[500,2500].forEach(t=>setTimeout(()=>{if(k===nv)poneH()},t))}},true); // también al tocar «seguir» en la portada
+  if(d){mudo=true;history.go(-d)} // al recargar se empieza de cero: en la portada, Atrás sale
+  const paso=()=>{const sk=peli()&&ve('#rlBox .rl-skip');if(sk){sk.click();return true}
+    for(const q of ['#chGo','#abOv','#duskOv','#cmOv']){const o=ve(q);if(o){o.click();return true}}
+    if(ve('#casoModal')&&W.closeCasoModal){W.closeCasoModal();return true}
+    const e=viendo();
+    if(e){e.click();return true}
+    if(D.querySelector('#sidebarEl.mobile-open')){closeMobileSidebar();return true}
+    if(D.querySelector('.bitacora.open,#bitPanel.open,#bitacora.on')&&W.toggleBit){W.toggleBit(false);return true}
+    if(S.done)return false;
     const id=((D.querySelector('.page.active')||{}).id||'').slice(5),v=[...D.querySelectorAll('.page.active .act-btn')].find(b=>/^← Volver/.test(b.textContent.trim())&&b.offsetParent);
-    if(v){v.click();poneH();return}
-    if(S.phase%2===0&&id!=='seccional'&&id!=='mapa'){go('mapa');poneH();return}
-    const no={1:S.n1==='caminata'?'caminata':'noche1',3:'noche2',5:'ultima-noche'}[S.phase];if(no&&id!==no){go(no);poneH();return}
-    if(S.phase%2===0&&id==='mapa'){go(S.hr&&S.hr[1]===S.phase&&$('page-'+S.hr[0])?S.hr[0]:'seccional');poneH();return}
-    toast('Si volvés otra vez, salís del juego. La partida queda guardada.')});
+    if(v){v.click();return true}
+    if(S.phase%2===0&&id!=='seccional'&&id!=='mapa'){go('mapa');return true}
+    const no={1:S.n1==='caminata'?'caminata':'noche1',3:'noche2',5:'ultima-noche'}[S.phase];if(no&&id!==no){go(no);return true}
+    if(S.phase%2===0&&id==='mapa'){const h=S.hr&&S.hr[1]===S.phase?S.hr[0]:'seccional',m=/^m\d/.test(h);if(m&&(h!=='m'+S.curM||!($('mojonBody')||{}).innerHTML))return false;go(m?'mojon':$('page-'+h)?h:'seccional');return true}
+    return false};
+  W.addEventListener('popstate',e=>{const a=d;d=st(e.state);nv++;if(mudo){mudo=false;return}if(d>=a)return;if(!enJuego()){if(d)history.go(-d-1);return}let ok=false;volv=true;try{ok=paso()}catch(x){console.error('c1r30 atrás',x)}volv=false;
+    if(ok&&d)return;if(d){mudo=true;history.go(-d)}toast('Si volvés otra vez, salís del juego. La partida queda guardada.')});
 }catch(e){console.error('c1r30 atrás',e)}
 try{poner();renderDialogs()}catch(e){}
 })();
