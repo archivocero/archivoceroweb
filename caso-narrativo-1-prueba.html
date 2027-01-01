@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
-<meta charset="UTF-8">
+<meta name="google" content="notranslate"><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ARCHIVO_CERO // Caso Narrativo 1 — Antes de que oscurezca</title>
 <meta name="description" content="Caso de misterio interactivo: una guardaparque desapareció en un bosque donde los senderos cambian cada noche. De 90 a 120 minutos, online, a solas o en grupo.">
@@ -1318,7 +1318,11 @@ html.rl-open,html.rl-open body{overflow:hidden}
 #rlBox.still .rl-art [class*="an-"],#rlBox.still .rl-art [class*="pa-"]{animation:none!important}
 </style><style id="ac-web-css">.spotify-teaser.open .sp-wrap{max-height:214px}.sp-alt{display:block;padding:11px 14px 13px;font-family:var(--font-sans);font-size:14px;color:var(--text-mid);text-decoration:underline;text-underline-offset:3px}.sp-alt:hover{color:var(--amber)}</style>
 <style id="ac-web-cel">.w-cel{display:none}@media (max-width:680px),(max-height:500px){.w-pc{display:none}.w-cel{display:block;margin:-6px 0 14px;font:400 15px/1.4 var(--font-sans);color:#f0c766}.splash-content:has(.spl-otra) .w-cel{display:none}}@media (max-height:500px){.w-cel{margin:4px 0 10px}}</style>
-</head>
+<style id="tres-css">.splash-meta{flex-wrap:wrap;row-gap:10px!important}@media(max-width:680px){.splash-n .splash-content{padding-top:14px}}.wa-lhead{gap:12px}.wa-lhead small{text-align:right}
+@media(max-width:400px){#page-planilla thead td{font-size:.65rem!important}#page-planilla td{padding-left:6px!important;padding-right:4px!important}}
+@media(max-width:340px){#page-planilla td{padding-left:4px!important;padding-right:2px!important}#page-planilla thead td{font-size:.56rem!important}}
+@media(max-height:660px) and (max-width:680px) and (orientation:portrait){.splash-n .splash-content{padding-top:14px;padding-bottom:18px}.spl-kicker{margin-bottom:8px;letter-spacing:.24em}.spl-title{margin-bottom:12px}.spl-sub{line-height:1.5;margin-bottom:14px}.spl-audio{margin-bottom:12px}.splash-n .splash-meta{margin-bottom:12px}}
+@media(max-height:580px) and (max-width:680px) and (orientation:portrait){.spl-kicker{font-size:.7rem}.spl-title{font-size:40px}.spl-sub{font-size:.94rem;line-height:1.42;margin-bottom:10px}.spl-audio{margin-bottom:8px}.splash-n .splash-meta{margin-bottom:8px}.splash-n .splash-btn{padding:13px 30px}}</style></head>
 <body>
 
 <!-- SPLASH (portada narrativa) -->
@@ -2479,7 +2483,7 @@ function spend(n,why){
   if(!n)return;
   if(isNight()&&S.phase<5)return;
   if(S.light>=n){S.light-=n;toast('☀ −'+n+' h de luz · '+why)}
-  else{const d=n-S.light;S.light=0;S.debt+=d;S.osc=S.osc||{};S.osc[S.phase]=(S.osc[S.phase]||0)+d;toast('☾ Te quedaste sin luz: '+d+' h caminando a oscuras · '+why)}
+  else{const d=n-S.light;S.light=0;S.debt+=d;S.osc=S.osc||{};S.osc[S.phase]=(S.osc[S.phase]||0)+d;toast('☾ Te quedaste sin luz: '+d+' h a oscuras · '+why)}
   updateHud();
 }
 
@@ -2569,7 +2573,7 @@ function finalMissing(){
 function renderFinal(){
   const m=finalMissing(),b=$id('finalNeeds');
   const row=(ok,t,s)=>'<div style="display:flex;gap:10px;margin-bottom:8px"><span style="color:'+(ok?'var(--green)':'var(--red)')+'">'+(ok?'✓':'✗')+'</span><span>'+t+(s?'<br><span style="color:var(--text-mid);font-size:.85em">'+s+'</span>':'')+'</span></div>';
-  b.innerHTML=row(hasItem('farol'),'Farol',(m.find(x=>x[0]==='farol')||[])[2])+row(hasItem('kerosene')||!!S.loaded,'Kerosene'+(S.loaded?' · ya está en el farol':''),(m.find(x=>x[0]==='kerosene')||[])[2])+row(hasItem('fosforos'),'Fósforos',(m.find(x=>x[0]==='fosforos')||[])[2])+(m.length?'<p style="color:var(--amber);margin-top:8px">Te falta algo. Podés ir a buscarlo desde el Mapa, pero ya es de noche: cada viaje se camina a oscuras.</p>':'<p style="color:var(--green);margin-top:8px">Tenés todo. Un claro con fuego encendido no se mueve.</p>');
+  b.innerHTML=row(hasItem('farol'),'Farol',(m.find(x=>x[0]==='farol')||[])[2])+row(hasItem('kerosene')||!!S.loaded,'Kerosene'+(S.loaded?' · ya está en el farol':''),(m.find(x=>x[0]==='kerosene')||[])[2])+row(hasItem('fosforos'),'Fósforos',(m.find(x=>x[0]==='fosforos')||[])[2])+(m.length?'<p style="color:var(--amber);margin-top:8px">Te falta algo. Podés ir a buscarlo desde el Mapa, pero ya es de noche: si vas a un lugar nuevo, caminás a oscuras.</p>':'<p style="color:var(--green);margin-top:8px">Tenés todo. Un claro con fuego encendido no se mueve.</p>');
   $id('finalBtn').disabled=!!m.length||S.done;
   if(S.done){$id('caseStamp').style.display='block';const sc=$id('finalScene');if(sc)sc.dataset.lit='1';renderScenes()}
 }
@@ -3340,7 +3344,7 @@ W.visitMojon=function(i){
 // ── 3. Consecuencias: fósforos ──
 const sp0=spend;
 W.spend=function(n,why){const d0=S.debt;sp0(n,why);const d=S.debt-d0;
-  if(d>0&&hasItem('fosforos')){ensure();const u=Math.min(d,S.mat);S.mat-=u;if(u)setTimeout(()=>toast('🔥 Gastaste '+u+' fósforo'+(u>1?'s':'')+' para ver por dónde ibas. '+(S.mat===1?'Te queda 1':'Te quedan '+S.mat)+'.'),3700)}
+  if(d>0&&hasItem('fosforos')){ensure();const u=Math.min(d,S.mat);S.mat-=u;if(u)setTimeout(()=>toast('🔥 Gastaste '+u+' fósforo'+(u>1?'s':'')+' a oscuras. '+(S.mat===0?'No te queda ninguno':S.mat===1?'Te queda 1':'Te quedan '+S.mat)+'.'),3700)}
   skyVars();
 };
 Object.defineProperty(ITEMS.fosforos,'n',{get(){return S.mat===undefined?'Fósforos':'Fósforos ('+S.mat+')'}});
@@ -3468,8 +3472,8 @@ const P_FOUND=['El Puma mira al lago. Detrás del mojón la pared de caña colih
 W.renderFinal=function(){
   ensure();const m=finalMissing(),b=$id('finalNeeds'),sc=$id('finalScene');if(!b||!sc)return;sc.dataset.when=['JUEVES 21 DE MAYO · 19:50','JUEVES 21 DE MAYO · 20:50','JUEVES 21 DE MAYO · 21:50','JUEVES 21 DE MAYO · 22:50','JUEVES 21 DE MAYO · 23:50','VIERNES 22 DE MAYO · 00:50'][Math.min(5,(S.tried||[]).length)];
   const row=(ok,t,s)=>'<div class="fin-row"><span style="color:'+(ok?'var(--green)':'var(--red)')+'">'+(ok?'✓':'✗')+'</span><span>'+t+(s?'<br><span class="fin-s">'+s+'</span>':'')+'</span></div>';
-  b.innerHTML=row(hasItem('farol')&&!m.some(x=>x[0]==='cargar'),'Farol'+(m.some(x=>x[0]==='cargar')?' · vacío':''),(m.find(x=>x[0]==='farol')||[])[2])+row(hasItem('kerosene')||!!S.loaded,'Kerosene'+(S.loaded?' · ya está en el farol':''),(m.find(x=>x[0]==='kerosene')||[])[2])+row(hasItem('fosforos')&&S.mat>0,'Fósforos'+(S.mat!==undefined?' · te quedan '+S.mat:''),S.mat===0?'No te queda ninguno.':(m.find(x=>x[0]==='fosforos')||[])[2])
-    +(m.length&&!m.every(x=>x[0]==='cargar')?'<p class="fin-warn">Te falta algo. Podés ir a buscarlo desde el Mapa, pero ya es de noche: cada viaje se camina a oscuras.</p>':'');
+  b.innerHTML=row(hasItem('farol')&&!m.some(x=>x[0]==='cargar'),'Farol'+(m.some(x=>x[0]==='cargar')?' · vacío':''),(m.find(x=>x[0]==='farol')||[])[2])+row(hasItem('kerosene')||!!S.loaded,'Kerosene'+(S.loaded?' · ya está en el farol':''),(m.find(x=>x[0]==='kerosene')||[])[2])+row(hasItem('fosforos')&&S.mat>0,'Fósforos'+(S.mat?' · te queda'+(S.mat===1?' 1':'n '+S.mat):''),S.mat===0?'No te queda ninguno.':(m.find(x=>x[0]==='fosforos')||[])[2])
+    +(m.length&&!m.every(x=>x[0]==='cargar')?'<p class="fin-warn">Te falta algo. Podés ir a buscarlo desde el Mapa, pero ya es de noche: si vas a un lugar nuevo, caminás a oscuras.</p>':'');
   const narr=$id('finalNarr'),ring=$id('ringPick'),btn=$id('finalBtn');
   if(S.found){
     sc.dataset.scene='quieto';sc.dataset.cap='Detrás de El Puma';delete sc.dataset.num;
@@ -3479,7 +3483,7 @@ W.renderFinal=function(){
     btn.style.display='none';
     const last=S.tried.length?S.tried[S.tried.length-1]:null;
     if(last!==null){sc.dataset.scene='mojon';sc.dataset.num=MOJ[last].r;sc.dataset.cap='Detrás de '+MOJ[last].n;
-      narr.innerHTML='<p>Detrás de '+MOJ[last].n+' hay caña, escarcha y nada más. '+(['Ya no te quedan fósforos: buscás a tientas','Raspás un fósforo para mirar bien','Levantás la vela para mirar bien'][S.tv===undefined?1:S.tv])+': ni hueco, ni árbol, ni luz. <strong>El claro no está acá.</strong></p><p>Volvés al centro del anillo. Cada mojón equivocado es una hora menos antes de que nieve.</p>'}
+      narr.innerHTML='<p>Detrás de '+MOJ[last].n+' hay caña, escarcha y nada más. '+(['Ya no te quedan fósforos y buscás a tientas','Raspás un fósforo para mirar bien','Levantás la vela para mirar bien'][S.tv===undefined?1:S.tv])+': ni hueco, ni árbol, ni luz. <strong>El claro no está acá.</strong></p><p>Volvés al centro del anillo. '+(S.tried.length>3?'Ya nieva, y cada hora el sendero se ve menos.':'Cada mojón equivocado es una hora menos antes de que nieve.')+'</p>'}
     else{sc.dataset.scene='caminata';delete sc.dataset.num;sc.dataset.cap='La última noche';
       narr.innerHTML='<p>Llegás al mallín cuando ya no se distingue el sendero. Los seis mojones están en ronda, quietos, como siempre. No hay humo en ningún lado. Detrás de uno de ellos, esta noche, está el séptimo claro.</p><p>Tenés una sola cuenta para hacer y '+(S.mat>0?'una caja de fósforos':(S.fx||{}).vela?'una vela':'ni un fósforo')+' para equivocarte.</p>'}
     const xy=(i,r)=>{const a=(-90+i*60)*Math.PI/180;return[160+r*Math.cos(a),130+r*Math.sin(a)]};
@@ -3515,7 +3519,7 @@ W.cerrarCaso=function(){
   $id('epilogo').innerHTML=good
     ?'<strong style="color:var(--green)">Llegaste con luz.</strong> Raspás un fósforo, prendés el farol y lo colgás de la rama más baja del árbol. Del otro lado del tronco hay un refugio de cañas, un jarro con escarcha, una bolsa de galletas casi vacía, una brasa muerta y una mujer envuelta en una campera de guardaparque, que te mira como se mira a alguien que tardó. «Un fósforo me queda», dice Inés. «El hueco se abre cuando el claro camina. Y yo, para que me vieran, prendía fuego. Lo entendí anoche. Recién probé con el otro, y el viento me lo apagó.» Sale caminando por sus propios medios. Atrás, el farol queda encendido. Empieza a nevar cuando ya están en la seccional.'
     :noMat
-      ?'<strong style="color:var(--amber)">Llegaste sin fósforos'+((S.fx||{}).vela?', y la vela se te apagó en el camino':'')+'.</strong> La caja está vacía. Del otro lado de las cañas, una voz ronca te pide que no te muevas: Inés raspa sus dos últimos fósforos y el primero se apaga. El segundo prende el farol. Está viva, con los pies helados y sin voz. La sacás al hombro y tardás hasta el amanecer en volver. En el hospital dicen que va a caminar de nuevo, aunque no este invierno.'
+      ?'<strong style="color:var(--amber)">Llegaste sin fósforos'+((S.fx||{}).vela?', y la vela se te apagó en el camino':'')+'.</strong> La caja está vacía. Del otro lado de las cañas, una voz ronca te pide que no te muevas: Inés raspa sus dos últimos fósforos y el primero se apaga. El segundo prende el farol. Está viva, con los pies helados y casi sin voz. La sacás al hombro y tardás hasta el amanecer en volver. En el hospital dicen que va a caminar de nuevo, aunque no este invierno.'
       :'<strong style="color:var(--amber)">Llegaste a oscuras.</strong> Demasiadas horas caminadas sin luz: cuando encendés el farol '+((S.tried||[]).length>3?'ya nieva fuerte':'ya nieva, antes de lo anunciado,')+' y el hueco entre las cañas está medio tapado. Inés está viva, en un refugio de cañas, con los pies helados y sin voz. La sacás al hombro y tardás hasta el amanecer en volver. En el hospital dicen que va a caminar de nuevo, aunque no este invierno. Atrás, el farol quedó encendido.';
   $id('epiLuz').textContent='Horas caminadas a oscuras: '+S.debt+' · fósforos que te quedaron: '+(S.mat||0)+' — final: '+(good?'RESCATE':'RESCATE BAJO LA NIEVE');
   $id('casoModal').style.display='flex';
@@ -4141,7 +4145,7 @@ D.body.insertAdjacentHTML('beforeend','<div id="setModal" role="dialog" aria-mod
  +'<div class="set-row"><span>Fuente simple y legible<small>Cambia las tipografías decorativas por una fuente clara.</small></span><button class="set-tg" id="tgFont" onclick="tgSet(\'font\')" aria-pressed="false"></button></div>'
  +'<div class="set-row"><span>Alto contraste<small>Colores más marcados, bordes visibles.</small></span><button class="set-tg" id="tgHc" onclick="tgSet(\'hc\')" aria-pressed="false"></button></div>'
  +'<div class="set-row"><span>Reducir movimiento<small>Sin animaciones, parpadeos ni transiciones largas.</small></span><button class="set-tg" id="tgRm" onclick="tgSet(\'rm\')" aria-pressed="false"></button></div></div>'
- +'<div class="set-sec"><h4>PARTIDA</h4><div class="set-note" id="setSaveInfo"></div><div class="set-btns"><button onclick="exportGame()">⬇ Exportar partida</button><button onclick="document.getElementById(\'setFile\').click()">⬆ Importar partida</button></div><input type="file" id="setFile" accept=".json,application/json" style="display:none"><div class="set-note">La partida se guarda sola en este navegador. Exportala para seguir en otra compu o como copia de seguridad.</div></div>'
+ +'<div class="set-sec"><h4>PARTIDA</h4><div class="set-note" id="setSaveInfo"></div><div class="set-btns"><button onclick="exportGame()">⬇ Exportar partida</button><button onclick="document.getElementById(\'setFile\').click()">⬆ Importar partida</button></div><input type="file" id="setFile" accept=".json,application/json" style="display:none"><div class="set-note">La partida se guarda sola en este navegador. Exportala para seguir en otro dispositivo, o si no vas a entrar por varios días: Safari (iPhone, iPad, Mac) puede borrar lo guardado.</div></div>'
  +'<div class="set-sec"><h4>MODO DE JUEGO</h4><div class="set-row"><span id="setModeT"></span></div><div class="set-note">El modo <b>Cerrado</b> es para rejugar: −1 hora de luz por día, 6 fósforos en vez de 10, sin rumores en el mapa y pistas al doble de costo.</div><div class="set-btns"><button id="setHardB" onclick="restartWith(true)">☾ Empezar de nuevo en modo Cerrado</button><button id="setNormB" onclick="restartWith(false)">☀ Empezar de nuevo en modo Normal</button></div></div>'
  +'</div></div>');
 const sm=$g('setModal');
@@ -4237,20 +4241,20 @@ const reduce=()=>!!W.__reduce||W.__fast;
 // ═════════ 1. EL BOSQUE COMO PERSONAJE ═════════
 D.body.insertAdjacentHTML('beforeend','<div id="whisper" aria-live="polite" role="status"></div>');
 const WH={
-  dia:['Los pájaros callan un segundo cuando pasás. Después siguen, como si nada.','Las sombras de los coihues cambian de lado sin que el sol se mueva.','El bosque está quieto. Demasiado quieto para un lugar que se mueve.','Hay un sendero que ayer no estaba. Mejor no preguntarse cuál.','El aire huele a tierra mojada, aunque hace días que no llueve.'],
-  tarde:['La luz se alarga entre los troncos, como si el bosque estirara los brazos.','Algo en el monte se está acomodando para la noche.','Las cañas crujen sin viento. Están calentando.'],
-  noche:['Del otro lado de las cañas, algo respira despacio.','Casi no hay luz, pero los troncos se ven. Eso es lo que más inquieta.','El monte da su paso. Podés oírlo, si no hacés ruido.','Cada crujido tiene un segundo de atraso, como un eco que viene de otro lugar.'],
+  dia:['Los pájaros callan un segundo cuando pasás. Después siguen, como si nada.','Los coihues no se mueven mientras los mirás. Por eso cuesta dejar de mirarlos.','El bosque parece quieto. Conviene no creerle.','Hay un sendero que no figura en ningún plano. Mejor no preguntarse cuál.','El aire huele a tierra mojada, aunque hace días que no llueve.'],
+  tarde:['La luz se va achicando entre los troncos, como si el bosque la guardara.','Algo en el monte se está acomodando para la noche.','Las cañas crujen de a ratos. Están calentando.'],
+  noche:['Algo respira despacio, y no sabés de qué lado.','Casi no hay luz, pero los troncos se ven. Eso es lo que más inquieta.','Sin luz, el monte cruje como una casa vieja que se acomoda.','Cada crujido tiene un segundo de atraso, como un eco que viene de otro lugar.'],
   oscuro:['Ya no te mira. Ahora te sigue.','A oscuras, el bosque se acuerda de vos.','Cuanto más caminás a ciegas, más cerca suena todo.'],
   nieve:['La nieve apaga los pasos. El monte no devuelve ni las huellas.','Cada copo que cae tapa un sendero que ya no vas a encontrar.'],
   p_elvira:['El humo de la estufa va para el lado del monte, no para el cielo.','Elvira no mira el bosque. Lo escucha.'],
-  p_campamento:['El sensor de la parcela zumba bajito. A veces, de noche, se calla.','Hay tres bidones. Dos tienen polvo y uno, no.'],
-  p_obrador:['Las estacas están clavadas derechas. El sendero que las rodea, no.','El generador tose. Detrás de la valla, el bosque contiene la respiración.'],
-  p_seccional:['La estufa crepita. Afuera, el bosque espera.','El reloj de la pared suena más fuerte cuando nadie habla.'],
-  p_agua:['El agua está quieta, pero las hojas que flotan dan la vuelta.','La cámara trampa mira hacia atrás. Alguien la atornilló así.'],
-  m0:['El lago no refleja el cielo. Refleja lo que viene.','Del puma tallado cuelgan telarañas de escarcha.'],
-  m1:['La caña colihue cruje como si alguien respirara adentro.','Detrás de la Horqueta el aire es más tibio. No debería.'],
+  p_campamento:['Lerner cuenta las cajas en voz baja. Cuando la mirás, empieza de nuevo.','Los bidones juntaron polvo. Uno, no.'],
+  p_obrador:['El viento hace sonar las cintas de las estacas. Ninguna suena igual.','El generador tose. Del otro lado de las estacas, el bosque contiene la respiración.'],
+  p_seccional:['La estufa crepita. Afuera, el bosque espera.','Cuando nadie habla, parece que el bosque se arrima a la ventana.'],
+  p_agua:['El agua está quieta, pero las hojas que flotan dan la vuelta.','El agua tarda un segundo en devolverte la cara.'],
+  m0:['El lago no refleja el cielo. Refleja lo que viene.','El viento trae olor a lago. Del bosque no trae nada.'],
+  m1:['El coihue de la Horqueta cruje de los dos lados a la vez.','En la Horqueta se habla bajo sin saber por qué.'],
   m2:['Hay olor a hollín. El bosque no olvida los fuegos.','El tábano de hierro gira un cuarto de vuelta cuando no lo mirás.'],
-  m3:['Una lechuza gira la cabeza hacia vos antes de que hagas ruido.','Las colillas siguen tibias. O es el aire.'],
+  m3:['Una lechuza gira la cabeza hacia vos antes de que hagas ruido.','El envoltorio de chocolate se mueve solo. Será el viento.'],
   m4:['El chucao canta tres veces. A la tercera, calla.','Acá abajo todo suena más cerca de lo que está.'],
   m5:['Desde arriba el bosque parece un animal dormido, respirando de a poco.','La raíz que partió la piedra sigue creciendo. Despacio. Con paciencia.']
 };
@@ -4274,14 +4278,16 @@ W.forestWhisper=whisper;
 function whisperFor(id){
   if(id==='mapa')return; // tapaba los mojones
   if(Date.now()-lastW<26000)return;
-  const keys=[];
+  const solo=id==='elvira'&&S.phase>=4,keys=[]; // el jueves el puesto está cerrado y vacío
   if(id==='mojon'&&S.curM!==null)keys.push('m'+S.curM);
-  else if(['elvira','campamento','obrador','seccional','agua'].includes(id))keys.push('p_'+id);
-  if(S.debt>=2&&S.light<=0)keys.push('oscuro');
-  if(S.phase>=5)keys.push('nieve');
-  if(S.phase%2===1)keys.push('noche');
-  else if(S.light<=2&&PH_LIGHT[S.phase]>0)keys.push('tarde');
-  keys.push('dia');
+  else if(['elvira','campamento','obrador','seccional','agua'].includes(id)&&!solo&&!(id==='obrador'&&S.phase>=5))keys.push('p_'+id);
+  if(solo||['mojon','campamento','obrador','agua','ultima-noche'].includes(id)){ // los del monte, solo afuera
+    if(S.debt>=2&&S.light<=0)keys.push('oscuro');
+    if(S.done||(S.tried||[]).length>3)keys.push('nieve');
+    if(S.phase%2===1||S.light<=0)keys.push('noche');
+    else{if(S.light<=2)keys.push('tarde');keys.push('dia')}
+  }
+  if(!keys.length)return;
   const first=keys[0].charAt(0)==='m'||keys[0].indexOf('p_')===0;
   if(!first&&Math.random()>.4)return;
   const t=pick(keys);if(t)whisper(t);
@@ -4919,7 +4925,7 @@ const clink=()=>{const t=now();tone(2100,.4,'triangle',.02,null,t);tone(3100,.25
 const rock=()=>{const t=now();tone(90,.7,'sawtooth',.014,55,t)};
 const SC={
   seccional:{beds:()=>[bed({f:140,q:.6,g:.015,lfo:[.2,.006]}),bed({f:3600,q:3,g:.004})],ev:[[.5,2.4,crackle(.045)],[9,16,click]]},
-  elvira:{beds:()=>[bed({type:'lowpass',f:700,q:.4,g:.02,lfo:[.15,.008]})],ev:[[5,10,chime],[1,3,crackle(.03)]]},
+  elvira:{beds:()=>[bed({type:'lowpass',f:700,q:.4,g:.02,lfo:[.15,.008]})],ev:[[5,10,chime],[1,3,()=>{if(!(W.elviraGone&&W.elviraGone()))crackle(.03)()}]]},
   campamento:{beds:()=>[drone(220,.005,'sine',.4),bed({f:2500,q:1.5,g:.006})],ev:[[3,5,click],[10,18,owl]]},
   obrador:{beds:()=>[drone(55,.03,'sawtooth',.7),bed({f:300,q:.5,g:.01})],ev:[[2.5,6,hammer]]},
   agua:{beds:()=>[bed({f:1300,q:.5,g:.05,lfo:[.3,.015]}),bed({type:'highpass',f:3000,g:.01})],ev:[[3,7,drip]]},
@@ -6300,7 +6306,7 @@ const mangrullo='<defs><linearGradient id="r1m" x1="0" y1="0" x2="0" y2="1"><sto
 const farol=(x,y)=>g('translate('+x+' '+y+')',K.glow(0,20,150,'#ffbe5a',.75)+'<g class="rl-flick">'+K.glow(0,20,62,'#ffe3a0',.95)+'</g><path d="M0 -22 V0" stroke="#2a2016" stroke-width="2"/><path d="M-9 4 Q0 -10 9 4" stroke="#6a5a3c" stroke-width="2" fill="none"/><path d="M-9 4 h18 l-3 -5 h-12Z" fill="#4a3c26"/><rect x="-8" y="4" width="16" height="25" rx="2" fill="#ffe9b0" opacity=".55"/><path class="rl-llama" style="transform-origin:0 25px" d="M0 8 Q6 17 3.4 23 Q0 27 -3.4 23 Q-6 17 0 8Z" fill="#fff0b8"/><path d="M-8 4 V29 M8 4 V29 M0 4 V8" stroke="#4a3c26" stroke-width="1.8"/><path d="M-10 29 h20 v6 h-20Z" fill="#4a3c26"/>');
 const refugio='<path d="M204 404 L208 282 L392 404Z" fill="#0e0a07"/><path d="M204 404 L208 282 L392 404Z" fill="url(#r1rf)"/><defs><linearGradient id="r1rf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb850" stop-opacity=".3"/><stop offset="1" stop-color="#ffb850" stop-opacity="0"/></linearGradient></defs>'+(()=>{const r=rg(29);let o='<path d="M200 270 L222 256 L428 398 L396 408Z" fill="#5e5030"/>';for(let i=0;i<30;i++){const u=i/29,x=202+u*204,y=266+u*138;o+='<path d="M'+f(x-6-r()*8)+' '+f(y+8+r()*12)+' L'+f(x+20+r()*8)+' '+f(y-17-r()*9)+'" stroke="'+['#8d7a48','#a8935a','#6e5f38','#c0aa6c'][i%4]+'" stroke-width="'+f(2.4+r()*1.8)+'" stroke-linecap="round"/>'}return o})()+'<g transform="translate(330 402)"><ellipse rx="26" ry="5" fill="#171310"/><path d="M-20 0 L16 -6 M-14 -6 L20 1 M-6 3 L4 -8" stroke="#2c2620" stroke-width="4" stroke-linecap="round"/></g>';
 const claro=t=>{const ca=(x0,x1,s,h,c)=>K.reeds(400,c,s,h,x0,x1,15);
- const sentada=g('translate(250 403)','<g>'+g('translate(0 44)',q('gente',Object.assign({x:0,y:0,e:.94,adel:q('manga','M-19 -112 Q-26 -84 -6 -74',INES.campera,INES.piel,-3,-73)+q('manga','M19 -112 Q26 -84 6 -72',INES.som,INES.piel2,4,-70)},INES,{pant:'none',gorro:'#7a8a90',gorro2:'#55646a'})))+'<path d="M-20 -22 Q-26 -44 -6 -40 L18 -26 Q34 -14 40 0 H-34 Q-32 -12 -20 -22Z" fill="#33352c"/><path d="M-6 -40 L18 -26 Q34 -14 40 0 H22 Q12 -20 -14 -28Z" fill="#23251e"/><path d="M34 -7 h12 q5 2 5 7 h-17Z" fill="#241a12"/></g>');
+ const sentada=g('translate(250 403)','<g>'+g('translate(0 44)',q('gente',Object.assign({x:0,y:0,e:.94,adel:q('manga','M-19 -112 Q-26 -84 -6 -74',INES.campera,INES.piel,-3,-73)+q('manga','M19 -112 Q26 -84 6 -72',INES.som,INES.piel2,4,-70)},INES,{seria:t>1,pant:'none',gorro:'#7a8a90',gorro2:'#55646a'})))+'<path d="M-20 -22 Q-26 -44 -6 -40 L18 -26 Q34 -14 40 0 H-34 Q-32 -12 -20 -22Z" fill="#33352c"/><path d="M-6 -40 L18 -26 Q34 -14 40 0 H22 Q12 -20 -14 -28Z" fill="#23251e"/><path d="M34 -7 h12 q5 2 5 7 h-17Z" fill="#241a12"/></g>');
  const parada=K.mv(paso(persona(INES,.98)),[352,405,.96],[424,404,1],5600,900,'cubic-bezier(.2,.6,.3,1)');
  const arbol='<path d="M96 480 Q128 420 128 330 L122 -80 H196 L188 330 Q192 420 224 480Z" fill="#2c2118"/><path d="M96 480 Q128 420 128 330 L122 -80 H140 L146 330 Q142 430 122 480Z" fill="#4c3826"/><path d="M188 60 Q184 200 188 330 Q190 390 204 440 L224 480 Q192 420 188 330 L196 60Z" fill="#a0703a" opacity=".55"/><path d="M186 150 Q250 138 312 160" stroke="#2c2118" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M188 146 Q250 133 308 156" stroke="#5a432c" stroke-width="3.4" fill="none"/><path d="M190 60 Q260 20 330 44" stroke="#241a12" stroke-width="16" fill="none" stroke-linecap="round"/>';
  const L=(D().LUZ||{}).ult||{c:['#081222','#1b2f49','#3a5474']},nv=t>1;
@@ -6335,7 +6341,7 @@ R.mount({id:'c1',pie:466,snd:'forest',sndFin:'wind',start:'.splash-btn',
  outro:()=>{const t=S.endTier||1,nm=S.mat===0;return [
   {art:()=>claro(t),cam:'in',px:t===1?[330,350]:[262,276],t:t===1?['El farol prende. Las cañas dejan de moverse.','💭 Inés.']:nm?['La caja está vacía. Del otro lado de las cañas, alguien raspa un fósforo.','💭 Inés.']:t===2?['El farol prende cuando los copos ya tapan el sendero.','💭 Inés.']:['El farol prende tarde. Nieva fuerte y casi no se ven las cañas.','💭 Inés.']},
   {art:()=>vuelta(t),cam:'out',px:[320,320],t:[t===1?'Vuelven de a dos. Atrás, el farol queda encendido.':t===2?'Vuelven despacio. Inés lleva puesto tu abrigo. Atrás, el farol queda encendido.':'La llevás al hombro, paso a paso. Cuando ven la seccional, ya clarea.']},
-  {art:()=>t===3?casa({cielo:K.sky('#8fa0ae','#c4ced2','#ece4d2'),nieve:1,copos:120}):casa({cielo:K.sky('#070d1a','#16263c','#33485e'),noche:1,nieve:t===1?0:1,copos:t===1?60:130}),cam:'out',px:[330,330],t:['Nieva, como estaba anunciado. El bosque se cierra hasta la primavera.','💭 Lo que pasó adentro, ahora está escrito.']},
+  {art:()=>t===3?casa({cielo:K.sky('#8fa0ae','#c4ced2','#ece4d2'),nieve:1,copos:120}):casa({cielo:K.sky('#070d1a','#16263c','#33485e'),noche:1,nieve:t===1?0:1,copos:t===1?60:130}),cam:'out',px:[330,330],t:['Nieva. El bosque se cierra hasta la primavera.','💭 Lo que pasó adentro, ahora está escrito.']},
   {title:'Expediente cerrado',kicker:'ARCHIVO CERO · CASO NARRATIVO 01',sub:'ANTES DE QUE OSCUREZCA',d:3800}
  ]}
 });
@@ -7514,7 +7520,7 @@ W.ACDesc=function(label,cb){
    if(p.mochi)o+='<path d="M-12 -122 Q-15 -100 -13 -80 M12 -122 Q15 -100 13 -80" stroke="#20242c" stroke-width="4" fill="none"/>';
    o+=g('M-6 -128 H6 V-116 Q0 -112 -6 -116Z',p.piel2)+'<ellipse cx="0" cy="-140" rx="13" ry="15.6" fill="'+p.piel+'"/>'+g('M5 -154 Q14 -150 13 -138 Q12 -127 4 -125.4 Q10 -138 5 -154Z',p.piel2,' opacity=".7"')+'<ellipse cx="-13" cy="-139" rx="2.4" ry="4" fill="'+p.piel2+'"/><ellipse cx="13" cy="-139" rx="2.4" ry="4" fill="'+p.piel2+'"/>';
    if(p.barba)o+=g('M-12.6 -138 Q-13 -122 0 -122.6 Q13 -122 12.6 -138 Q9 -131 0 -131.6 Q-9 -131 -12.6 -138Z',p.barba);
-   o+='<g fill="#1a1410"><ellipse cx="-5" cy="-141" rx="1.7" ry="2"/><ellipse cx="5" cy="-141" rx="1.7" ry="2"/></g><circle cx="-4.4" cy="-141.8" r=".7" fill="#fff"/><circle cx="5.6" cy="-141.8" r=".7" fill="#fff"/><path d="M-8 -146 q3 -2 6 0 M2 -146 q3 -2 6 0" stroke="'+(p.pelo||'#3a2a1c')+'" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M0 -140 l1.6 5 l-2.6 .6" stroke="'+p.piel2+'" stroke-width="1.4" fill="none"/>'+(p.risa?'<path d="M-6 -132 Q0 -124.6 6 -132 Q0 -130.6 -6 -132Z" fill="#fff" stroke="#8a3a30" stroke-width="1"/>':'<path d="M-5 -130.6 Q0 -127.4 5 -130.8" stroke="#8a3a30" stroke-width="1.8" fill="none" stroke-linecap="round"/>');
+   o+='<g fill="#1a1410"><ellipse cx="-5" cy="-141" rx="1.7" ry="2"/><ellipse cx="5" cy="-141" rx="1.7" ry="2"/></g><circle cx="-4.4" cy="-141.8" r=".7" fill="#fff"/><circle cx="5.6" cy="-141.8" r=".7" fill="#fff"/><path d="M-8 -146 q3 -2 6 0 M2 -146 q3 -2 6 0" stroke="'+(p.pelo||'#3a2a1c')+'" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M0 -140 l1.6 5 l-2.6 .6" stroke="'+p.piel2+'" stroke-width="1.4" fill="none"/>'+(p.risa?'<path d="M-6 -132 Q0 -124.6 6 -132 Q0 -130.6 -6 -132Z" fill="#fff" stroke="#8a3a30" stroke-width="1"/>':'<path d="'+(p.seria?'M-4.4 -129.6 Q0 -130.6 4.4 -129.6':'M-5 -130.6 Q0 -127.4 5 -130.8')+'" stroke="#8a3a30" stroke-width="1.8" fill="none" stroke-linecap="round"/>');
    if(p.lentes)o+='<g stroke="#20242c" stroke-width="1.6" fill="#eaf4ff" fill-opacity=".25"><circle cx="-5" cy="-141" r="4.6"/><circle cx="5" cy="-141" r="4.6"/><path d="M-.6 -141.4 h1.2" fill="none"/></g>';
    if(p.pelo)o+=g(p.largo?'M-14 -140 Q-16 -160 0 -159 Q16 -160 14 -140 Q16 -122 13 -112 Q9 -122 11 -140 Q8 -150 0 -150 Q-8 -150 -11 -140 Q-9 -122 -13 -112 Q-16 -122 -14 -140Z':'M-13.6 -140 Q-15 -159 0 -158.6 Q15 -159 13.6 -140 Q11 -149 0 -149.6 Q-11 -149 -13.6 -140Z',p.pelo);
    if(p.gorro)o+=g('M-14 -146 Q-15 -164 0 -164 Q15 -164 14 -146 Q0 -152 -14 -146Z',p.gorro)+g('M-14.6 -146 Q0 -153 14.6 -146 L14.6 -150.4 Q0 -157.6 -14.6 -150.4Z',p.gorro2)+(p.pompon?'<circle cx="0" cy="-165" r="4.6" fill="'+p.gorro2+'"/>':'');
@@ -7639,7 +7645,7 @@ const rh=W.requestHint;W.requestHint=function(){if(!S.done)return rh.apply(this,
 const tf=W.toFinalNight;W.toFinalNight=function(){
   if((W.__fast&&!W.__preg)||S.acc<3||S.phase!==4)return tf.apply(this,arguments);
   const P=[];if(!S.loaded&&!hasItem('kerosene'))P.push('El farol está vacío, y no tengo con qué llenarlo.');if(!hasItem('fosforos')||S.mat===0)P.push('Y no me queda ni un fósforo.');
-  ask2('<b class="via">La última noche</b>Si salís ahora, se termina el día'+(S.light>0?', y todavía te queda'+(S.light===1?' <b>1 h</b>':'n <b>'+S.light+' h</b>')+' de luz':'')+'. Lo que falte buscar, después se camina a oscuras.'+(P.length?'<br><br>💭 <i>'+P.join(' ')+'</i>':''),'Salir',()=>tf(),'Todavía no')};
+  ask2('<b class="via">La última noche</b>Si salís ahora, se termina el día'+(S.light>0?', y todavía te queda'+(S.light===1?' <b>1 h</b>':'n <b>'+S.light+' h</b>')+' de luz':'')+'. Si después vas a un lugar nuevo, caminás a oscuras.'+(P.length?'<br><br>💭 <i>'+P.join(' ')+'</i>':''),'Salir',()=>tf(),'Todavía no')};
 // ── escenas ──
 try{const E=W.PC1.SCN,p=(k,id)=>E[k].spots.find(x=>x.id===id),nuevo=(o,k,f)=>{const v=o[k];o[k]=function(){const r=f();return r===undefined?v.apply(this,arguments):r}},SIN='La linterna no tiene pilas.';
   p('seccional','ventana').use.linterna=()=>SIN+(noche()?' Del otro lado del vidrio no se ve nada.':' Y es de día.');
