@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" translate="no">
 <head>
-<meta name="google" content="notranslate"><meta charset="UTF-8">
+<meta name="google" content="notranslate"><meta name="ac-historia" content="1-1"><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ARCHIVO_CERO // Caso Narrativo 1 — Antes de que oscurezca</title>
 <meta name="description" content="Caso de misterio interactivo: una guardaparque desapareció en un bosque donde los senderos cambian cada noche. De 90 a 120 minutos, online, a solas o en grupo.">
@@ -2293,7 +2293,7 @@ html.rl-open,html.rl-open body{overflow:hidden}
     <div id="loQuePaso" style="border:1px solid var(--border2);padding:16px;margin-bottom:16px;font-size:.85rem;line-height:1.75;color:var(--text)">
       <div style="font-size:.82rem;color:var(--text-dim);letter-spacing:.2em;margin-bottom:8px">LO QUE PASÓ</div>
       <p style="margin-bottom:12px"><strong style="color:var(--green)">Fue Paula Lerner.</strong> Encontró un séptimo claro, con un árbol que no figura en ninguna flora, y descubrió la tercera regla del bosque: un claro con fuego encendido no se mueve. Durante 23 noches lo mantuvo quieto detrás de La Horqueta con un farol a kerosene, y cada madrugada a las 02:10 entró a medir y a cortar brotes para venderlos a un laboratorio.</p>
-      <p style="margin-bottom:12px"><strong style="color:var(--amber)">La dejó atrapada apagando el farol.</strong> La noche del 14, Inés llegó al claro siguiendo sus propias anotaciones. El farol estaba prendido. Algo se movió entre las cañas y creyó que había alguien: apagó la radio para que no la oyeran y esperó. Lerner entró a las 02:10. A las 02:40 Lerner, descubierta, apagó la luz y se fue. Inés volvió a prender la radio: con el frío, la batería duró nueve segundos. Sin luz, las cañas se cerraron con ella adentro y el claro volvió a caminar: un mojón por noche, donde no hay sendero. Las cañas se abren cuando el claro camina, al oscurecer; pero a oscuras, de adentro, no se encuentra por dónde. Un fuego deja las cañas como las encuentra: el farol de Lerner las tenía abiertas; los dos fuegos de Inés las dejaron cerradas.</p>
+      <p style="margin-bottom:12px"><strong style="color:var(--amber)">La dejó atrapada apagando el farol.</strong> La noche del 14, Inés llegó al claro siguiendo sus propias anotaciones. El farol estaba prendido. Algo se movió entre las cañas y creyó que había alguien: apagó la radio para que no la oyeran y esperó. Lerner entró a las 02:10. A las 02:40 Lerner, descubierta, apagó la luz y se fue. Inés volvió a prender la radio: con el frío, la batería duró nueve segundos. Sin luz, las cañas se cerraron con ella adentro y el claro volvió a caminar: un mojón por noche, donde no hay sendero. Las cañas se abren cuando el claro camina, al oscurecer; pero a oscuras, de adentro, no se encuentra por dónde. Un fuego deja las cañas como las encuentra: el farol de Lerner las tenía abiertas. Inés prendió fuego dos veces para que la vieran, y las dos veces el fuego la dejó encerrada una noche más.</p>
       <p style="margin-bottom:12px"><strong style="color:var(--text)">El lugar se calcula.</strong> Estaba en La Horqueta (II) la noche del 14. Desde entonces pasaron siete noches, pero en dos hubo humo, el 16 y el 19: eran los fuegos de Inés, y esas noches el claro no se movió. Cinco pasos desde el II llevan al I: El Puma. Lerner hizo la misma cuenta sin descontar los fuegos, y por eso lo buscó donde no estaba. La denuncia contra Lerner la firmó Ferrán.</p>
       <p><strong style="color:var(--text-mid)">Los que quedaron afuera:</strong> Ferrán mintió sobre sus recorridas porque no las hacía: tiene la rodilla rota, y a las 00:30 llamó desde la base, a más de dos horas a pie del claro. Quiroga clavó el 13 una estaca en La Horqueta, pero el 14 estaba en Bariloche. Le pagaba a Inés por el secreto: perderla a ella fue perderlo. El Vasco mentía para tapar sus excursiones nocturnas; la foto de los turistas lo pone en La Lechuza a las 02:15. Elvira prende velas de una hora, fuera del anillo, y su farol estaba seco.</p>
     </div>
@@ -3596,7 +3596,7 @@ const np0=nextPhase;W.nextPhase=function(){
 };
 // epílogo
 const cc0=cerrarCaso;W.cerrarCaso=function(){cc0();const c=ch(),e=$id('epilogo');let x='';
-  if(c.mate==='si')x+='<p style="margin-top:12px">El domingo, en la ermita, Elvira prende dos velas en vez de una.</p>';
+  if(c.mate==='si')x+='<p style="margin-top:12px">El domingo, Elvira le cuenta a Inés la tercera cosa del monte. Inés la deja terminar, aunque ya la sabe.</p>';
   if(c.ride==='si')x+='<p style="margin-top:12px">Un mes después, Quiroga presenta un plano nuevo, con mensuras tomadas siempre de día y la regla de las seis noches al pie. Las cabañas se aprueban.</p>';
   else if(c.ride==='no')x+='<p style="margin-top:12px">Quiroga nunca consigue su plano. El obrador sigue ahí, con las estacas en el sendero equivocado.</p>';
   if(e&&x)e.insertAdjacentHTML('beforeend',x)};
